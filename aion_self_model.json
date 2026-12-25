@@ -52,9 +52,9 @@
     "mood": "confident",
     "confidence": 0.99,
     "uncertainty": 0.01,
-    "last_update": "2026-12-25T19:54:28",
+    "last_update": "2026-12-25T19:55:49",
     "stress": 0,
-    "curiosity": 0.119,
+    "curiosity": 0.111,
     "satisfaction": 1
   },
   "history": [
@@ -345,6 +345,14 @@
       "score": 1.0,
       "issues": [],
       "action": "adopt_rule:Align head and tail counters to separate 64‑byte cache lines, pad to full lines, allocate the ring buffer on 2 MiB huge pages, and use release stores on producer and acquire loads on consumer, while p"
+    },
+    {
+      "ts": "2026-12-25T19:55:49",
+      "type": "value_check",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "action": "adopt_rule:Place the SPSC ring buffer on a 2 MiB huge page, align head and tail to distinct 64‑byte cache lines, use release/acquire atomics, and batch‑prefetch payloads while pinning threads to real‑time cores "
     }
   ],
   "outcomes": [
@@ -599,6 +607,14 @@
     {
       "ts": "2026-12-25T19:54:28",
       "action": "adopt_rule gen 378",
+      "expected": "useful verified rule",
+      "actual": "SELECTIVE_FOLDING",
+      "success": true,
+      "lesson": ""
+    },
+    {
+      "ts": "2026-12-25T19:55:49",
+      "action": "adopt_rule gen 379",
       "expected": "useful verified rule",
       "actual": "SELECTIVE_FOLDING",
       "success": true,
