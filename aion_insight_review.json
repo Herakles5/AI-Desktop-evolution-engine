@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 15:41:34",
-  "latest_generation": 218,
+  "generated_at": "2026-12-25 15:42:49",
+  "latest_generation": 219,
   "count": 34,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 218,
+      "last_generation": 218,
+      "count": 1,
+      "insight": "Use per‑core 64‑byte‑aligned ring buffers and a dedicated merge core that performs lock‑free, cache‑line‑aligned atomic writes, profiling bus traffic to maintain <100 ms…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 218,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. ```json { \"insight\": \"Critical system parameters for the 1‑Hz GNSS‑based slip‑rate monitoring …",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 217,
-      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. The discussion with external peers confirms that the most promising optimizati…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -423,25 +438,10 @@
       "kind": "rule"
     },
     {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 188,
-      "last_generation": 188,
-      "count": 1,
-      "insight": "Place each per‑core ETAS accumulator on its own 64‑byte cache line, then combine them with a lock‑free binary reduction tree, and verify that inter‑core bandwidth and NU…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
       "category": "ERWEITERUNG",
       "priority": "mittel",
-      "generation": 215,
-      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. We need to respond to the user: \"Step 3: Execute the assigned task: 'Multi-age…",
+      "generation": 218,
+      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. ```json { \"insight\": \"The multi‑agent discourse converged on a set of compleme…",
       "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
       "targets": [
         "aion_agent_network.py",
