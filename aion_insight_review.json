@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-25 16:46:34",
-  "latest_generation": 261,
-  "count": 4,
+  "generated_at": "2026-12-25 16:48:15",
+  "latest_generation": 262,
+  "count": 5,
   "items": [
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
-      "generation": 231,
-      "last_generation": 260,
-      "count": 30,
-      "insight": "Bounded context budgets and domain-specific verification checks prevent silent pipeline stalls.",
-      "suggestion": "Wiederholt sich über 30 Generationen (Gen 231–260) → als Automatisierung/Feature umsetzen statt erneut zu lernen. Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "generation": 261,
+      "last_generation": 261,
+      "count": 1,
+      "insight": "Align each shared DSP state to a 64‑byte cache line and partition it per core, but replicate read‑only fields across cores and use NUMA‑aware placement to keep sub‑KB me…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
         "empirical_evaluator.py",
@@ -21,8 +21,8 @@
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
-      "generation": 260,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Autonomous heuristic iteration: Task 'Synthesize critical system parameters and identify struc…",
+      "generation": 261,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Key parameters: sub‑1 KB metadata latency < 5 µs (Unix domain sockets), bulk payload throughpu…",
       "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
@@ -31,6 +31,21 @@
       ],
       "kind": "step",
       "count": 1
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 232,
+      "last_generation": 260,
+      "count": 29,
+      "insight": "Bounded context budgets and domain-specific verification checks prevent silent pipeline stalls.",
+      "suggestion": "Wiederholt sich über 29 Generationen (Gen 232–260) → als Automatisierung/Feature umsetzen statt erneut zu lernen. Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
     },
     {
       "category": "ERWEITERUNG",
