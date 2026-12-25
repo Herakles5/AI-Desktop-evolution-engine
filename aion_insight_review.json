@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 18:58:35",
-  "latest_generation": 344,
-  "count": 35,
+  "generated_at": "2026-12-25 18:59:50",
+  "latest_generation": 345,
+  "count": 34,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 344,
+      "last_generation": 344,
+      "count": 1,
+      "insight": "Size each double‑mapped SPSC ring per NUMA node based on measured worst‑case GNSS burst volume and implement back‑pressure flow control. Bind the ring to a dedicated NIC…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 344,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical system parameters: - GNSS strain‑rate input rate: 1 Hz per sensor, ~200 GB/day total.…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 343,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical system parameters include: per‑NUMA‑node double‑mapped ring buffers sized on 2 MiB hu…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -393,21 +408,6 @@
       "kind": "rule"
     },
     {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 314,
-      "last_generation": 314,
-      "count": 1,
-      "insight": "Assign each producer‑consumer pair to a dedicated NUMA node with lock‑free SPSC ring buffers ≥4 MiB, 64‑byte padded, and pin NIC DMA queues, ensuring per‑node memory ban…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
       "category": "ERWEITERUNG",
       "priority": "mittel",
       "generation": 342,
@@ -464,20 +464,6 @@
         "topological_memory.py"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "mittel",
-      "generation": 314,
-      "insight": "Requirements analysis for 'Develop and deploy a real‑time data‑fusion pipeline that merges 1‑Hz GNSS displacement streams with ETAS aftershock forecasts to estimate faul…",
-      "suggestion": "Automatische Verifikation ergänzen: Pflicht-Checks/Tests vor Regelübernahme, Widerspruchsprüfung gegen bestehende Axiome, Ergebnis als Telemetrie protokollieren.",
-      "targets": [
-        "semantic_drift_monitor.py",
-        "topological_memory.py",
-        "aion_insight_reviewer.py"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "ERWEITERUNG",
