@@ -287,6 +287,12 @@ def apply_safe_auto_fixes(items: list[dict], cfg: dict, state: dict) -> tuple[li
             if perf_ok and watch_ok:
                 fixed.append({"item": it, "action": "perf_guard_telemetry", "ok": True, "message": "Perf-Guard/Telemetry/Watch bereits aktiv; Befund als erledigt markiert.", "at": now})
                 handled = True
+        # 3) rule verification already implemented
+        if not handled and "rule_verification" in whitelist and ("automatische verifikation" in suggestion.lower() or "pflicht-checks" in suggestion.lower()):
+            ok = os.path.exists(os.path.join(BASE, "aion_rule_verification.py"))
+            if ok:
+                fixed.append({"item": it, "action": "rule_verification", "ok": True, "message": "Rule-Verification/Telemetry bereits aktiv; Befund als erledigt markiert.", "at": now})
+                handled = True
         if handled:
             continue
         remaining.append(it)

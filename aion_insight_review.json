@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 19:47:30",
-  "latest_generation": 374,
+  "generated_at": "2026-12-25 19:49:54",
+  "latest_generation": 375,
   "count": 33,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 374,
+      "last_generation": 374,
+      "count": 1,
+      "insight": "Before aligning SPSC ring‑buffer counters to separate 64‑byte cache lines and allocating the buffer on 2 MiB huge pages, profile cache‑coherency and TLB miss impact; onl…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 374,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Key parameters: 10 Hz GNSS kinematic latency <0.2 s, strain‑meter sampling 1 Hz, data‑ingest b…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 373,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical parameters: 48 kHz 24‑bit audio, ≤1 ms (≈48 samples) end‑to‑end latency, 128 simultan…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -409,18 +424,17 @@
     },
     {
       "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 344,
-      "last_generation": 344,
-      "count": 1,
-      "insight": "Size each double‑mapped SPSC ring per NUMA node based on measured worst‑case GNSS burst volume and implement back‑pressure flow control. Bind the ring to a dedicated NIC…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "priority": "mittel",
+      "generation": 374,
+      "insight": "Requirements analysis for 'Within 120 days, design, implement, and field‑test a real‑time ETAS spatiotemporal forecasting pipeline that fuses 10 Hz GNSS real‑time kinema…",
+      "suggestion": "Automatische Verifikation ergänzen: Pflicht-Checks/Tests vor Regelübernahme, Widerspruchsprüfung gegen bestehende Axiome, Ergebnis als Telemetrie protokollieren.",
       "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
+        "semantic_drift_monitor.py",
+        "topological_memory.py",
+        "aion_insight_reviewer.py"
       ],
-      "kind": "rule"
+      "kind": "step",
+      "count": 1
     },
     {
       "category": "ERWEITERUNG",
@@ -432,20 +446,6 @@
         "aion_agent_network.py",
         "cosmos_udp_beacon.py",
         "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "mittel",
-      "generation": 359,
-      "insight": "Requirements analysis for 'Within 90 days, develop and validate an autonomous multi‑modal perception‑RL gaming loop that detects any sensor‑modality failure in real time…",
-      "suggestion": "Automatische Verifikation ergänzen: Pflicht-Checks/Tests vor Regelübernahme, Widerspruchsprüfung gegen bestehende Axiome, Ergebnis als Telemetrie protokollieren.",
-      "targets": [
-        "semantic_drift_monitor.py",
-        "topological_memory.py",
-        "aion_insight_reviewer.py"
       ],
       "kind": "step",
       "count": 1

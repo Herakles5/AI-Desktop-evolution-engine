@@ -52,9 +52,9 @@
     "mood": "confident",
     "confidence": 0.99,
     "uncertainty": 0.01,
-    "last_update": "2026-12-25T19:47:34",
+    "last_update": "2026-12-25T19:49:54",
     "stress": 0,
-    "curiosity": 0.245,
+    "curiosity": 0.187,
     "satisfaction": 1
   },
   "history": [
@@ -313,6 +313,14 @@
       "score": 1.0,
       "issues": [],
       "action": "adopt_rule:Before aligning SPSC ring‑buffer counters to separate 64‑byte cache lines and allocating the buffer on 2 MiB huge pages, profile cache‑coherency and TLB miss impact; only if they dominate latency, app"
+    },
+    {
+      "ts": "2026-12-25T19:49:54",
+      "type": "value_check",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "action": "adopt_rule:Batch files ≥64 KB into 256 KB‑aligned chunks, move them via a lock‑free SPS‑C ring buffer on 2 MiB huge pages with cache‑line‑aligned counters NUMA‑pinned to the GPU socket, and verify per‑file laten"
     }
   ],
   "outcomes": [
@@ -535,6 +543,14 @@
     {
       "ts": "2026-12-25T19:47:34",
       "action": "adopt_rule gen 374",
+      "expected": "useful verified rule",
+      "actual": "SELECTIVE_FOLDING",
+      "success": true,
+      "lesson": ""
+    },
+    {
+      "ts": "2026-12-25T19:49:54",
+      "action": "adopt_rule gen 375",
       "expected": "useful verified rule",
       "actual": "SELECTIVE_FOLDING",
       "success": true,
