@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25 17:23:17",
+  "updated_at": "2026-12-25 17:24:15",
   "last": {
-    "timestamp": "2026-12-25 17:23:17",
+    "timestamp": "2026-12-25 17:24:15",
     "passed": true,
     "checks": {
       "non_empty": true,
@@ -14,11 +14,11 @@
       "axiom0_protection": true
     },
     "failed": [],
-    "grounding": 0.919,
-    "drift": 0.1154,
-    "novelty": 0.857,
-    "candidate_preview": "Pin producer/consumer threads and their 64‑byte‑aligned lock‑free rings to the same NUMA node, enforce placement with mbind/numactl, and continuously verify page locality, re‑bindi",
-    "generation": 285,
+    "grounding": 0.891,
+    "drift": 0.111,
+    "novelty": 0.826,
+    "candidate_preview": "Bind each lock‑free ring buffer, its compression context, and producer/consumer threads to a single NUMA node, align head/tail indices to 64‑byte cache lines, and limit thread coun",
+    "generation": 286,
     "action": "accepted"
   },
   "history": [
@@ -1869,11 +1869,32 @@
       "candidate_preview": "Pin producer/consumer threads and their 64‑byte‑aligned lock‑free rings to the same NUMA node, enforce placement with mbind/numactl, and continuously verify page locality, re‑bindi",
       "generation": 285,
       "action": "accepted"
+    },
+    {
+      "timestamp": "2026-12-25 17:24:15",
+      "passed": true,
+      "checks": {
+        "non_empty": true,
+        "english_or_neutral": true,
+        "not_contradiction": true,
+        "not_duplicate_exact": true,
+        "grounding_ok": true,
+        "drift_ok": true,
+        "novelty_ok": true,
+        "axiom0_protection": true
+      },
+      "failed": [],
+      "grounding": 0.891,
+      "drift": 0.111,
+      "novelty": 0.826,
+      "candidate_preview": "Bind each lock‑free ring buffer, its compression context, and producer/consumer threads to a single NUMA node, align head/tail indices to 64‑byte cache lines, and limit thread coun",
+      "generation": 286,
+      "action": "accepted"
     }
   ],
   "counts": {
-    "total": 88,
-    "passed": 88,
+    "total": 89,
+    "passed": 89,
     "failed": 0
   }
 }
