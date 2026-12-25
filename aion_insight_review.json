@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 15:40:15",
-  "latest_generation": 217,
+  "generated_at": "2026-12-25 15:41:34",
+  "latest_generation": 218,
   "count": 34,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 217,
+      "last_generation": 217,
+      "count": 1,
+      "insight": "Use a double‑buffered ring buffer in pinned host memory with per‑slot sequence counters; copy each slot to device memory in one CUDA stream while launching inference in …",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 217,
+      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. The discussion with external peers confirms that the most promising optimizati…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 216,
-      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. In the multi‑agent discourse, we examined several optimization hypotheses for …",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -414,21 +429,6 @@
       "last_generation": 188,
       "count": 1,
       "insight": "Place each per‑core ETAS accumulator on its own 64‑byte cache line, then combine them with a lock‑free binary reduction tree, and verify that inter‑core bandwidth and NU…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 187,
-      "last_generation": 187,
-      "count": 1,
-      "insight": "Align each ring‑buffer slot to a 64‑byte cache line and pad it, and place the head and tail indices in distinct, 64‑byte‑aligned, padded structures accessed via atomic f…",
       "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
