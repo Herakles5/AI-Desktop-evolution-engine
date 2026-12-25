@@ -1,13 +1,28 @@
 {
-  "generated_at": "2026-12-25 18:50:26",
-  "latest_generation": 339,
+  "generated_at": "2026-12-25 18:52:22",
+  "latest_generation": 340,
   "count": 35,
   "items": [
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
-      "generation": 338,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. The ETAS pipeline must sustain a continuous ingest of ≥150 × 1 Hz GNSS/fault‑zone streams, eac…",
+      "generation": 339,
+      "last_generation": 339,
+      "count": 1,
+      "insight": "Allocate a 2 MiB huge‑page SPSC ring per NUMA node, bind it to a single NIC DMA queue, align atomics to cache lines, and instrument the full packet path to verify enqueu…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 339,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical system parameters: - Target ingest rate: ≥10 M files/hour (~2.8 k files/sec) of 20‑MP…",
       "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
@@ -369,21 +384,6 @@
       "last_generation": 310,
       "count": 1,
       "insight": "Allocate NUMA‑affine lock‑free SPSC ring buffers on 2 MiB huge pages with cache‑line‑padded indices, and replace intra‑node Unix‑domain sockets with shared‑memory queues…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 309,
-      "last_generation": 309,
-      "count": 1,
-      "insight": "Place each per‑socket SPSC ring buffer on 2 MiB huge pages and pin the consumer thread and its primary NIC DMA queue to the same NUMA core. Measure cross‑socket TLB miss…",
       "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
