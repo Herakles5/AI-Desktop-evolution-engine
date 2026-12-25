@@ -1,13 +1,28 @@
 {
-  "generated_at": "2026-12-25 18:29:32",
-  "latest_generation": 326,
+  "generated_at": "2026-12-25 18:30:52",
+  "latest_generation": 327,
   "count": 35,
   "items": [
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
-      "generation": 325,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Key system parameters: - AudioWorklet output rate: 48 kHz, sub‑bass band 20‑80 Hz (≈2 k sample…",
+      "generation": 326,
+      "last_generation": 326,
+      "count": 1,
+      "insight": "Allocate each SPSC ring buffer, its padded atomic counters, and pinned DMA region on the GPU‑attached NUMA node using 2 MiB huge pages, but verify PCIe transfer latency …",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 326,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical system parameters: 1 Hz GNSS vector input rate (≈1 sample per second per station), 10…",
       "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
@@ -408,21 +423,6 @@
       "kind": "rule"
     },
     {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 296,
-      "last_generation": 296,
-      "count": 1,
-      "insight": "Use device‑local GPU memory for GNSS telemetry, staging NIC DMA into pinned host buffers then copying via async PCIe transfers to GPU memory before kernel launch, avoidi…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
       "category": "ERWEITERUNG",
       "priority": "mittel",
       "generation": 325,
@@ -497,8 +497,8 @@
     {
       "category": "ERWEITERUNG",
       "priority": "niedrig",
-      "generation": 320,
-      "insight": "Requirements analysis for 'Develop and deploy a lock‑free, NUMA‑aware ETAS‑GNSS fusion service that generates 5‑km resolution, 10‑minute ahead earthquake probability fie…",
+      "generation": 326,
+      "insight": "Requirements analysis for 'Deploy a federated, GPU‑accelerated ETAS pipeline that fuses 1 Hz real‑time GNSS displacement vectors and 10 Hz fault‑zone strain telemetry to…",
       "suggestion": "Telemetrie-Modul erweitern: externe Sensor-/Hardware-Daten mit Schwellwerten und Alarm-Hinweis in aion-watch integrieren.",
       "targets": [
         "earthquake.cpp",
