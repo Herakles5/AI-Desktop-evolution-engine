@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 18:30:52",
-  "latest_generation": 327,
+  "generated_at": "2026-12-25 18:32:07",
+  "latest_generation": 328,
   "count": 35,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 327,
+      "last_generation": 327,
+      "count": 1,
+      "insight": "Allocate each inter‑stage SPSC ring on 2 MiB huge pages, 64‑byte cache‑line align entries, and apply adaptive back‑pressure: when occupancy exceeds 70 % for >10 µs, trig…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 327,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. { \"insight\": \"Critical system parameters:\\n- Total archive size: 200 PB, average object size ~…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 326,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical system parameters: 1 Hz GNSS vector input rate (≈1 sample per second per station), 10…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -408,19 +423,18 @@
       "kind": "rule"
     },
     {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 297,
-      "last_generation": 297,
-      "count": 1,
-      "insight": "Place each ingestion pipeline on a dedicated NUMA node using a lock‑free SPSC ring buffer, bind its NIC DMA queue and GPU hashing kernel to that node, and validate sub‑m…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "category": "ERWEITERUNG",
+      "priority": "mittel",
+      "generation": 327,
+      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. Initiated a structured multi‑agent dialogue to exchange and refine optimizatio…",
+      "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
       "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
+        "aion_agent_network.py",
+        "cosmos_udp_beacon.py",
         "aion-watch"
       ],
-      "kind": "rule"
+      "kind": "step",
+      "count": 1
     },
     {
       "category": "ERWEITERUNG",
@@ -435,20 +449,6 @@
         "topological_memory.py"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "ERWEITERUNG",
-      "priority": "mittel",
-      "generation": 320,
-      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. To effectively discuss optimization hypotheses with external peers, we should …",
-      "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
-      "targets": [
-        "aion_agent_network.py",
-        "cosmos_udp_beacon.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
