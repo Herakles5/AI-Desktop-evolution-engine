@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 19:42:14",
-  "latest_generation": 371,
-  "count": 34,
+  "generated_at": "2026-12-25 19:44:17",
+  "latest_generation": 372,
+  "count": 33,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 371,
+      "last_generation": 371,
+      "count": 1,
+      "insight": "Allocate the SPSC ring‑buffer on 2 MiB huge pages, align head/tail atoms to separate 64‑byte cache lines, verify GPU PCIe root shares the CPU NUMA node; otherwise bind b…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 371,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical parameters: 2 MiB huge‑page allocation, 64‑byte‑aligned head/tail atomics (separate c…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 370,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Key parameters: model size (100B), target compression ratio (≥35%), answer similarity threshol…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -423,21 +438,6 @@
       "kind": "rule"
     },
     {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 341,
-      "last_generation": 341,
-      "count": 1,
-      "insight": "Limit each GPU’s pre‑staged model shard to a size that fits PCIe/NVLink transfer and CUDA‑event spin‑wait latency within the measured 5 ms recovery budget; otherwise red…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
       "category": "ERWEITERUNG",
       "priority": "mittel",
       "generation": 367,
@@ -491,20 +491,6 @@
         "demos/"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "ERWEITERUNG",
-      "priority": "niedrig",
-      "generation": 341,
-      "insight": "Requirements analysis for 'By Q2 2035, develop and validate an autonomous multi‑modal perception framework for AION2 that detects any vision, audio, or haptic sensor dro…",
-      "suggestion": "Telemetrie-Modul erweitern: externe Sensor-/Hardware-Daten mit Schwellwerten und Alarm-Hinweis in aion-watch integrieren.",
-      "targets": [
-        "earthquake.cpp",
-        "aion_hypervisor_sentinel.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     }
   ]
 }

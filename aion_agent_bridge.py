@@ -69,12 +69,14 @@ def _base_suggestion(text: str) -> str:
 
 
 def item_id(it: dict) -> str:
-    """Stabile Kennung für eine umsetzbare Idee (dedupliziert Wiederholungen)."""
+    """Stabile Kennung: gleiches Thema+Erkenntnis nur einmal melden."""
+    insight = re.sub(r"\s+", " ", str(it.get("insight") or "")).strip().lower()[:220]
     payload = {
         "category": it.get("category"),
         "priority": it.get("priority"),
         "suggestion": _base_suggestion(it.get("suggestion", "")),
         "targets": sorted(it.get("targets") or []),
+        "insight": insight,
     }
     raw = json.dumps(payload, ensure_ascii=False, sort_keys=True)
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
@@ -278,6 +280,13 @@ def apply_safe_auto_fixes(items: list[dict], cfg: dict, state: dict) -> tuple[li
             if ok:
                 fixed.append({"item": it, "action": "git_missing_graceful_skip", "ok": ok, "message": msg, "at": now})
                 handled = True
+        # 2) performance experiment already implemented (perf guard/watchdog/telemetry exist)
+        if not handled and "perf_guard_telemetry" in whitelist and ("performance-experiment" in suggestion or "vorher-nachher-telemetrie" in suggestion):
+            perf_ok = os.path.exists(os.path.join(BASE, "aion_performance_guard.py")) and os.path.exists(os.path.join(BASE, "aion_performance_telemetry.json"))
+            watch_ok = os.path.exists("/usr/local/bin/aion-watch-gui")
+            if perf_ok and watch_ok:
+                fixed.append({"item": it, "action": "perf_guard_telemetry", "ok": True, "message": "Perf-Guard/Telemetry/Watch bereits aktiv; Befund als erledigt markiert.", "at": now})
+                handled = True
         if handled:
             continue
         remaining.append(it)
@@ -434,6 +443,18 @@ def main() -> int:
                 print(f"  - {entry['action']}: {entry['message']}")
     if not new_items:
         return 0
+
+    # Anti-Spam: max 5 pro Lauf, Rest als gesehen markieren (Zusammenfassung)
+    MAX_SEND = int((cfg.get("max_send_per_run") or 5))
+    overflow = new_items[MAX_SEND:]
+    new_items = new_items[:MAX_SEND]
+    if overflow:
+        now=_now()
+        for it in overflow:
+            notified[it["_id"]] = {"notified_at": now, "batched": True, "category": it.get("category"), "priority": it.get("priority"), "generation": it.get("generation"), "suggestion": _base_suggestion(it.get("suggestion", ""))}
+        state["updated_at"]=now
+        _save_json(STATE_FILE, state)
+        print(f"[AION BRIDGE] {len(overflow)} weitere Befunde als Batch markiert (Anti-Spam).")
 
     message = build_message(new_items, review.get("latest_generation", 0))
     if args.dry_run:

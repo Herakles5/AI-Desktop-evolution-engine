@@ -50,12 +50,12 @@
   ],
   "state": {
     "mood": "confident",
-    "confidence": 0.99,
-    "uncertainty": 0.01,
-    "last_update": "2026-12-25T19:42:16",
-    "stress": 0,
+    "confidence": 0.98,
+    "uncertainty": 0.02,
+    "last_update": "2026-12-25T19:44:18",
+    "stress": 0.06,
     "curiosity": 0.101,
-    "satisfaction": 1
+    "satisfaction": 0.95
   },
   "history": [
     {
@@ -289,6 +289,14 @@
       "score": 1.0,
       "issues": [],
       "action": "adopt_rule:Allocate the SPSC ring‑buffer on 2 MiB huge pages, align head/tail atoms to separate 64‑byte cache lines, verify GPU PCIe root shares the CPU NUMA node; otherwise bind buffer to GPU node and ensure of"
+    },
+    {
+      "ts": "2026-12-25T19:44:18",
+      "type": "value_check",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "action": "adopt_rule:[NOISE_FILTERED Gen 372] Place head counter on producer NUMA, tail on consumer NUMA, pad each to a 64‑byte line, and replicate or prefetch payloa"
     }
   ],
   "outcomes": [
@@ -491,6 +499,14 @@
       "actual": "SELECTIVE_FOLDING",
       "success": true,
       "lesson": ""
+    },
+    {
+      "ts": "2026-12-25T19:44:18",
+      "action": "adopt_rule gen 372",
+      "expected": "useful verified rule",
+      "actual": "REPEL_HIGH_ENTROPY_NOISE",
+      "success": false,
+      "lesson": "Prefer verified novel rule; avoid repeated/noisy rule"
     }
   ]
 }
