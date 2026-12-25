@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 15:49:28",
-  "latest_generation": 223,
+  "generated_at": "2026-12-25 15:50:41",
+  "latest_generation": 224,
   "count": 33,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 223,
+      "last_generation": 223,
+      "count": 1,
+      "insight": "Align shared DSP state to 64-byte cache lines to mitigate false sharing, but decouple audio rendering from kinematics updates via double-buffering to respect WebAudio's …",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 223,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Autonomous heuristic iteration: Task 'Synthesize critical system parameters and identify struc…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 222,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Autonomous heuristic iteration: Task 'Synthesize critical system parameters and identify struc…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -393,24 +408,9 @@
       "kind": "rule"
     },
     {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 193,
-      "last_generation": 193,
-      "count": 1,
-      "insight": "Replace the single cross-NUMA atomic sequence with per-node local sequence counters and batched, lock-free handshakes to eliminate remote cache-coherency fences. Pin pro…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
       "category": "ERWEITERUNG",
       "priority": "mittel",
-      "generation": 222,
+      "generation": 223,
       "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. Autonomous heuristic iteration: Task 'Multi-agent network interaction: Discour…",
       "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
       "targets": [
