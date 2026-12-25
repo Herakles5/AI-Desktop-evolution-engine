@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25 18:00:02",
+  "updated_at": "2026-12-25 18:02:04",
   "last": {
-    "timestamp": "2026-12-25 18:00:02",
+    "timestamp": "2026-12-25 18:02:04",
     "passed": true,
     "checks": {
       "non_empty": true,
@@ -14,35 +14,14 @@
       "axiom0_protection": true
     },
     "failed": [],
-    "grounding": 0.708,
-    "drift": 0.1754,
-    "novelty": 0.744,
-    "candidate_preview": "Place AudioWorklet producer and DSP consumer on the same NUMA socket, allocate a 2 MiB huge‑page ring buffer, pad atomics to cache lines, pin threads with real‑time priority, and v",
-    "generation": 307,
+    "grounding": 0.971,
+    "drift": 0.127,
+    "novelty": 0.714,
+    "candidate_preview": "Allocate per‑socket 2 MiB huge‑page ring buffers, align head/tail to separate 64‑byte lines, pin producer/consumer to the same NUMA node, enable GPUDirect RDMA on the NIC, and cont",
+    "generation": 308,
     "action": "accepted"
   },
   "history": [
-    {
-      "timestamp": "2026-12-25 15:27:44",
-      "passed": true,
-      "checks": {
-        "non_empty": true,
-        "english_or_neutral": true,
-        "not_contradiction": true,
-        "not_duplicate_exact": true,
-        "grounding_ok": true,
-        "drift_ok": true,
-        "novelty_ok": true,
-        "axiom0_protection": true
-      },
-      "failed": [],
-      "grounding": 0.928,
-      "drift": 0.1256,
-      "novelty": 0.913,
-      "candidate_preview": "Use double‑buffered, 64‑byte aligned ring buffers in GPU‑visible memory, but also implement flow control and DMA engine priority scheduling to keep data‑plane throughput below 80 %",
-      "generation": 208,
-      "action": "accepted"
-    },
     {
       "timestamp": "2026-12-25 15:28:54",
       "passed": true,
@@ -2120,6 +2099,27 @@
       "novelty": 0.744,
       "candidate_preview": "Place AudioWorklet producer and DSP consumer on the same NUMA socket, allocate a 2 MiB huge‑page ring buffer, pad atomics to cache lines, pin threads with real‑time priority, and v",
       "generation": 307,
+      "action": "accepted"
+    },
+    {
+      "timestamp": "2026-12-25 18:02:04",
+      "passed": true,
+      "checks": {
+        "non_empty": true,
+        "english_or_neutral": true,
+        "not_contradiction": true,
+        "not_duplicate_exact": true,
+        "grounding_ok": true,
+        "drift_ok": true,
+        "novelty_ok": true,
+        "axiom0_protection": true
+      },
+      "failed": [],
+      "grounding": 0.971,
+      "drift": 0.127,
+      "novelty": 0.714,
+      "candidate_preview": "Allocate per‑socket 2 MiB huge‑page ring buffers, align head/tail to separate 64‑byte lines, pin producer/consumer to the same NUMA node, enable GPUDirect RDMA on the NIC, and cont",
+      "generation": 308,
       "action": "accepted"
     }
   ],

@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 18:00:15",
-  "latest_generation": 307,
+  "generated_at": "2026-12-25 18:02:24",
+  "latest_generation": 308,
   "count": 34,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 307,
+      "last_generation": 307,
+      "count": 1,
+      "insight": "Place AudioWorklet producer and DSP consumer on the same NUMA socket, allocate a 2 MiB huge‑page ring buffer, pad atomics to cache lines, pin threads with real‑time prio…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 307,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. { \"insight\": \"Critical system parameters:\\n- Audio format: 24‑bit, 96 kHz, sub‑bass (20‑60 Hz)…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 306,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical system parameters for the target MPMC queue include: - Message size: 128 bytes (cache…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -438,25 +453,10 @@
       "kind": "rule"
     },
     {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 277,
-      "last_generation": 277,
-      "count": 1,
-      "insight": "Implement a per‑core 64‑byte‑aligned lock‑free ring buffer with cache‑line‑padded head/tail, pin DSP thread and its buffer to the same isolated core/NUMA node, and add a…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
       "category": "ERWEITERUNG",
       "priority": "mittel",
-      "generation": 306,
-      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. The hypothesis that lock‑free, NUMA‑aware ring buffers combined with huge‑page…",
+      "generation": 307,
+      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. Initiated a structured multi‑agent dialogue on optimization hypotheses, presen…",
       "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
       "targets": [
         "aion_agent_network.py",
