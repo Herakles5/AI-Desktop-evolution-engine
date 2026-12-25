@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25 17:47:44",
+  "updated_at": "2026-12-25 17:49:09",
   "last": {
-    "timestamp": "2026-12-25 17:47:44",
+    "timestamp": "2026-12-25 17:49:09",
     "passed": true,
     "checks": {
       "non_empty": true,
@@ -14,35 +14,14 @@
       "axiom0_protection": true
     },
     "failed": [],
-    "grounding": 0.859,
-    "drift": 0.1397,
-    "novelty": 0.815,
-    "candidate_preview": "Bind each SPSC ring‑buffer’s producer and consumer to the same NUMA node, pad head/tail indices to separate 64‑byte cache lines, and batch packets into ≤16 KiB chunks only when a l",
-    "generation": 299,
+    "grounding": 0.919,
+    "drift": 0.1207,
+    "novelty": 0.848,
+    "candidate_preview": "Allocate each SPSC ring buffer from a per‑socket 2 MiB huge‑page pool, mlock pages, pin producer/consumer threads and NIC DMA queues to the same NUMA node, and enforce page‑pinning",
+    "generation": 300,
     "action": "accepted"
   },
   "history": [
-    {
-      "timestamp": "2026-12-25 15:15:37",
-      "passed": true,
-      "checks": {
-        "non_empty": true,
-        "english_or_neutral": true,
-        "not_contradiction": true,
-        "not_duplicate_exact": true,
-        "grounding_ok": true,
-        "drift_ok": true,
-        "novelty_ok": true,
-        "axiom0_protection": true
-      },
-      "failed": [],
-      "grounding": 0.873,
-      "drift": 0.1384,
-      "novelty": 0.935,
-      "candidate_preview": "To achieve <1 ms deterministic handoff between GPU FFT and CPU kinematics, employ a double‑buffered ring buffer in GPU‑visible memory, use CUDA events or explicit DMA to synchroniz",
-      "generation": 199,
-      "action": "accepted"
-    },
     {
       "timestamp": "2026-12-25 15:17:08",
       "passed": true,
@@ -2120,6 +2099,27 @@
       "novelty": 0.815,
       "candidate_preview": "Bind each SPSC ring‑buffer’s producer and consumer to the same NUMA node, pad head/tail indices to separate 64‑byte cache lines, and batch packets into ≤16 KiB chunks only when a l",
       "generation": 299,
+      "action": "accepted"
+    },
+    {
+      "timestamp": "2026-12-25 17:49:09",
+      "passed": true,
+      "checks": {
+        "non_empty": true,
+        "english_or_neutral": true,
+        "not_contradiction": true,
+        "not_duplicate_exact": true,
+        "grounding_ok": true,
+        "drift_ok": true,
+        "novelty_ok": true,
+        "axiom0_protection": true
+      },
+      "failed": [],
+      "grounding": 0.919,
+      "drift": 0.1207,
+      "novelty": 0.848,
+      "candidate_preview": "Allocate each SPSC ring buffer from a per‑socket 2 MiB huge‑page pool, mlock pages, pin producer/consumer threads and NIC DMA queues to the same NUMA node, and enforce page‑pinning",
+      "generation": 300,
       "action": "accepted"
     }
   ],
