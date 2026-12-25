@@ -1,20 +1,20 @@
 {
-  "timestamp": "2026-12-25 16:52:17",
+  "timestamp": "2026-12-25 16:53:28",
   "module": "AdaptiveAxiomCompressor_v4875",
-  "total_axioms_in_manifold": 43,
+  "total_axioms_in_manifold": 44,
   "active_focal_axioms": 18,
-  "compression_ratio": 0.5814,
-  "compression_pct": 58.1,
+  "compression_ratio": 0.5909,
+  "compression_pct": 59.1,
   "target_cluster": "COGNITIVE_ENTROPY",
-  "cognitive_load_factor": 0.6392,
+  "cognitive_load_factor": 0.6479,
   "max_clause_chars": 148,
-  "compression_hash": "0x869547e9afe4",
-  "latency_us": 5934.59,
+  "compression_hash": "0x3abce764cc77",
+  "latency_us": 10001.14,
   "load_breakdown": {
-    "cognitive_load": 0.6392,
+    "cognitive_load": 0.6479,
     "fps_strain": 0.726,
     "entity_strain": 0.45,
-    "cpu_strain": 0.6592
+    "cpu_strain": 0.7025
   },
   "top_weighted_axioms": [
     {
@@ -25,31 +25,31 @@
       "immutable_anchor": true
     },
     {
-      "index": 42,
+      "index": 43,
       "weight": 0.397,
+      "cluster": "SYSTEM_GOVERNANCE",
+      "compressed_axiom": "Pad head and tail indices to separate 64‑byte cache lines, access them with std::atomic acquire/release, and empirically validate latency under l...",
+      "immutable_anchor": false
+    },
+    {
+      "index": 42,
+      "weight": 0.3889,
       "cluster": "SYSTEM_GOVERNANCE",
       "compressed_axiom": "Allocate each ring‑buffer head and tail on separate 64‑byte‑aligned lines from the core’s local NUMA node, pad surrounding fields, and benchmark...",
       "immutable_anchor": false
     },
     {
       "index": 41,
-      "weight": 0.3887,
+      "weight": 0.3809,
       "cluster": "SYSTEM_GOVERNANCE",
       "compressed_axiom": "Align all shared DSP structures and ring‑buffer slots to 64‑byte cache lines, replicate read‑only fields per NUMA node, and replace the lock‑free...",
       "immutable_anchor": false
     },
     {
       "index": 40,
-      "weight": 0.3805,
+      "weight": 0.3729,
       "cluster": "SYSTEM_GOVERNANCE",
       "compressed_axiom": "Align each per‑core merge state and ring‑buffer slots to 64‑byte cache lines, allocate on the local NUMA node, and use a lock‑free double‑buffere...",
-      "immutable_anchor": false
-    },
-    {
-      "index": 39,
-      "weight": 0.3724,
-      "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Align each shared DSP state to a 64‑byte cache line and partition it per core, but replicate read‑only fields across cores and use NUMA‑aware pla...",
       "immutable_anchor": false
     }
   ]

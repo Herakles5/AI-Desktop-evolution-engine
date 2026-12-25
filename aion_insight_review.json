@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 16:52:33",
-  "latest_generation": 265,
-  "count": 8,
+  "generated_at": "2026-12-25 16:54:14",
+  "latest_generation": 266,
+  "count": 9,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 265,
+      "last_generation": 265,
+      "count": 1,
+      "insight": "Pad head and tail indices to separate 64‑byte cache lines, access them with std::atomic acquire/release, and empirically validate latency under load to ensure ≤6.94 ms, …",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 265,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical system parameters include: 1) Audio sample rate (48 kHz) and frame granularity (144 H…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 264,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Key parameters: 64‑byte cache‑line alignment, per‑core ring buffers (size 2^n slots, each slot…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -80,11 +95,11 @@
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
-      "generation": 235,
+      "generation": 236,
       "last_generation": 260,
-      "count": 26,
+      "count": 25,
       "insight": "Bounded context budgets and domain-specific verification checks prevent silent pipeline stalls.",
-      "suggestion": "Wiederholt sich über 26 Generationen (Gen 235–260) → als Automatisierung/Feature umsetzen statt erneut zu lernen. Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "suggestion": "Wiederholt sich über 25 Generationen (Gen 236–260) → als Automatisierung/Feature umsetzen statt erneut zu lernen. Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
         "empirical_evaluator.py",
