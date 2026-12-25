@@ -1,8 +1,22 @@
 {
-  "generated_at": "2026-12-25 19:18:21",
-  "latest_generation": 356,
+  "generated_at": "2026-12-25 19:20:03",
+  "latest_generation": 357,
   "count": 33,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 356,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical system parameters: - Input: 250 stations × 1 Hz GNSS strain‑rate → ~250 samples/s, ea…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +31,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 355,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical parameters: 144 Hz audio DSP tick (≈6.94 ms period), target ≤2 ms AV latency, 99.5 % …",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -408,17 +408,16 @@
       "kind": "rule"
     },
     {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 326,
-      "last_generation": 326,
+      "category": "ERWEITERUNG",
+      "priority": "mittel",
+      "generation": 356,
+      "last_generation": 356,
       "count": 1,
-      "insight": "Allocate each SPSC ring buffer, its padded atomic counters, and pinned DMA region on the GPU‑attached NUMA node using 2 MiB huge pages, but verify PCIe transfer latency …",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "insight": "Allocate each lock‑free SPSC ring and its head/tail counters on a 2 MiB huge page local to the GPU‑attached NUMA node, pin producer and consumer threads to that socket, …",
+      "suggestion": "Wissensgraph nutzbar machen: Graph-Export/Visualisierung, Suche über Episoden, automatische Cluster-Zusammenfassungen im Dashboard anzeigen.",
       "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
+        "aion_episodic_graph.py",
+        "topological_memory.py"
       ],
       "kind": "rule"
     },
