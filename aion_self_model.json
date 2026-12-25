@@ -52,7 +52,7 @@
     "mood": "confident",
     "confidence": 0.99,
     "uncertainty": 0.01,
-    "last_update": "2026-12-25T20:06:22",
+    "last_update": "2026-12-25T20:07:32",
     "stress": 0,
     "curiosity": 0.101,
     "satisfaction": 1
@@ -409,6 +409,14 @@
       "score": 1.0,
       "issues": [],
       "action": "adopt_rule:Place ring‑buffer data on local NUMA pages, align head/tail to separate cache lines, and use explicit remote‑write copy or double‑buffering so consumers read only locally‑resident data; update any rem"
+    },
+    {
+      "ts": "2026-12-25T20:07:32",
+      "type": "value_check",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "action": "adopt_rule:Place each SPSC ring buffer, its 64‑byte‑aligned head/tail counters, and SIMD‑BLAKE3 worker threads on the same NUMA node, back the buffer with 2 MiB huge pages, and allocate the input chunks on that "
     }
   ],
   "outcomes": [
@@ -727,6 +735,14 @@
     {
       "ts": "2026-12-25T20:06:22",
       "action": "adopt_rule gen 386",
+      "expected": "useful verified rule",
+      "actual": "SELECTIVE_FOLDING",
+      "success": true,
+      "lesson": ""
+    },
+    {
+      "ts": "2026-12-25T20:07:32",
+      "action": "adopt_rule gen 387",
       "expected": "useful verified rule",
       "actual": "SELECTIVE_FOLDING",
       "success": true,

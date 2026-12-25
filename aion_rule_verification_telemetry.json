@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25 20:05:53",
+  "updated_at": "2026-12-25 20:07:18",
   "last": {
-    "timestamp": "2026-12-25 20:05:53",
+    "timestamp": "2026-12-25 20:07:18",
     "passed": true,
     "checks": {
       "non_empty": true,
@@ -14,35 +14,14 @@
       "axiom0_protection": true
     },
     "failed": [],
-    "grounding": 0.741,
-    "drift": 0.1396,
-    "novelty": 0.851,
-    "candidate_preview": "Place ring‑buffer data on local NUMA pages, align head/tail to separate cache lines, and use explicit remote‑write copy or double‑buffering so consumers read only locally‑resident ",
-    "generation": 386,
+    "grounding": 0.862,
+    "drift": 0.1437,
+    "novelty": 0.826,
+    "candidate_preview": "Place each SPSC ring buffer, its 64‑byte‑aligned head/tail counters, and SIMD‑BLAKE3 worker threads on the same NUMA node, back the buffer with 2 MiB huge pages, and allocate the i",
+    "generation": 387,
     "action": "accepted"
   },
   "history": [
-    {
-      "timestamp": "2026-12-25 17:23:17",
-      "passed": true,
-      "checks": {
-        "non_empty": true,
-        "english_or_neutral": true,
-        "not_contradiction": true,
-        "not_duplicate_exact": true,
-        "grounding_ok": true,
-        "drift_ok": true,
-        "novelty_ok": true,
-        "axiom0_protection": true
-      },
-      "failed": [],
-      "grounding": 0.919,
-      "drift": 0.1154,
-      "novelty": 0.857,
-      "candidate_preview": "Pin producer/consumer threads and their 64‑byte‑aligned lock‑free rings to the same NUMA node, enforce placement with mbind/numactl, and continuously verify page locality, re‑bindi",
-      "generation": 285,
-      "action": "accepted"
-    },
     {
       "timestamp": "2026-12-25 17:24:15",
       "passed": true,
@@ -2120,6 +2099,27 @@
       "novelty": 0.851,
       "candidate_preview": "Place ring‑buffer data on local NUMA pages, align head/tail to separate cache lines, and use explicit remote‑write copy or double‑buffering so consumers read only locally‑resident ",
       "generation": 386,
+      "action": "accepted"
+    },
+    {
+      "timestamp": "2026-12-25 20:07:18",
+      "passed": true,
+      "checks": {
+        "non_empty": true,
+        "english_or_neutral": true,
+        "not_contradiction": true,
+        "not_duplicate_exact": true,
+        "grounding_ok": true,
+        "drift_ok": true,
+        "novelty_ok": true,
+        "axiom0_protection": true
+      },
+      "failed": [],
+      "grounding": 0.862,
+      "drift": 0.1437,
+      "novelty": 0.826,
+      "candidate_preview": "Place each SPSC ring buffer, its 64‑byte‑aligned head/tail counters, and SIMD‑BLAKE3 worker threads on the same NUMA node, back the buffer with 2 MiB huge pages, and allocate the i",
+      "generation": 387,
       "action": "accepted"
     }
   ],
