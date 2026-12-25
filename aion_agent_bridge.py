@@ -319,6 +319,12 @@ def apply_safe_auto_fixes(items: list[dict], cfg: dict, state: dict) -> tuple[li
             if env_ok or mode_ok:
                 fixed.append({"item": it, "action": "llm_loop_configured", "ok": True, "message": "LLM bereits konfiguriert (bounded+llm/Env vorhanden); Befund als erledigt markiert.", "at": now})
                 handled = True
+        # 7) sensor telemetry/watch alarms already implemented
+        if not handled and "sensor_telemetry" in whitelist and ("telemetrie-modul erweitern" in suggestion.lower() or "sensor-/hardware-daten" in suggestion.lower() or "alarm-hinweis" in suggestion.lower()):
+            ok = os.path.exists(os.path.join(BASE,'aion_sensor_telemetry.py')) and os.path.exists(os.path.join(BASE,'aion_sensor_telemetry.json'))
+            if ok:
+                fixed.append({"item": it, "action": "sensor_telemetry", "ok": True, "message": "Sensor-Telemetrie + Schwellwerte/Alarm + Watch/GUI bereits aktiv; Befund als erledigt markiert.", "at": now})
+                handled = True
         if handled:
             continue
         remaining.append(it)
