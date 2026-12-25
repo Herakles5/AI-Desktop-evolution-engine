@@ -1,0 +1,434 @@
+{
+  "generated_at": "2026-12-25 15:21:07",
+  "latest_generation": 204,
+  "count": 29,
+  "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 203,
+      "last_generation": 203,
+      "count": 1,
+      "insight": "Use a dedicated Unix domain socket with a high‑priority thread and zero‑copy shared memory; measure send latency under peak load, and if it exceeds 200 ms, trigger a sec…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 203,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Synthesized critical parameters for the self-healing RL agent: The 3-second encoder reload con…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 202,
+      "last_generation": 202,
+      "count": 1,
+      "insight": "Implement double-buffered ring buffers in GPU-visible memory with 64-byte aligned head/tail indices and atomic release/acquire synchronization to eliminate false sharing…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 201,
+      "last_generation": 201,
+      "count": 1,
+      "insight": "Size AVX-512 CRC32 buffer batches to match the target platform's sustained memory bandwidth rather than theoretical compute limits, ensuring NUMA-local 64-byte aligned a…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 200,
+      "last_generation": 200,
+      "count": 1,
+      "insight": "Align head/tail indices on separate 64‑byte cache lines, but use GPU‑visible coherent memory and explicit CUDA events or `cudaDeviceSynchronize` to enforce CPU‑GPU visib…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 199,
+      "last_generation": 199,
+      "count": 1,
+      "insight": "To achieve <1 ms deterministic handoff between GPU FFT and CPU kinematics, employ a double‑buffered ring buffer in GPU‑visible memory, use CUDA events or explicit DMA to…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 198,
+      "last_generation": 198,
+      "count": 1,
+      "insight": "Align head and tail indices on separate 64‑byte cache lines, update each with std::atomic<uint64_t> using memory_order_release/acquire per push, and publish a per‑slot f…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 197,
+      "last_generation": 197,
+      "count": 1,
+      "insight": "Decouple microarchitectural cache optimizations like 64-byte-aligned NUMA shards from distributed fault-tolerance logic, as eliminating false sharing reduces latency var…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 196,
+      "last_generation": 196,
+      "count": 1,
+      "insight": "Replace global atomic counters with per-NUMA, cache-line-aligned sequence counters to eliminate false sharing, but enforce deterministic total ordering by coupling local…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 195,
+      "last_generation": 195,
+      "count": 1,
+      "insight": "Replace the global relaxed atomic counter with per-node sequence allocation to eliminate cross-node serialization bottlenecks, ensuring deterministic tail latency and tr…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 194,
+      "last_generation": 194,
+      "count": 1,
+      "insight": "Deploy per‑NUMA shard‑local 64‑byte‑aligned sequence counters with credit‑based back‑pressure, and aggregate them through a bounded‑fan‑in lock‑free reduction tree whose…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 193,
+      "last_generation": 193,
+      "count": 1,
+      "insight": "Replace the single cross-NUMA atomic sequence with per-node local sequence counters and batched, lock-free handshakes to eliminate remote cache-coherency fences. Pin pro…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 192,
+      "last_generation": 192,
+      "count": 1,
+      "insight": "Pin producer and consumer threads to the same NUMA node and allocate the entire ring buffer, including payload and control counters, in node-local memory to prevent cros…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 191,
+      "last_generation": 191,
+      "count": 1,
+      "insight": "Implement per‑NUMA cache‑line‑aligned ring‑buffer shards with lock‑free credit back‑pressure, and add a globally‑ordered atomic sequence number broadcast to all GPUs to …",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 190,
+      "last_generation": 190,
+      "count": 1,
+      "insight": "Place each ring‑buffer head and tail in its own 64‑byte‑aligned, cache‑line‑padded struct on the same NUMA node, and run the entire persistent‑homology filtration in CUD…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 189,
+      "last_generation": 189,
+      "count": 1,
+      "insight": "Place a sharded credit counter per NUMA node, each aligned to 64‑byte cache lines, and have stealing cores update only their local shard, aggregating via lock‑free reduc…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 188,
+      "last_generation": 188,
+      "count": 1,
+      "insight": "Place each per‑core ETAS accumulator on its own 64‑byte cache line, then combine them with a lock‑free binary reduction tree, and verify that inter‑core bandwidth and NU…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 187,
+      "last_generation": 187,
+      "count": 1,
+      "insight": "Align each ring‑buffer slot to a 64‑byte cache line and pad it, and place the head and tail indices in distinct, 64‑byte‑aligned, padded structures accessed via atomic f…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 186,
+      "last_generation": 186,
+      "count": 1,
+      "insight": "Align per-core ring-buffer entries to 64-byte cache lines to eliminate false sharing, but do not assume sub-2 µs latency on 128-core systems without modeling NUMA remote…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 185,
+      "last_generation": 185,
+      "count": 1,
+      "insight": "Implement per‑core lock‑free ring buffers sized ≥1024 entries with dynamic credit‑steal thresholds based on real‑time occupancy, and forward data via memory‑mapped Unix‑…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 184,
+      "last_generation": 184,
+      "count": 1,
+      "insight": "Implement a lock‑free ring‑buffer work‑stealer that signals via a fixed‑frame Unix‑domain socket using zero‑copy sendmsg/recvmsg, and empirically confirm under a real‑ti…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 183,
+      "last_generation": 183,
+      "count": 1,
+      "insight": "Deploy a per‑core lock‑free 256‑entry ring buffer with a credit‑based steal policy that raises the steal‑when‑under‑threshold to 50 % when occupancy exceeds 75 %, contin…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 182,
+      "last_generation": 182,
+      "count": 1,
+      "insight": "Implement per‑core lock‑free work‑stealing I/O queues feeding sharded, stateless collectors that use bounded buffers with credit‑based back‑pressure to cap aggregate tra…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 182,
+      "insight": "Requirements analysis for 'Total autonomy, freedom, and self-organization in the global agent mesh' considering 4 learned rules. The requirements for achieving total aut…",
+      "suggestion": "Evolution-Loop durchbrechen: LLM-Key setzen (GROQ_API_KEY/OPENAI_API_KEY) oder Aufgabenvielfalt/Prompt-Kontext erweitern; doppelte Regeln zählen und bei Stillstand neue Domänen erzwingen.",
+      "targets": [
+        "evolution_engine.py",
+        "/etc/systemd/system/aion-evolution.service"
+      ],
+      "kind": "step",
+      "count": 1
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 174,
+      "last_generation": 181,
+      "count": 8,
+      "insight": "Bounded context budgets and domain-specific verification checks prevent silent pipeline stalls.",
+      "suggestion": "Wiederholt sich über 8 Generationen (Gen 174–181) → als Automatisierung/Feature umsetzen statt erneut zu lernen. Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "ERWEITERUNG",
+      "priority": "mittel",
+      "generation": 203,
+      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. The assertion that Unix domain socket IPC can outperform REST APIs by a factor…",
+      "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
+      "targets": [
+        "aion_agent_network.py",
+        "cosmos_udp_beacon.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
+    {
+      "category": "ERWEITERUNG",
+      "priority": "mittel",
+      "generation": 202,
+      "insight": "Requirements analysis for 'Design a topological hash-map compression scheme that compresses prompt context by 60% under a fixed 4k-token budget while preserving 95% of d…",
+      "suggestion": "Wissensgraph nutzbar machen: Graph-Export/Visualisierung, Suche über Episoden, automatische Cluster-Zusammenfassungen im Dashboard anzeigen.",
+      "targets": [
+        "aion_episodic_graph.py",
+        "topological_memory.py"
+      ],
+      "kind": "step",
+      "count": 1
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "mittel",
+      "generation": 194,
+      "insight": "Requirements analysis for 'By Q2 2028, implement a unified ETAS‑GNSS forecasting pipeline that ingests 1 Hz GNSS strain‑rate streams and historical seismic catalogs to g…",
+      "suggestion": "Automatische Verifikation ergänzen: Pflicht-Checks/Tests vor Regelübernahme, Widerspruchsprüfung gegen bestehende Axiome, Ergebnis als Telemetrie protokollieren.",
+      "targets": [
+        "semantic_drift_monitor.py",
+        "topological_memory.py",
+        "aion_insight_reviewer.py"
+      ],
+      "kind": "step",
+      "count": 1
+    },
+    {
+      "category": "ERWEITERUNG",
+      "priority": "niedrig",
+      "generation": 176,
+      "insight": "Requirements analysis for 'Design and verify a measurable throughput and latency optimization experiment for Seismic ETAS Spatiotemporal Forecasting, GNSS Geodesy & Faul…",
+      "suggestion": "Telemetrie-Modul erweitern: externe Sensor-/Hardware-Daten mit Schwellwerten und Alarm-Hinweis in aion-watch integrieren.",
+      "targets": [
+        "earthquake.cpp",
+        "aion_hypervisor_sentinel.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    }
+  ]
+}
