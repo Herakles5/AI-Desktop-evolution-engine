@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-25 15:50:41",
-  "latest_generation": 224,
-  "count": 33,
+  "generated_at": "2026-12-25 15:52:12",
+  "latest_generation": 225,
+  "count": 31,
   "items": [
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
-      "generation": 223,
-      "last_generation": 223,
-      "count": 1,
-      "insight": "Align shared DSP state to 64-byte cache lines to mitigate false sharing, but decouple audio rendering from kinematics updates via double-buffering to respect WebAudio's …",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "generation": 221,
+      "last_generation": 224,
+      "count": 3,
+      "insight": "Bounded context budgets and domain-specific verification checks prevent silent pipeline stalls.",
+      "suggestion": "Wiederholt sich über 3 Generationen (Gen 221–224) → als Automatisierung/Feature umsetzen statt erneut zu lernen. Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
         "empirical_evaluator.py",
@@ -21,7 +21,7 @@
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
-      "generation": 223,
+      "generation": 224,
       "insight": "Synthesize critical system parameters and identify structural bottlenecks. Autonomous heuristic iteration: Task 'Synthesize critical system parameters and identify struc…",
       "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
@@ -35,10 +35,10 @@
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
-      "generation": 221,
-      "last_generation": 222,
-      "count": 2,
-      "insight": "Bounded context budgets and domain-specific verification checks prevent silent pipeline stalls.",
+      "generation": 223,
+      "last_generation": 223,
+      "count": 1,
+      "insight": "Align shared DSP state to 64-byte cache lines to mitigate false sharing, but decouple audio rendering from kinematics updates via double-buffering to respect WebAudio's …",
       "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
@@ -393,24 +393,9 @@
       "kind": "rule"
     },
     {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 194,
-      "last_generation": 194,
-      "count": 1,
-      "insight": "Deploy per‑NUMA shard‑local 64‑byte‑aligned sequence counters with credit‑based back‑pressure, and aggregate them through a bounded‑fan‑in lock‑free reduction tree whose…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
       "category": "ERWEITERUNG",
       "priority": "mittel",
-      "generation": 223,
+      "generation": 224,
       "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. Autonomous heuristic iteration: Task 'Multi-agent network interaction: Discour…",
       "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
       "targets": [
@@ -460,20 +445,6 @@
       "targets": [
         "aion_episodic_graph.py",
         "topological_memory.py"
-      ],
-      "kind": "step",
-      "count": 1
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "mittel",
-      "generation": 194,
-      "insight": "Requirements analysis for 'By Q2 2028, implement a unified ETAS‑GNSS forecasting pipeline that ingests 1 Hz GNSS strain‑rate streams and historical seismic catalogs to g…",
-      "suggestion": "Automatische Verifikation ergänzen: Pflicht-Checks/Tests vor Regelübernahme, Widerspruchsprüfung gegen bestehende Axiome, Ergebnis als Telemetrie protokollieren.",
-      "targets": [
-        "semantic_drift_monitor.py",
-        "topological_memory.py",
-        "aion_insight_reviewer.py"
       ],
       "kind": "step",
       "count": 1
