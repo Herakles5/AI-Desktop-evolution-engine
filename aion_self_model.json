@@ -52,9 +52,9 @@
     "mood": "confident",
     "confidence": 0.99,
     "uncertainty": 0.01,
-    "last_update": "2026-12-25T19:55:49",
+    "last_update": "2026-12-25T19:57:32",
     "stress": 0,
-    "curiosity": 0.111,
+    "curiosity": 0.107,
     "satisfaction": 1
   },
   "history": [
@@ -353,6 +353,14 @@
       "score": 1.0,
       "issues": [],
       "action": "adopt_rule:Place the SPSC ring buffer on a 2 MiB huge page, align head and tail to distinct 64‑byte cache lines, use release/acquire atomics, and batch‑prefetch payloads while pinning threads to real‑time cores "
+    },
+    {
+      "ts": "2026-12-25T19:57:32",
+      "type": "value_check",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "action": "adopt_rule:Allocate 256 KB, 64‑byte‑aligned GNSS chunks in pinned huge‑page memory, feed them into a double‑buffered SPSC ring, and launch each via cudaMemcpyAsync on a dedicated stream, confirming ingest‑to‑ker"
     }
   ],
   "outcomes": [
@@ -615,6 +623,14 @@
     {
       "ts": "2026-12-25T19:55:49",
       "action": "adopt_rule gen 379",
+      "expected": "useful verified rule",
+      "actual": "SELECTIVE_FOLDING",
+      "success": true,
+      "lesson": ""
+    },
+    {
+      "ts": "2026-12-25T19:57:32",
+      "action": "adopt_rule gen 380",
       "expected": "useful verified rule",
       "actual": "SELECTIVE_FOLDING",
       "success": true,
