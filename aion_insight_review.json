@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-25 20:46:09",
-  "latest_generation": 413,
+  "generated_at": "2026-12-25 20:47:18",
+  "latest_generation": 414,
   "count": 17,
   "items": [
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
       "generation": 394,
-      "last_generation": 412,
-      "count": 18,
+      "last_generation": 413,
+      "count": 19,
       "insight": "Bounded context budgets and domain-specific verification checks prevent silent pipeline stalls.",
-      "suggestion": "Wiederholt sich über 18 Generationen (Gen 394–412) → als Automatisierung/Feature umsetzen statt erneut zu lernen. Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "suggestion": "Wiederholt sich über 19 Generationen (Gen 394–413) → als Automatisierung/Feature umsetzen statt erneut zu lernen. Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
         "empirical_evaluator.py",
@@ -21,7 +21,7 @@
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
-      "generation": 412,
+      "generation": 413,
       "insight": "Synthesize critical system parameters and identify structural bottlenecks. Autonomous heuristic iteration: Task 'Synthesize critical system parameters and identify struc…",
       "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
@@ -181,24 +181,9 @@
       "kind": "rule"
     },
     {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 383,
-      "last_generation": 383,
-      "count": 1,
-      "insight": "Place each lock‑free SPSC ring buffer on a NUMA‑local 2 MiB huge page, align head and tail to separate 64‑byte cache lines, and pin producer and consumer to distinct cor…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
       "category": "ERWEITERUNG",
       "priority": "mittel",
-      "generation": 412,
+      "generation": 413,
       "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. Autonomous heuristic iteration: Task 'Multi-agent network interaction: Discour…",
       "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
       "targets": [
@@ -236,6 +221,19 @@
         "topological_memory.py"
       ],
       "kind": "rule"
+    },
+    {
+      "category": "NEUES FEATURE",
+      "priority": "niedrig",
+      "generation": 413,
+      "insight": "Requirements analysis for 'Implement a self-healing hysteresis controller that automatically degrades AION2’s vision-language model to a lightweight fallback policy upon…",
+      "suggestion": "Neues Feature 'Selbstheilung/Watchdog': Dienst-Health prüfen, bei Fehlern Telemetrie sichern und automatisch Neustart mit Diagnose-Log auslösen.",
+      "targets": [
+        "/etc/systemd/system/aion-evolution.service",
+        "aion_insight_reviewer.py"
+      ],
+      "kind": "step",
+      "count": 1
     },
     {
       "category": "ERWEITERUNG",
