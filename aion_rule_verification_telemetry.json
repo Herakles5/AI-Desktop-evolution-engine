@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25 17:37:39",
+  "updated_at": "2026-12-25 17:39:54",
   "last": {
-    "timestamp": "2026-12-25 17:37:39",
+    "timestamp": "2026-12-25 17:39:54",
     "passed": true,
     "checks": {
       "non_empty": true,
@@ -14,11 +14,11 @@
       "axiom0_protection": true
     },
     "failed": [],
-    "grounding": 0.636,
-    "drift": 0.1966,
-    "novelty": 0.864,
-    "candidate_preview": "Allocate the SPSC ring buffer on one NUMA node using 2 MiB hugepages, but implement per‑core head/tail indices (or cache‑line‑aligned local counters) to eliminate cross‑socket cohe",
-    "generation": 294,
+    "grounding": 0.859,
+    "drift": 0.1282,
+    "novelty": 0.792,
+    "candidate_preview": "Allocate a cache‑line‑aligned SPSC ring buffer on huge pages per NUMA node, bind producer and consumer threads to that node, and replace futex‑based sockets with a pure user‑space ",
+    "generation": 295,
     "action": "accepted"
   },
   "history": [
@@ -2058,11 +2058,32 @@
       "candidate_preview": "Allocate the SPSC ring buffer on one NUMA node using 2 MiB hugepages, but implement per‑core head/tail indices (or cache‑line‑aligned local counters) to eliminate cross‑socket cohe",
       "generation": 294,
       "action": "accepted"
+    },
+    {
+      "timestamp": "2026-12-25 17:39:54",
+      "passed": true,
+      "checks": {
+        "non_empty": true,
+        "english_or_neutral": true,
+        "not_contradiction": true,
+        "not_duplicate_exact": true,
+        "grounding_ok": true,
+        "drift_ok": true,
+        "novelty_ok": true,
+        "axiom0_protection": true
+      },
+      "failed": [],
+      "grounding": 0.859,
+      "drift": 0.1282,
+      "novelty": 0.792,
+      "candidate_preview": "Allocate a cache‑line‑aligned SPSC ring buffer on huge pages per NUMA node, bind producer and consumer threads to that node, and replace futex‑based sockets with a pure user‑space ",
+      "generation": 295,
+      "action": "accepted"
     }
   ],
   "counts": {
-    "total": 97,
-    "passed": 97,
+    "total": 98,
+    "passed": 98,
     "failed": 0
   }
 }
