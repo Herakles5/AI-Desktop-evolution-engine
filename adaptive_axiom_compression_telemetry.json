@@ -1,20 +1,20 @@
 {
-  "timestamp": "2026-12-25 17:16:11",
+  "timestamp": "2026-12-25 17:17:53",
   "module": "AdaptiveAxiomCompressor_v4875",
   "total_axioms_in_manifold": 55,
-  "active_focal_axioms": 18,
-  "compression_ratio": 0.6727,
-  "compression_pct": 67.3,
-  "target_cluster": "COGNITIVE_ENTROPY",
-  "cognitive_load_factor": 0.6277,
+  "active_focal_axioms": 19,
+  "compression_ratio": 0.6545,
+  "compression_pct": 65.5,
+  "target_cluster": "DECENTRALIZED_MESH",
+  "cognitive_load_factor": 0.6232,
   "max_clause_chars": 149,
-  "compression_hash": "0xb41cbd91fe4c",
-  "latency_us": 9111.84,
+  "compression_hash": "0x9f280114873b",
+  "latency_us": 5670.75,
   "load_breakdown": {
-    "cognitive_load": 0.6277,
+    "cognitive_load": 0.6232,
     "fps_strain": 0.726,
     "entity_strain": 0.45,
-    "cpu_strain": 0.6017
+    "cpu_strain": 0.5792
   },
   "top_weighted_axioms": [
     {
@@ -25,31 +25,31 @@
       "immutable_anchor": true
     },
     {
-      "index": 54,
-      "weight": 0.397,
-      "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Place each GPU’s compression‑context buffer in the nearest CPU NUMA node, expose it via a lock‑free 64‑byte‑aligned memfd ring, and continuously m...",
-      "immutable_anchor": false
-    },
-    {
-      "index": 53,
-      "weight": 0.3905,
+      "index": 52,
+      "weight": 0.4391,
       "cluster": "SYSTEM_GOVERNANCE",
       "compressed_axiom": "Bind each lock‑free ring buffer to its consumer’s NUMA node with mbind, pad head/tail to a cache line, and continuously profile memory‑bandwidth...",
       "immutable_anchor": false
     },
     {
-      "index": 52,
-      "weight": 0.3841,
+      "index": 50,
+      "weight": 0.4265,
       "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "When implementing low‑latency intra‑node IPC, allocate a 64‑byte‑aligned memfd‑backed ring buffer, mbind it to the producer/consumer NUMA node, pi...",
+      "compressed_axiom": "Implement a per‑core 64‑byte‑aligned lock‑free ring buffer with cache‑line‑padded head/tail, pin DSP thread and its buffer to the same isolated co...",
       "immutable_anchor": false
     },
     {
-      "index": 51,
-      "weight": 0.3778,
+      "index": 49,
+      "weight": 0.4202,
       "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Implement a per‑core 64‑byte‑aligned lock‑free ring buffer with cache‑line‑padded head/tail, pin DSP thread and its buffer to the same isolated co...",
+      "compressed_axiom": "Pin producer and consumer threads and their mbind‑bound ring‑buffer to the same NUMA node, schedule them on local cores, and run under a real‑time...",
+      "immutable_anchor": false
+    },
+    {
+      "index": 47,
+      "weight": 0.4078,
+      "cluster": "SYSTEM_GOVERNANCE",
+      "compressed_axiom": "Allocate each core's lock‑free ring buffer from a dedicated memfd, bind its pages to the core's NUMA node with mbind, and continuously verify bind...",
       "immutable_anchor": false
     }
   ]
