@@ -1,20 +1,20 @@
 {
-  "timestamp": "2026-12-25 18:13:25",
+  "timestamp": "2026-12-25 18:14:43",
   "module": "AdaptiveAxiomCompressor_v4875",
-  "total_axioms_in_manifold": 74,
-  "active_focal_axioms": 19,
-  "compression_ratio": 0.7432,
-  "compression_pct": 74.3,
-  "target_cluster": "DECENTRALIZED_MESH",
-  "cognitive_load_factor": 0.5926,
-  "max_clause_chars": 151,
-  "compression_hash": "0xd7521e271cfb",
-  "latency_us": 8215.79,
+  "total_axioms_in_manifold": 75,
+  "active_focal_axioms": 20,
+  "compression_ratio": 0.7333,
+  "compression_pct": 73.3,
+  "target_cluster": "COGNITIVE_ENTROPY",
+  "cognitive_load_factor": 0.5881,
+  "max_clause_chars": 152,
+  "compression_hash": "0xd05d8478e61e",
+  "latency_us": 8964.62,
   "load_breakdown": {
-    "cognitive_load": 0.5926,
+    "cognitive_load": 0.5881,
     "fps_strain": 0.726,
     "entity_strain": 0.45,
-    "cpu_strain": 0.4258
+    "cpu_strain": 0.4033
   },
   "top_weighted_axioms": [
     {
@@ -25,31 +25,31 @@
       "immutable_anchor": true
     },
     {
-      "index": 70,
-      "weight": 0.6557,
-      "cluster": "DECENTRALIZED_MESH",
-      "compressed_axiom": "Allocate SPSC ring buffers on 2 MiB huge pages, pad atomics to 64‑byte lines, pin producer, consumer, and NIC DMA queue to one NUMA node, and confir...",
-      "immutable_anchor": false
-    },
-    {
-      "index": 67,
-      "weight": 0.6417,
-      "cluster": "DECENTRALIZED_MESH",
-      "compressed_axiom": "Allocate each SPSC ring buffer on a 2 MiB huge page on the same NUMA node as the NIC DMA queue and consumer thread; verify IOMMU mapping, fallback t...",
+      "index": 74,
+      "weight": 0.397,
+      "cluster": "SYSTEM_GOVERNANCE",
+      "compressed_axiom": "Allocate each pipeline stage (ingest, CDC, hash, dedup, write) to its own NUMA node, link them with 2 MiB‑aligned, 64‑byte‑padded SPSC ring buffers...",
       "immutable_anchor": false
     },
     {
       "index": 73,
-      "weight": 0.452,
+      "weight": 0.3923,
       "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Assign each producer‑consumer pair to a dedicated NUMA node with lock‑free SPSC ring buffers ≥4 MiB, 64‑byte padded, and pin NIC DMA queues, ensurin...",
+      "compressed_axiom": "Assign each producer‑consumer pair to a dedicated NUMA node with lock‑free SPSC ring buffers ≥4 MiB, 64‑byte padded, and pin NIC DMA queues, ensuring...",
       "immutable_anchor": false
     },
     {
-      "index": 68,
-      "weight": 0.4284,
+      "index": 72,
+      "weight": 0.3876,
       "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Place AudioWorklet producer and DSP consumer on the same NUMA socket, allocate a 2 MiB huge‑page ring buffer, pad atomics to cache lines, pin thread...",
+      "compressed_axiom": "Allocate the 2 MiB SPSC ring buffer on a single NUMA node, pad head/tail to separate 64‑byte lines, pin both threads, and continuously monitor their...",
+      "immutable_anchor": false
+    },
+    {
+      "index": 71,
+      "weight": 0.3829,
+      "cluster": "SYSTEM_GOVERNANCE",
+      "compressed_axiom": "Place the 2 MiB MAP_HUGETLB ring buffer and its padded head/tail indices on the producer/consumer/NIC NUMA node, and also co‑locate NIC driver queues...",
       "immutable_anchor": false
     }
   ]
