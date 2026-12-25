@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25 16:58:57",
+  "updated_at": "2026-12-25 17:00:17",
   "last": {
-    "timestamp": "2026-12-25 16:58:57",
+    "timestamp": "2026-12-25 17:00:17",
     "passed": true,
     "checks": {
       "non_empty": true,
@@ -14,11 +14,11 @@
       "axiom0_protection": true
     },
     "failed": [],
-    "grounding": 0.862,
-    "drift": 0.134,
-    "novelty": 0.83,
-    "candidate_preview": "Pin each factor‑graph edge’s sensor streams and lock‑free ring buffers to one NUMA node, pad indices on separate cache lines, and bind edge‑processing threads to that node; verify ",
-    "generation": 269,
+    "grounding": 0.919,
+    "drift": 0.1259,
+    "novelty": 0.812,
+    "candidate_preview": "Allocate each core's lock‑free ring buffer from a dedicated memfd, bind its pages to the core's NUMA node with mbind, and continuously verify binding; pad head/tail atomics to sepa",
+    "generation": 270,
     "action": "accepted"
   },
   "history": [
@@ -1554,11 +1554,32 @@
       "candidate_preview": "Pin each factor‑graph edge’s sensor streams and lock‑free ring buffers to one NUMA node, pad indices on separate cache lines, and bind edge‑processing threads to that node; verify ",
       "generation": 269,
       "action": "accepted"
+    },
+    {
+      "timestamp": "2026-12-25 17:00:17",
+      "passed": true,
+      "checks": {
+        "non_empty": true,
+        "english_or_neutral": true,
+        "not_contradiction": true,
+        "not_duplicate_exact": true,
+        "grounding_ok": true,
+        "drift_ok": true,
+        "novelty_ok": true,
+        "axiom0_protection": true
+      },
+      "failed": [],
+      "grounding": 0.919,
+      "drift": 0.1259,
+      "novelty": 0.812,
+      "candidate_preview": "Allocate each core's lock‑free ring buffer from a dedicated memfd, bind its pages to the core's NUMA node with mbind, and continuously verify binding; pad head/tail atomics to sepa",
+      "generation": 270,
+      "action": "accepted"
     }
   ],
   "counts": {
-    "total": 73,
-    "passed": 73,
+    "total": 74,
+    "passed": 74,
     "failed": 0
   }
 }
