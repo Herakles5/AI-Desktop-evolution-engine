@@ -1308,6 +1308,14 @@ class AutonomousEvolutionEngine:
                 build_summary()
         except Exception as e:
             print(f"[GRAPH EXPORT WARN] {e}")
+        # Demo verification (sandbox)
+        try:
+            if self.knowledge_base.get("generation", 0) % 10 == 0:
+                from aion_demo_verifier import verify_all
+                dr=verify_all()
+                print(f"[DEMO VERIFY] {dr['ok']}/{dr['total']} ok")
+        except Exception as e:
+            print(f"[DEMO VERIFY WARN] {e}")
 
         # Humanoid learning: episodic memory + self-model + outcome learning + curiosity
         try:
