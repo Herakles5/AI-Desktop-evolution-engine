@@ -456,6 +456,19 @@ def main() -> int:
             for entry in auto_fixed:
                 print(f"  - {entry['action']}: {entry['message']}")
     if not new_items:
+        # Auto-fixed items: send compact summary (no spam)
+        if auto_fixed and not args.dry_run:
+            lines = [f"[AION NEXUS → Agent] {len(auto_fixed)} Befund(e) automatisch erledigt/markiert (Gen {review.get('latest_generation',0)}):"]
+            for entry in auto_fixed[:5]:
+                it = entry['item']
+                lines.append(f"- [{it.get('category')}|{it.get('priority')}] Gen {it.get('generation')}: {entry.get('action')} — {(it.get('insight') or '')[:120]}")
+            lines.append("Details: " + REVIEW_FILE)
+            msg = "\n".join(lines)
+            print(msg)
+            try:
+                send_prompt(msg)
+            except Exception as e:
+                print(f"[AION BRIDGE] Auto-fix Nachricht fehlgeschlagen: {e}", file=sys.stderr)
         return 0
 
     # Anti-Spam: max 5 pro Lauf, Rest als gesehen markieren (Zusammenfassung)
