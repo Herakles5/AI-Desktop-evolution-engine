@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25 16:56:01",
+  "updated_at": "2026-12-25 16:57:19",
   "last": {
-    "timestamp": "2026-12-25 16:56:01",
+    "timestamp": "2026-12-25 16:57:19",
     "passed": true,
     "checks": {
       "non_empty": true,
@@ -15,10 +15,10 @@
     },
     "failed": [],
     "grounding": 0.862,
-    "drift": 0.1406,
-    "novelty": 0.86,
-    "candidate_preview": "Allocate each core’s lock‑free ring buffer and its deduplication hash shard on the same NUMA node, and exchange metadata via a node‑local memory region (e.g., mmap‑based ring or so",
-    "generation": 267,
+    "drift": 0.1423,
+    "novelty": 0.87,
+    "candidate_preview": "Align each ring‑buffer head/tail counter to its own cache line in NUMA‑local pools, and use a lightweight hysteresis‑based meta‑learner that throttles only when occupancy exceeds 7",
+    "generation": 268,
     "action": "accepted"
   },
   "history": [
@@ -1512,11 +1512,32 @@
       "candidate_preview": "Allocate each core’s lock‑free ring buffer and its deduplication hash shard on the same NUMA node, and exchange metadata via a node‑local memory region (e.g., mmap‑based ring or so",
       "generation": 267,
       "action": "accepted"
+    },
+    {
+      "timestamp": "2026-12-25 16:57:19",
+      "passed": true,
+      "checks": {
+        "non_empty": true,
+        "english_or_neutral": true,
+        "not_contradiction": true,
+        "not_duplicate_exact": true,
+        "grounding_ok": true,
+        "drift_ok": true,
+        "novelty_ok": true,
+        "axiom0_protection": true
+      },
+      "failed": [],
+      "grounding": 0.862,
+      "drift": 0.1423,
+      "novelty": 0.87,
+      "candidate_preview": "Align each ring‑buffer head/tail counter to its own cache line in NUMA‑local pools, and use a lightweight hysteresis‑based meta‑learner that throttles only when occupancy exceeds 7",
+      "generation": 268,
+      "action": "accepted"
     }
   ],
   "counts": {
-    "total": 71,
-    "passed": 71,
+    "total": 72,
+    "passed": 72,
     "failed": 0
   }
 }
