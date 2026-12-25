@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25 18:15:16",
+  "updated_at": "2026-12-25 18:16:33",
   "last": {
-    "timestamp": "2026-12-25 18:15:16",
+    "timestamp": "2026-12-25 18:16:33",
     "passed": true,
     "checks": {
       "non_empty": true,
@@ -14,35 +14,14 @@
       "axiom0_protection": true
     },
     "failed": [],
-    "grounding": 0.859,
-    "drift": 0.1402,
-    "novelty": 0.875,
-    "candidate_preview": "Place each SPSC ring‑buffer atomic (head for producer, tail for consumer) on the updating thread’s NUMA node, pad to 64 B, and maintain a local cached copy on the opposite node to ",
-    "generation": 316,
+    "grounding": 0.862,
+    "drift": 0.1333,
+    "novelty": 0.8,
+    "candidate_preview": "Allocate each lock‑free SPSC ring buffer on a 2 MiB huge page and bind producer, consumer, and its CUDA DMA queue to the same NUMA node; monitor latency with perf‑stat and, if aver",
+    "generation": 317,
     "action": "accepted"
   },
   "history": [
-    {
-      "timestamp": "2026-12-25 15:39:59",
-      "passed": true,
-      "checks": {
-        "non_empty": true,
-        "english_or_neutral": true,
-        "not_contradiction": true,
-        "not_duplicate_exact": true,
-        "grounding_ok": true,
-        "drift_ok": true,
-        "novelty_ok": true,
-        "axiom0_protection": true
-      },
-      "failed": [],
-      "grounding": 0.889,
-      "drift": 0.1113,
-      "novelty": 0.889,
-      "candidate_preview": "Use a double‑buffered ring buffer in pinned host memory with per‑slot sequence counters; copy each slot to device memory in one CUDA stream while launching inference in a second st",
-      "generation": 217,
-      "action": "accepted"
-    },
     {
       "timestamp": "2026-12-25 15:41:27",
       "passed": true,
@@ -2120,6 +2099,27 @@
       "novelty": 0.875,
       "candidate_preview": "Place each SPSC ring‑buffer atomic (head for producer, tail for consumer) on the updating thread’s NUMA node, pad to 64 B, and maintain a local cached copy on the opposite node to ",
       "generation": 316,
+      "action": "accepted"
+    },
+    {
+      "timestamp": "2026-12-25 18:16:33",
+      "passed": true,
+      "checks": {
+        "non_empty": true,
+        "english_or_neutral": true,
+        "not_contradiction": true,
+        "not_duplicate_exact": true,
+        "grounding_ok": true,
+        "drift_ok": true,
+        "novelty_ok": true,
+        "axiom0_protection": true
+      },
+      "failed": [],
+      "grounding": 0.862,
+      "drift": 0.1333,
+      "novelty": 0.8,
+      "candidate_preview": "Allocate each lock‑free SPSC ring buffer on a 2 MiB huge page and bind producer, consumer, and its CUDA DMA queue to the same NUMA node; monitor latency with perf‑stat and, if aver",
+      "generation": 317,
       "action": "accepted"
     }
   ],

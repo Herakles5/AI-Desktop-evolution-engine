@@ -1,20 +1,20 @@
 {
-  "timestamp": "2026-12-25 18:14:43",
+  "timestamp": "2026-12-25 18:16:17",
   "module": "AdaptiveAxiomCompressor_v4875",
-  "total_axioms_in_manifold": 75,
+  "total_axioms_in_manifold": 76,
   "active_focal_axioms": 20,
-  "compression_ratio": 0.7333,
-  "compression_pct": 73.3,
+  "compression_ratio": 0.7368,
+  "compression_pct": 73.7,
   "target_cluster": "COGNITIVE_ENTROPY",
-  "cognitive_load_factor": 0.5881,
+  "cognitive_load_factor": 0.5874,
   "max_clause_chars": 152,
-  "compression_hash": "0xd05d8478e61e",
-  "latency_us": 8964.62,
+  "compression_hash": "0x59d3bd8b4c40",
+  "latency_us": 8101.64,
   "load_breakdown": {
-    "cognitive_load": 0.5881,
+    "cognitive_load": 0.5874,
     "fps_strain": 0.726,
     "entity_strain": 0.45,
-    "cpu_strain": 0.4033
+    "cpu_strain": 0.4
   },
   "top_weighted_axioms": [
     {
@@ -25,31 +25,31 @@
       "immutable_anchor": true
     },
     {
-      "index": 74,
+      "index": 75,
       "weight": 0.397,
+      "cluster": "SYSTEM_GOVERNANCE",
+      "compressed_axiom": "Place each SPSC ring‑buffer atomic (head for producer, tail for consumer) on the updating thread’s NUMA node, pad to 64 B, and maintain a local cache...",
+      "immutable_anchor": false
+    },
+    {
+      "index": 74,
+      "weight": 0.3923,
       "cluster": "SYSTEM_GOVERNANCE",
       "compressed_axiom": "Allocate each pipeline stage (ingest, CDC, hash, dedup, write) to its own NUMA node, link them with 2 MiB‑aligned, 64‑byte‑padded SPSC ring buffers...",
       "immutable_anchor": false
     },
     {
       "index": 73,
-      "weight": 0.3923,
+      "weight": 0.3877,
       "cluster": "SYSTEM_GOVERNANCE",
       "compressed_axiom": "Assign each producer‑consumer pair to a dedicated NUMA node with lock‑free SPSC ring buffers ≥4 MiB, 64‑byte padded, and pin NIC DMA queues, ensuring...",
       "immutable_anchor": false
     },
     {
       "index": 72,
-      "weight": 0.3876,
+      "weight": 0.3831,
       "cluster": "SYSTEM_GOVERNANCE",
       "compressed_axiom": "Allocate the 2 MiB SPSC ring buffer on a single NUMA node, pad head/tail to separate 64‑byte lines, pin both threads, and continuously monitor their...",
-      "immutable_anchor": false
-    },
-    {
-      "index": 71,
-      "weight": 0.3829,
-      "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Place the 2 MiB MAP_HUGETLB ring buffer and its padded head/tail indices on the producer/consumer/NIC NUMA node, and also co‑locate NIC driver queues...",
       "immutable_anchor": false
     }
   ]
