@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 19:32:15",
-  "latest_generation": 365,
+  "generated_at": "2026-12-25 19:33:31",
+  "latest_generation": 366,
   "count": 34,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 365,
+      "last_generation": 365,
+      "count": 1,
+      "insight": "Place each 64‑bit head/tail counter on a distinct 64‑byte‑aligned cache line, pad surrounding memory, and synchronize SPSC hand‑off with release‑store/acquire‑load while…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 365,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical parameters: - Data rates: 360° lidar (~1 M pts @ 10 Hz ≈ 10 M pts/s), 4K video (3840×…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 364,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical system parameters: max input length 128k tokens, target compression ≥40%, homology‑pr…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -461,21 +476,6 @@
         "aion_agent_network.py",
         "cosmos_udp_beacon.py",
         "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "mittel",
-      "generation": 335,
-      "last_generation": 335,
-      "count": 1,
-      "insight": "Always allocate the latest checkpoint on a per‑NUMA RAM‑disk with 2 MiB huge pages, but fall back to regular pages and release pins when RAM >80 %; run watchdog on same …",
-      "suggestion": "Automatische Verifikation ergänzen: Pflicht-Checks/Tests vor Regelübernahme, Widerspruchsprüfung gegen bestehende Axiome, Ergebnis als Telemetrie protokollieren.",
-      "targets": [
-        "semantic_drift_monitor.py",
-        "topological_memory.py",
-        "aion_insight_reviewer.py"
       ],
       "kind": "rule"
     },
