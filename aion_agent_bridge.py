@@ -301,6 +301,12 @@ def apply_safe_auto_fixes(items: list[dict], cfg: dict, state: dict) -> tuple[li
             if watch_ok and net_ok and ex_ok:
                 fixed.append({"item": it, "action": "mesh_exchange_bundled", "ok": True, "message": "Mesh/Dashboard-Bündelung + Knowledge-Exchange + Rate-Limit vorhanden; Befund als erledigt markiert.", "at": now})
                 handled = True
+        # 5) graph/dashboard/export already implemented
+        if not handled and "graph_dashboard" in whitelist and ("wissensgraph" in suggestion.lower() or "graph-export" in suggestion.lower() or "episoden" in suggestion.lower()):
+            ok = os.path.exists(os.path.join(BASE,'aion_graph_export.py')) and os.path.exists('/usr/local/bin/aion-watch-gui')
+            if ok:
+                fixed.append({"item": it, "action": "graph_dashboard", "ok": True, "message": "Graph-Export/Suche/Dashboard-Panel aktiv; Befund als erledigt markiert.", "at": now})
+                handled = True
         if handled:
             continue
         remaining.append(it)

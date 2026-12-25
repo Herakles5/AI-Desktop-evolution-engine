@@ -1301,6 +1301,13 @@ class AutonomousEvolutionEngine:
                     print(f"[KNOWLEDGE EXCHANGE] Imported {imp['imported']} peer rule(s) from hub.")
         except Exception as e:
             print(f"[KNOWLEDGE EXCHANGE WARN] {e}")
+        # Graph export (dashboard/visual summary)
+        try:
+            if self.knowledge_base.get("generation", 0) % 2 == 0:
+                from aion_graph_export import build_summary
+                build_summary()
+        except Exception as e:
+            print(f"[GRAPH EXPORT WARN] {e}")
 
         # Humanoid learning: episodic memory + self-model + outcome learning + curiosity
         try:
