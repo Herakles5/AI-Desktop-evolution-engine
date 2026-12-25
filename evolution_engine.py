@@ -1292,10 +1292,10 @@ class AutonomousEvolutionEngine:
         except Exception as e:
             print(f"[KNOWLEDGE EXCHANGE WARN] {e}")
 
-        # Humanoid learning: episodic memory + self-model + rule hygiene
+        # Humanoid learning: episodic memory + self-model + outcome learning + curiosity
         try:
             from aion_episodic_memory import record_episode
-            from aion_self_model import update_confidence, value_check
+            from aion_self_model import update_confidence, value_check, record_outcome, curiosity_signal
             ok = gradient_eval.get("action") == "SELECTIVE_FOLDING"
             record_episode(
                 situation=f"Gen {gen} cycle: {stillstand_grund}",
@@ -1307,6 +1307,21 @@ class AutonomousEvolutionEngine:
             )
             update_confidence(bool(ok), 0.02 if ok else 0.01)
             value_check(f"adopt_rule:{synthesized_rule[:200]}", risk=0.1, reversible=True, helps_tobias=True)
+            record_outcome(
+                action=f"adopt_rule gen {gen}",
+                expected="useful verified rule",
+                actual=gradient_eval.get('action','unknown'),
+                success=bool(ok),
+                lesson="" if ok else "Prefer verified novel rule; avoid repeated/noisy rule"
+            )
+            # curiosity/domain balance
+            dom = str(gradient_eval.get("cluster","other")).lower()
+            hist=self.knowledge_base.get("history",[])
+            seen={}
+            for h in hist[-80:]:
+                d0=((h.get('topological_gradient') or {}).get('cluster') or 'other').lower()
+                seen[d0]=seen.get(d0,0)+1
+            curiosity_signal(dom, seen)
         except Exception as e:
             print(f"[SELF MODEL WARN] {e}")
         try:

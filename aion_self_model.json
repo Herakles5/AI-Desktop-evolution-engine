@@ -50,9 +50,9 @@
   ],
   "state": {
     "mood": "focused",
-    "confidence": 0.71,
-    "uncertainty": 0.29,
-    "last_update": "2026-12-25T18:59:56"
+    "confidence": 0.73,
+    "uncertainty": 0.27,
+    "last_update": "2026-12-25T19:01:40"
   },
   "history": [
     {
@@ -78,6 +78,14 @@
       "score": 1.0,
       "issues": [],
       "action": "adopt_rule:Pin each GPU’s hash work‑queue to the NUMA node directly hosting that GPU, use a double‑mapped 2 MiB‑huge‑page SPSC ring ≥256 MiB, and apply back‑pressure when occupancy >5 % to keep PCIe/NVLink laten"
+    },
+    {
+      "ts": "2026-12-25T19:01:40",
+      "type": "value_check",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "action": "adopt_rule:Allocate each double‑mapped SPSC ring on a single NUMA node using pre‑faulted 2 MiB huge pages no larger than 128 MiB, pin producer/consumer threads, and enforce <5 % TLB miss rate while confirming ≥9"
     }
   ]
 }
