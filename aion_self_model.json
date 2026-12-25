@@ -50,12 +50,12 @@
   ],
   "state": {
     "mood": "confident",
-    "confidence": 0.79,
-    "uncertainty": 0.21,
-    "last_update": "2026-12-25T19:06:45",
-    "stress": 0.11,
-    "curiosity": 0.23,
-    "satisfaction": 0.75
+    "confidence": 0.81,
+    "uncertainty": 0.19,
+    "last_update": "2026-12-25T19:08:44",
+    "stress": 0.08,
+    "curiosity": 0.178,
+    "satisfaction": 0.8
   },
   "history": [
     {
@@ -113,6 +113,14 @@
       "score": 1.0,
       "issues": [],
       "action": "adopt_rule:Place SPSC ring buffers and head/tail counters on separate 64‑byte cache‑line‑aligned pages within a 2 MiB huge page, pin producer, consumer, and GPU‑dispatch threads to the same NUMA node, and verify"
+    },
+    {
+      "ts": "2026-12-25T19:08:44",
+      "type": "value_check",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "action": "adopt_rule:Allocate per‑NUMA‑node lock‑free SPSC ring buffers on 2 MiB huge pages with 64‑byte alignment, and implement hardware‑assisted token‑bucket throttling instead of producer pause to keep occupancy ≤80 %"
     }
   ],
   "outcomes": [
@@ -135,6 +143,14 @@
     {
       "ts": "2026-12-25T19:06:45",
       "action": "adopt_rule gen 349",
+      "expected": "useful verified rule",
+      "actual": "SELECTIVE_FOLDING",
+      "success": true,
+      "lesson": ""
+    },
+    {
+      "ts": "2026-12-25T19:08:44",
+      "action": "adopt_rule gen 350",
       "expected": "useful verified rule",
       "actual": "SELECTIVE_FOLDING",
       "success": true,
