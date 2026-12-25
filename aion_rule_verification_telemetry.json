@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25 16:53:48",
+  "updated_at": "2026-12-25 16:56:01",
   "last": {
-    "timestamp": "2026-12-25 16:53:48",
+    "timestamp": "2026-12-25 16:56:01",
     "passed": true,
     "checks": {
       "non_empty": true,
@@ -14,11 +14,11 @@
       "axiom0_protection": true
     },
     "failed": [],
-    "grounding": 0.919,
-    "drift": 0.1107,
-    "novelty": 0.889,
-    "candidate_preview": "Deploy per‑core lock‑free 64‑byte‑padded ring buffers allocated on the core’s NUMA node, and assign a dedicated consumer thread per buffer (or batch‑aggregate locally) to avoid cro",
-    "generation": 266,
+    "grounding": 0.862,
+    "drift": 0.1406,
+    "novelty": 0.86,
+    "candidate_preview": "Allocate each core’s lock‑free ring buffer and its deduplication hash shard on the same NUMA node, and exchange metadata via a node‑local memory region (e.g., mmap‑based ring or so",
+    "generation": 267,
     "action": "accepted"
   },
   "history": [
@@ -1491,11 +1491,32 @@
       "candidate_preview": "Deploy per‑core lock‑free 64‑byte‑padded ring buffers allocated on the core’s NUMA node, and assign a dedicated consumer thread per buffer (or batch‑aggregate locally) to avoid cro",
       "generation": 266,
       "action": "accepted"
+    },
+    {
+      "timestamp": "2026-12-25 16:56:01",
+      "passed": true,
+      "checks": {
+        "non_empty": true,
+        "english_or_neutral": true,
+        "not_contradiction": true,
+        "not_duplicate_exact": true,
+        "grounding_ok": true,
+        "drift_ok": true,
+        "novelty_ok": true,
+        "axiom0_protection": true
+      },
+      "failed": [],
+      "grounding": 0.862,
+      "drift": 0.1406,
+      "novelty": 0.86,
+      "candidate_preview": "Allocate each core’s lock‑free ring buffer and its deduplication hash shard on the same NUMA node, and exchange metadata via a node‑local memory region (e.g., mmap‑based ring or so",
+      "generation": 267,
+      "action": "accepted"
     }
   ],
   "counts": {
-    "total": 70,
-    "passed": 70,
+    "total": 71,
+    "passed": 71,
     "failed": 0
   }
 }
