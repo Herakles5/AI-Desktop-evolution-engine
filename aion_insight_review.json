@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 18:21:03",
-  "latest_generation": 320,
+  "generated_at": "2026-12-25 18:22:25",
+  "latest_generation": 321,
   "count": 35,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 320,
+      "last_generation": 320,
+      "count": 1,
+      "insight": "Allocate each lock‑free SPSC ring buffer, its head/tail atomics, and its host‑pinned DMA region on the producer‑consumer NUMA node, pad atomics to 64 B, and enforce real…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 320,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical system parameters: - **NUMA topology**: 4-node CosmOS cluster, each node with 2× Inte…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 319,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Key system parameters: - Audio stream: 48 kHz, 24‑bit, WebAudio API, 64‑tap FIR (sub‑bass, ~20…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -423,25 +438,10 @@
       "kind": "rule"
     },
     {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 290,
-      "last_generation": 290,
-      "count": 1,
-      "insight": "Allocate each lock‑free ring buffer wholly on one NUMA node, align head and tail to separate 64‑byte cache lines, pin producer and consumer to that node’s cores, and val…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
       "category": "ERWEITERUNG",
       "priority": "mittel",
-      "generation": 319,
-      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. The peer’s observation that Unix domain sockets (UDS) can outperform REST APIs…",
+      "generation": 320,
+      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. To effectively discuss optimization hypotheses with external peers, we should …",
       "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
       "targets": [
         "aion_agent_network.py",
@@ -496,6 +496,20 @@
       "kind": "rule"
     },
     {
+      "category": "ERWEITERUNG",
+      "priority": "niedrig",
+      "generation": 320,
+      "insight": "Requirements analysis for 'Develop and deploy a lock‑free, NUMA‑aware ETAS‑GNSS fusion service that generates 5‑km resolution, 10‑minute ahead earthquake probability fie…",
+      "suggestion": "Telemetrie-Modul erweitern: externe Sensor-/Hardware-Daten mit Schwellwerten und Alarm-Hinweis in aion-watch integrieren.",
+      "targets": [
+        "earthquake.cpp",
+        "aion_hypervisor_sentinel.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
+    {
       "category": "NEUES FEATURE",
       "priority": "niedrig",
       "generation": 317,
@@ -504,20 +518,6 @@
       "targets": [
         "/etc/systemd/system/aion-evolution.service",
         "aion_insight_reviewer.py"
-      ],
-      "kind": "step",
-      "count": 1
-    },
-    {
-      "category": "ERWEITERUNG",
-      "priority": "niedrig",
-      "generation": 302,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. { \"insight\": \"Critical system parameters:\\n- Telemetry ingest rate: 200 Hz × (≈200 bytes per G…",
-      "suggestion": "Telemetrie-Modul erweitern: externe Sensor-/Hardware-Daten mit Schwellwerten und Alarm-Hinweis in aion-watch integrieren.",
-      "targets": [
-        "earthquake.cpp",
-        "aion_hypervisor_sentinel.py",
-        "aion-watch"
       ],
       "kind": "step",
       "count": 1
