@@ -1,8 +1,22 @@
 {
-  "generated_at": "2026-12-25 18:06:51",
-  "latest_generation": 311,
+  "generated_at": "2026-12-25 18:08:51",
+  "latest_generation": 312,
   "count": 34,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 311,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical parameters: 1) Multi‑modal sensor streams (vision @30 fps, lidar @10 fps, audio @48 k…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +31,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 310,
-      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. The peer’s observation that Unix domain sockets (UDS) outperform REST APIs by …",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -438,16 +438,16 @@
       "kind": "rule"
     },
     {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 281,
-      "last_generation": 281,
+      "category": "ERWEITERUNG",
+      "priority": "mittel",
+      "generation": 311,
+      "last_generation": 311,
       "count": 1,
-      "insight": "Compress each 8K frame to ≤1.5 MiB on‑GPU, transfer via PCIe Gen 4 using a NUMA‑local lock‑free ring buffer (64‑byte aligned, depth ≥ 8) and verify total bandwidth <80 %…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "insight": "Allocate SPSC ring buffers on 2 MiB huge pages, pad atomics to 64‑byte lines, pin producer, consumer, and NIC DMA queue to one NUMA node, and confirm the NIC’s PCIe root…",
+      "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
       "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
+        "aion_agent_network.py",
+        "cosmos_udp_beacon.py",
         "aion-watch"
       ],
       "kind": "rule"
