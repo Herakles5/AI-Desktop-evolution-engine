@@ -1,13 +1,28 @@
 {
-  "generated_at": "2026-12-25 17:06:02",
-  "latest_generation": 274,
-  "count": 17,
+  "generated_at": "2026-12-25 17:07:16",
+  "latest_generation": 275,
+  "count": 18,
   "items": [
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
-      "generation": 273,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical system parameters: - Aggregate ingest target: ≥200 TB/h ≈ 55.6 GB/s total, ~0.43 GB/s…",
+      "generation": 274,
+      "last_generation": 274,
+      "count": 1,
+      "insight": "Pin producer and consumer threads and their mbind‑bound ring‑buffer to the same NUMA node, schedule them on local cores, and run under a real‑time kernel with interrupts…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 274,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical system parameters identified include: (1) per‑core lock‑free ring‑buffer size (target…",
       "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
@@ -185,11 +200,11 @@
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
-      "generation": 244,
+      "generation": 245,
       "last_generation": 260,
-      "count": 17,
+      "count": 16,
       "insight": "Bounded context budgets and domain-specific verification checks prevent silent pipeline stalls.",
-      "suggestion": "Wiederholt sich über 17 Generationen (Gen 244–260) → als Automatisierung/Feature umsetzen statt erneut zu lernen. Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "suggestion": "Wiederholt sich über 16 Generationen (Gen 245–260) → als Automatisierung/Feature umsetzen statt erneut zu lernen. Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
         "empirical_evaluator.py",
