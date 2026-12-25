@@ -276,23 +276,26 @@ def sync_and_push(generation: Optional[int] = None, trigger_reason: str = "Auton
         log_push(f"Error during git commit: {e}")
         return {"success": False, "error": f"Commit failed: {e}"}
 
-    # 6. Push to origin main
+    # 6. Push to origin (aktueller Branch)
     try:
+        branch_res = subprocess.run(["git", "-C", REPO_DIR, "rev-parse", "--abbrev-ref", "HEAD"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=10)
+        branch = (branch_res.stdout or "master").strip() or "master"
         push_res = subprocess.run(
-            ["git", "-C", REPO_DIR, "push", "origin", "main"],
+            ["git", "-C", REPO_DIR, "push", "origin", branch],
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,
-            timeout=30
+            timeout=60
         )
         if push_res.returncode == 0:
-            log_push(f"SUCCESSFULLY PUSHED: Gen {gen} to Herakles5/AI-Desktop-evolution-engine (main)")
+            log_push(f"SUCCESSFULLY PUSHED: Gen {gen} to Herakles5/AI-Desktop-evolution-engine ({branch})")
             sync_surreal_engine_repo(gen)
-            return {"success": True, "pushed": True, "generation": gen, "commit": commit_msg}
+            return {"success": True, "pushed": True, "generation": gen, "commit": commit_msg, "branch": branch}
         else:
-            log_push(f"Push failed: {push_res.stderr.strip()}")
+            err = (push_res.stderr or push_res.stdout or "").strip()
+            log_push(f"Push failed ({branch}): {err[:300]}")
             sync_surreal_engine_repo(gen)
-            return {"success": False, "error": push_res.stderr.strip()}
+            return {"success": False, "error": err[:300], "branch": branch}
     except Exception as e:
         log_push(f"Exception during git push: {e}")
         return {"success": False, "error": str(e)}
