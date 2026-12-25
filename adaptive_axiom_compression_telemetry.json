@@ -1,20 +1,20 @@
 {
-  "timestamp": "2026-12-25 17:43:00",
+  "timestamp": "2026-12-25 17:44:31",
   "module": "AdaptiveAxiomCompressor_v4875",
-  "total_axioms_in_manifold": 64,
+  "total_axioms_in_manifold": 65,
   "active_focal_axioms": 19,
-  "compression_ratio": 0.7031,
-  "compression_pct": 70.3,
-  "target_cluster": "COGNITIVE_ENTROPY",
-  "cognitive_load_factor": 0.6162,
+  "compression_ratio": 0.7077,
+  "compression_pct": 70.8,
+  "target_cluster": "DECENTRALIZED_MESH",
+  "cognitive_load_factor": 0.6106,
   "max_clause_chars": 150,
-  "compression_hash": "0x209cead106ec",
-  "latency_us": 8396.84,
+  "compression_hash": "0x6ddd4e0dbd80",
+  "latency_us": 7543.69,
   "load_breakdown": {
-    "cognitive_load": 0.6162,
+    "cognitive_load": 0.6106,
     "fps_strain": 0.726,
     "entity_strain": 0.45,
-    "cpu_strain": 0.5442
+    "cpu_strain": 0.5158
   },
   "top_weighted_axioms": [
     {
@@ -25,31 +25,31 @@
       "immutable_anchor": true
     },
     {
-      "index": 63,
-      "weight": 0.397,
+      "index": 64,
+      "weight": 0.452,
       "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Use device‑local GPU memory for GNSS telemetry, staging NIC DMA into pinned host buffers then copying via async PCIe transfers to GPU memory before...",
+      "compressed_axiom": "Place each ingestion pipeline on a dedicated NUMA node using a lock‑free SPSC ring buffer, bind its NIC DMA queue and GPU hashing kernel to that no...",
       "immutable_anchor": false
     },
     {
       "index": 62,
-      "weight": 0.3915,
+      "weight": 0.4411,
       "cluster": "SYSTEM_GOVERNANCE",
       "compressed_axiom": "Allocate a cache‑line‑aligned SPSC ring buffer on huge pages per NUMA node, bind producer and consumer threads to that node, and replace futex‑base...",
       "immutable_anchor": false
     },
     {
-      "index": 61,
-      "weight": 0.386,
+      "index": 58,
+      "weight": 0.4198,
       "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Allocate the SPSC ring buffer on one NUMA node using 2 MiB hugepages, but implement per‑core head/tail indices (or cache‑line‑aligned local counter...",
+      "compressed_axiom": "Allocate each lock‑free ring buffer wholly on one NUMA node, align head and tail to separate 64‑byte cache lines, pin producer and consumer to that...",
       "immutable_anchor": false
     },
     {
-      "index": 60,
-      "weight": 0.3805,
+      "index": 56,
+      "weight": 0.4094,
       "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Allocate NUMA‑local, 64‑byte‑aligned pinned buffers via cudaHostAllocMapped, but only claim sub‑microsecond update latency if measured PCIe transfe...",
+      "compressed_axiom": "Pin producer/consumer threads and their 64‑byte‑aligned lock‑free rings to the same NUMA node, enforce placement with mbind/numactl, and continuous...",
       "immutable_anchor": false
     }
   ]
