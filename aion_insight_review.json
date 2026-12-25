@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 19:31:01",
-  "latest_generation": 364,
+  "generated_at": "2026-12-25 19:32:15",
+  "latest_generation": 365,
   "count": 34,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 364,
+      "last_generation": 364,
+      "count": 1,
+      "insight": "When constructing token graph in a streaming pass, use cache‑line‑aligned union‑find to merge adjacent tokens only if cosine similarity exceeds a threshold validated by …",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 364,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical system parameters: max input length 128k tokens, target compression ≥40%, homology‑pr…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 363,
-      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. Engaging external peers via low‑latency IPC (e.g., Unix domain sockets) allows…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -384,21 +399,6 @@
       "last_generation": 336,
       "count": 1,
       "insight": "Pin each producer/consumer thread to its target NUMA core, allocate a verified node‑local 2 MiB huge‑page ring buffer, pad atomics to cache lines, and enforce acquire/re…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 334,
-      "last_generation": 334,
-      "count": 1,
-      "insight": "Allocate token‑embedding buffers as 2 MiB huge pages, pin them to the GPU’s NUMA node, and use zero‑copy Unix‑domain sockets, but also stage transfers via GPUDirect RDMA…",
       "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
