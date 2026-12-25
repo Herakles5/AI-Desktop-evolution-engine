@@ -13,6 +13,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 MEMORY = os.path.join(BASE, "ai_memory.json")
 OUTBOX = os.path.join(BASE, "knowledge_exchange", "outbox")
 INBOX = os.path.join(BASE, "knowledge_exchange", "inbox")
+GIT_HUB = os.path.join(BASE, "knowledge_hub")
 SEEN = os.path.join(BASE, "knowledge_exchange", "seen.json")
 TELEM = os.path.join(BASE, "knowledge_exchange_telemetry.json")
 HDD_HUB = "/media/root/0EA84985A8496BF1/aion-knowledge-hub"
@@ -73,6 +74,9 @@ def build_packets(limit: int = 20) -> List[Dict[str, Any]]:
 def export_packets(limit: int = 20) -> Dict[str, Any]:
     os.makedirs(OUTBOX, exist_ok=True)
     os.makedirs(INBOX, exist_ok=True)
+    os.makedirs(os.path.join(GIT_HUB, "desktop_outbox"), exist_ok=True)
+    os.makedirs(os.path.join(GIT_HUB, "android_outbox"), exist_ok=True)
+    os.makedirs(os.path.join(GIT_HUB, "peers_outbox"), exist_ok=True)
     if os.path.isdir(HDD_HUB):
         os.makedirs(os.path.join(HDD_HUB, "inbox"), exist_ok=True)
     packets = build_packets(limit)
@@ -88,6 +92,9 @@ def export_packets(limit: int = 20) -> Dict[str, Any]:
             os.makedirs(hub_out, exist_ok=True)
             hp = os.path.join(hub_out, name)
             if not os.path.exists(hp): _save(hp, pkt)
+        # mirror to git hub (for Android/remote sync via GitHub)
+        gp = os.path.join(GIT_HUB, "desktop_outbox", name)
+        if not os.path.exists(gp): _save(gp, pkt)
     telem = _load(TELEM, {"exported":0,"imported":0,"rejected":0,"history":[]})
     telem["exported"] = telem.get("exported",0) + written
     telem["last_export"] = _now(); telem["last_export_written"] = written
@@ -98,7 +105,7 @@ def export_packets(limit: int = 20) -> Dict[str, Any]:
 
 def _iter_inbox_paths() -> List[str]:
     paths=[]
-    for d in [INBOX, os.path.join(HDD_HUB, "android_outbox"), os.path.join(HDD_HUB, "peers_outbox")]:
+    for d in [INBOX, os.path.join(HDD_HUB, "android_outbox"), os.path.join(HDD_HUB, "peers_outbox"), os.path.join(GIT_HUB, "android_outbox"), os.path.join(GIT_HUB, "peers_outbox")]:
         if os.path.isdir(d): paths.extend(glob.glob(os.path.join(d, "*.json")))
     return sorted(set(paths))
 

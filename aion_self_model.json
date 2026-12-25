@@ -52,9 +52,9 @@
     "mood": "confident",
     "confidence": 0.99,
     "uncertainty": 0.01,
-    "last_update": "2026-12-25T19:23:25",
+    "last_update": "2026-12-25T19:24:38",
     "stress": 0,
-    "curiosity": 0.101,
+    "curiosity": 0.341,
     "satisfaction": 1
   },
   "history": [
@@ -193,6 +193,14 @@
       "score": 1.0,
       "issues": [],
       "action": "adopt_rule:Place each sensor‑to‑GPU SPSC ring buffer in host memory on the NUMA node nearest the GPU, allocate with 2 MiB huge pages, align head and tail on separate 64‑byte cache‑line pages, and measure PCIe/NV"
+    },
+    {
+      "ts": "2026-12-25T19:24:38",
+      "type": "value_check",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "action": "adopt_rule:Align head and tail atomics to separate 64‑byte lines, keep each message within a single line, and publish payload with a release store followed by an atomic release counter update; avoid relaxed orde"
     }
   ],
   "outcomes": [
@@ -295,6 +303,14 @@
     {
       "ts": "2026-12-25T19:23:25",
       "action": "adopt_rule gen 359",
+      "expected": "useful verified rule",
+      "actual": "SELECTIVE_FOLDING",
+      "success": true,
+      "lesson": ""
+    },
+    {
+      "ts": "2026-12-25T19:24:38",
+      "action": "adopt_rule gen 360",
       "expected": "useful verified rule",
       "actual": "SELECTIVE_FOLDING",
       "success": true,
