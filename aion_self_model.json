@@ -50,11 +50,11 @@
   ],
   "state": {
     "mood": "confident",
-    "confidence": 0.95,
-    "uncertainty": 0.05,
-    "last_update": "2026-12-25T19:20:09",
+    "confidence": 0.97,
+    "uncertainty": 0.03,
+    "last_update": "2026-12-25T19:21:40",
     "stress": 0,
-    "curiosity": 0.102,
+    "curiosity": 0.101,
     "satisfaction": 1
   },
   "history": [
@@ -177,6 +177,14 @@
       "score": 1.0,
       "issues": [],
       "action": "adopt_rule:Allocate the SPSC ring buffer on a 2 MiB huge page aligned to 64‑byte, place head and tail counters on distinct cache lines, pin producer/consumer to the same NUMA node, and ensure occupancy ≤70 % wit"
+    },
+    {
+      "ts": "2026-12-25T19:21:40",
+      "type": "value_check",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "action": "adopt_rule:Allocate lock‑free SPSC ring buffers on 2 MiB huge pages, pad head/tail to cache lines, and NUMA‑pin them to the consuming GPU, but verify traversal latency against actual memory‑bandwidth and GPU‑CPU"
     }
   ],
   "outcomes": [
@@ -263,6 +271,14 @@
     {
       "ts": "2026-12-25T19:20:09",
       "action": "adopt_rule gen 357",
+      "expected": "useful verified rule",
+      "actual": "SELECTIVE_FOLDING",
+      "success": true,
+      "lesson": ""
+    },
+    {
+      "ts": "2026-12-25T19:21:40",
+      "action": "adopt_rule gen 358",
       "expected": "useful verified rule",
       "actual": "SELECTIVE_FOLDING",
       "success": true,
