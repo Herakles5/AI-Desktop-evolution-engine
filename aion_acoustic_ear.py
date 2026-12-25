@@ -181,9 +181,12 @@ class AionFullDuplexAcousticLoop:
             response_text = f"Aion heard: {transcript}"
         print(f"[AION] {response_text}")
         try:
-            self.synthesize_speech(response_text)
+            subprocess.Popen(['/usr/local/bin/aion-say', response_text], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         except Exception:
-            pass
+            try:
+                self.synthesize_speech(response_text)
+            except Exception:
+                pass
 
     def synthesize_speech(self, text: str, output_path: str = "/tmp/aion_speech_out.wav") -> bool:
         """
