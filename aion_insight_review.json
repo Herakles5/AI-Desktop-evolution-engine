@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 19:10:15",
-  "latest_generation": 351,
+  "generated_at": "2026-12-25 19:11:30",
+  "latest_generation": 352,
   "count": 33,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 351,
+      "last_generation": 351,
+      "count": 1,
+      "insight": "Allocate SPSC metadata rings and head/tail counters on 64‑byte cache‑line‑aligned huge pages, grouping multiple rings per 2 MiB page, and pin producer/consumer threads t…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 351,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Key parameters: 5 PB/day ingest, 64‑node NVMe‑over‑Fabric, 2 ms per‑file metadata latency, ≥99…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 350,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. { \"insight\": \"Critical parameters: 200 stations × 1 kHz ≈ 200 k samples s⁻¹ (≈ 4–5 MiB s⁻¹ ass…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -393,25 +408,10 @@
       "kind": "rule"
     },
     {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 321,
-      "last_generation": 321,
-      "count": 1,
-      "insight": "Place the entire SPSC ring buffer and its head/tail atomics on the producer/consumer NUMA node, pad each atomic to 64 B, and validate that total payload bandwidth stays …",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
       "category": "ERWEITERUNG",
       "priority": "mittel",
-      "generation": 350,
-      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. The peer's claim that Unix domain sockets (UDS) provide ~20x faster IPC than R…",
+      "generation": 351,
+      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. The claim that Unix domain sockets (UDS) provide ~20x lower latency than REST …",
       "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
       "targets": [
         "aion_agent_network.py",

@@ -50,12 +50,12 @@
   ],
   "state": {
     "mood": "confident",
-    "confidence": 0.83,
-    "uncertainty": 0.17,
-    "last_update": "2026-12-25T19:10:20",
-    "stress": 0.05,
-    "curiosity": 0.147,
-    "satisfaction": 0.85
+    "confidence": 0.85,
+    "uncertainty": 0.15,
+    "last_update": "2026-12-25T19:11:38",
+    "stress": 0.02,
+    "curiosity": 0.128,
+    "satisfaction": 0.9
   },
   "history": [
     {
@@ -129,6 +129,14 @@
       "score": 1.0,
       "issues": [],
       "action": "adopt_rule:Allocate SPSC metadata rings and head/tail counters on 64‑byte cache‑line‑aligned huge pages, grouping multiple rings per 2 MiB page, and pin producer/consumer threads to the page’s NUMA node; verify "
+    },
+    {
+      "ts": "2026-12-25T19:11:38",
+      "type": "value_check",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "action": "adopt_rule:Allocate each ring’s head and tail counters on separate 64‑byte cache‑line‑aligned pages, pin producer and consumer threads to the ring’s NUMA node, and cap ring size to keep TLB miss rate below 1 % a"
     }
   ],
   "outcomes": [
@@ -167,6 +175,14 @@
     {
       "ts": "2026-12-25T19:10:20",
       "action": "adopt_rule gen 351",
+      "expected": "useful verified rule",
+      "actual": "SELECTIVE_FOLDING",
+      "success": true,
+      "lesson": ""
+    },
+    {
+      "ts": "2026-12-25T19:11:38",
+      "action": "adopt_rule gen 352",
       "expected": "useful verified rule",
       "actual": "SELECTIVE_FOLDING",
       "success": true,
