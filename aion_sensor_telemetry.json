@@ -1,15 +1,15 @@
 {
-  "timestamp": "2026-12-25 23:18:39",
-  "status": "OK",
+  "timestamp": "2026-12-25 23:20:03",
+  "status": "WARN",
   "metrics": {
     "cpu_count": 8,
     "load": [
-      7.97,
-      8.0,
-      8.01
+      8.22,
+      8.11,
+      8.05
     ],
-    "load_per_cpu": 1.0,
-    "cpu_temp_c": 78.0,
+    "load_per_cpu": 1.03,
+    "cpu_temp_c": 83.0,
     "temps": [
       {
         "source": "acpitz",
@@ -29,12 +29,12 @@
       {
         "source": "coretemp",
         "label": "Package id 0",
-        "celsius": 78.0
+        "celsius": 83.0
       },
       {
         "source": "coretemp",
         "label": "Core 0",
-        "celsius": 76.0
+        "celsius": 83.0
       },
       {
         "source": "coretemp",
@@ -49,19 +49,19 @@
       {
         "source": "coretemp",
         "label": "Core 3",
-        "celsius": 77.0
+        "celsius": 78.0
       }
     ],
     "fans": [
       {
         "source": "nouveau",
         "label": "fan1",
-        "rpm": 1450
+        "rpm": 1500
       }
     ],
     "mem_total_mb": 15860.5,
-    "mem_available_mb": 9801.1,
-    "mem_available_pct": 61.8,
+    "mem_available_mb": 9744.7,
+    "mem_available_pct": 61.4,
     "disk": {
       "mount": "/media/root/0EA84985A8496BF1",
       "used_pct": 84.6,
@@ -69,17 +69,11 @@
       "total_gb": 1863.0
     },
     "seismic": {
-      "available": true,
+      "available": false,
       "source": "USGS M2.5+ 24h",
-      "fetched_epoch": 1798240489.0112004,
-      "updated": "2026-12-25 23:14:49",
-      "count": 51,
-      "max_magnitude": 5.5,
-      "latest": {
-        "magnitude": 2.6,
-        "place": "40 km N of Petersville, Alaska",
-        "time": 1798239831856
-      }
+      "fetched_epoch": 1798240802.1186743,
+      "updated": "2026-12-25 23:20:02",
+      "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>"
     }
   },
   "thresholds": {
@@ -93,5 +87,13 @@
     "hdd_used_alarm_pct": 94.0,
     "seismic_warn_mag": 6.0
   },
-  "alarms": []
+  "alarms": [
+    {
+      "level": "WARN",
+      "metric": "cpu_temp",
+      "value": 83.0,
+      "threshold": 80.0,
+      "message": "CPU-Temperatur 83°C (Warnung ab 80°C)"
+    }
+  ]
 }
