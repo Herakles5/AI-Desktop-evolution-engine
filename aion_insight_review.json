@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 20:16:12",
-  "latest_generation": 392,
+  "generated_at": "2026-12-25 20:17:53",
+  "latest_generation": 393,
   "count": 34,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 392,
+      "last_generation": 392,
+      "count": 1,
+      "insight": "Allocate per‑NUMA lock‑free 64‑byte‑aligned ring buffers for GNSS samples, and partition the ETAS matrix and vectors across the same NUMA node, using page‑aligned blocks…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 392,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical parameters: 250 GNSS stations @30 Hz → 7,500 updates/s (~0.5 MiB/s assuming 64 B per …",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 391,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical parameters: sample rate 384 kHz, sub‑bass band 30‑80 Hz, sine‑bank count ≥8, GPU kern…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -412,21 +427,6 @@
       "last_generation": 363,
       "count": 1,
       "insight": "Allocate each lock‑free SPSC ring buffer on a 2 MiB huge page, place head and tail on separate 64‑byte cache‑line‑aligned pages NUMA‑pinned to the GPU node, and benchmar…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 362,
-      "last_generation": 362,
-      "count": 1,
-      "insight": "Place each SPSC ring‑buffer head and tail counter on separate 64‑byte cache‑line‑aligned addresses inside a 2 MiB huge page pinned to the producer’s NUMA node, and run t…",
       "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
