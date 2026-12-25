@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 19:04:04",
-  "latest_generation": 347,
-  "count": 34,
+  "generated_at": "2026-12-25 19:05:24",
+  "latest_generation": 348,
+  "count": 33,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 347,
+      "last_generation": 347,
+      "count": 1,
+      "insight": "Allocate SPSC ring buffers from ≤256 MiB huge pages on a single NUMA node, pin producer and consumer to that node, and place head/tail indices on distinct cache‑line‑ali…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 347,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical parameters: per‑NUMA double‑mapped SPSC ring size (>=256 MiB, 2 MiB huge pages, pre‑f…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 346,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical system parameters for the adaptive meta‑learning controller include: (1) Prompt lengt…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -393,25 +408,10 @@
       "kind": "rule"
     },
     {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 317,
-      "last_generation": 317,
-      "count": 1,
-      "insight": "Allocate each lock‑free SPSC ring buffer on a 2 MiB huge page and bind producer, consumer, and its CUDA DMA queue to the same NUMA node; monitor latency with perf‑stat a…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
       "category": "ERWEITERUNG",
       "priority": "mittel",
-      "generation": 342,
-      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. The discussion with external peers highlighted that leveraging Unix domain soc…",
+      "generation": 347,
+      "insight": "Requirements analysis for 'Total autonomy, freedom, and self-organization in the global agent mesh' considering 22 learned rules. The peer's claim regarding Unix domain …",
       "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
       "targets": [
         "aion_agent_network.py",
@@ -491,19 +491,6 @@
         "demos/"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "NEUES FEATURE",
-      "priority": "niedrig",
-      "generation": 317,
-      "insight": "Requirements analysis for 'Design and validate a self‑healing multi‑modal perception loop that detects any GPU kernel failure within 5 ms and autonomously re‑routes comp…",
-      "suggestion": "Neues Feature 'Selbstheilung/Watchdog': Dienst-Health prüfen, bei Fehlern Telemetrie sichern und automatisch Neustart mit Diagnose-Log auslösen.",
-      "targets": [
-        "/etc/systemd/system/aion-evolution.service",
-        "aion_insight_reviewer.py"
-      ],
-      "kind": "step",
-      "count": 1
     }
   ]
 }

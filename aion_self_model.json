@@ -49,13 +49,13 @@
     "Depends on available tools/keys/device access"
   ],
   "state": {
-    "mood": "focused",
-    "confidence": 0.75,
-    "uncertainty": 0.25,
-    "last_update": "2026-12-25T19:04:08",
-    "stress": 0.17,
-    "curiosity": 0.46,
-    "satisfaction": 0.65
+    "mood": "confident",
+    "confidence": 0.77,
+    "uncertainty": 0.23,
+    "last_update": "2026-12-25T19:05:25",
+    "stress": 0.14,
+    "curiosity": 0.316,
+    "satisfaction": 0.7
   },
   "history": [
     {
@@ -97,12 +97,28 @@
       "score": 1.0,
       "issues": [],
       "action": "adopt_rule:Allocate SPSC ring buffers from ≤256 MiB huge pages on a single NUMA node, pin producer and consumer to that node, and place head/tail indices on distinct cache‑line‑aligned variables to prevent coher"
+    },
+    {
+      "ts": "2026-12-25T19:05:25",
+      "type": "value_check",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "action": "adopt_rule:Place producer head and consumer tail counters on distinct 64‑byte cache‑line‑aligned pages local to each thread’s NUMA node, and partition the ring payload into per‑node segments (or replicate) so th"
     }
   ],
   "outcomes": [
     {
       "ts": "2026-12-25T19:04:08",
       "action": "adopt_rule gen 347",
+      "expected": "useful verified rule",
+      "actual": "SELECTIVE_FOLDING",
+      "success": true,
+      "lesson": ""
+    },
+    {
+      "ts": "2026-12-25T19:05:25",
+      "action": "adopt_rule gen 348",
       "expected": "useful verified rule",
       "actual": "SELECTIVE_FOLDING",
       "success": true,
