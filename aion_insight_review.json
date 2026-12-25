@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 18:16:37",
-  "latest_generation": 317,
-  "count": 34,
+  "generated_at": "2026-12-25 18:18:00",
+  "latest_generation": 318,
+  "count": 35,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 317,
+      "last_generation": 317,
+      "count": 1,
+      "insight": "Allocate each lock‑free SPSC ring buffer on a 2 MiB huge page and bind producer, consumer, and its CUDA DMA queue to the same NUMA node; monitor latency with perf‑stat a…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 317,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Key parameters: GPU kernel latency budget ≤5 ms, detection latency ≤1 ms, recovery switch‑over…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 316,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical system parameters: 256‑core testbed split into 8×32‑core NUMA nodes, each with 2 MiB …",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -423,21 +438,6 @@
       "kind": "rule"
     },
     {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 287,
-      "last_generation": 287,
-      "count": 1,
-      "insight": "Implement per‑NUMA‑node, 64‑byte‑aligned lock‑free ring buffers with cache‑line‑padded head/tail and ≥16 entries, but profile atomic contention and PCIe transfer latency…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
       "category": "ERWEITERUNG",
       "priority": "mittel",
       "generation": 315,
@@ -494,6 +494,19 @@
         "aion-watch"
       ],
       "kind": "rule"
+    },
+    {
+      "category": "NEUES FEATURE",
+      "priority": "niedrig",
+      "generation": 317,
+      "insight": "Requirements analysis for 'Design and validate a self‑healing multi‑modal perception loop that detects any GPU kernel failure within 5 ms and autonomously re‑routes comp…",
+      "suggestion": "Neues Feature 'Selbstheilung/Watchdog': Dienst-Health prüfen, bei Fehlern Telemetrie sichern und automatisch Neustart mit Diagnose-Log auslösen.",
+      "targets": [
+        "/etc/systemd/system/aion-evolution.service",
+        "aion_insight_reviewer.py"
+      ],
+      "kind": "step",
+      "count": 1
     },
     {
       "category": "ERWEITERUNG",
