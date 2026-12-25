@@ -1,8 +1,22 @@
 {
-  "generated_at": "2026-12-25 17:03:17",
-  "latest_generation": 272,
-  "count": 15,
+  "generated_at": "2026-12-25 17:04:21",
+  "latest_generation": 273,
+  "count": 16,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 272,
+      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. The peer’s observation that Unix domain sockets (UDS) provide roughly a 20× pe…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +31,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 271,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical parameters for the lock‑free per‑core sub‑bass DSP pipeline include: target end‑to‑en…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -185,15 +185,29 @@
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
-      "generation": 242,
+      "generation": 243,
       "last_generation": 260,
-      "count": 19,
+      "count": 18,
       "insight": "Bounded context budgets and domain-specific verification checks prevent silent pipeline stalls.",
-      "suggestion": "Wiederholt sich über 19 Generationen (Gen 242–260) → als Automatisierung/Feature umsetzen statt erneut zu lernen. Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "suggestion": "Wiederholt sich über 18 Generationen (Gen 243–260) → als Automatisierung/Feature umsetzen statt erneut zu lernen. Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
         "empirical_evaluator.py",
         "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "ERWEITERUNG",
+      "priority": "mittel",
+      "generation": 272,
+      "last_generation": 272,
+      "count": 1,
+      "insight": "[NOISE_FILTERED Gen 272] Allocate the ring buffer with numa_alloc_onnode, pad head/tail counters to 64‑byte lines, and pin producer/consumer thre",
+      "suggestion": "Wissensgraph nutzbar machen: Graph-Export/Visualisierung, Suche über Episoden, automatische Cluster-Zusammenfassungen im Dashboard anzeigen.",
+      "targets": [
+        "aion_episodic_graph.py",
+        "topological_memory.py"
       ],
       "kind": "rule"
     },
