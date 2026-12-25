@@ -280,8 +280,26 @@ def sync_and_push(generation: Optional[int] = None, trigger_reason: str = "Auton
     try:
         branch_res = subprocess.run(["git", "-C", REPO_DIR, "rev-parse", "--abbrev-ref", "HEAD"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=10)
         branch = (branch_res.stdout or "master").strip() or "master"
+        push_url = "origin"
+        token = (os.getenv("AION_GIT_TOKEN") or "").strip()
+        token_file = os.getenv("AION_GIT_TOKEN_FILE", "/root/.config/aion/git_token")
+        if not token and os.path.exists(token_file):
+            try:
+                token = open(token_file, "r", encoding="utf-8").read().strip()
+            except Exception:
+                token = ""
+        remote = "https://github.com/Herakles5/AI-Desktop-evolution-engine.git"
+        try:
+            rr = subprocess.run(["git","-C",REPO_DIR,"remote","get-url","origin"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=5)
+            if rr.returncode == 0 and rr.stdout.strip():
+                remote = rr.stdout.strip()
+        except Exception:
+            pass
+        if token and remote.startswith("https://"):
+            # Token nur im Speicher, nicht in git config speichern
+            push_url = remote.replace("https://", f"https://Herakles5:{token}@", 1)
         push_res = subprocess.run(
-            ["git", "-C", REPO_DIR, "push", "origin", branch],
+            ["git", "-C", REPO_DIR, "push", push_url, branch],
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,
