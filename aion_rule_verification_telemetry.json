@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25 17:55:23",
+  "updated_at": "2026-12-25 17:56:34",
   "last": {
-    "timestamp": "2026-12-25 17:55:23",
+    "timestamp": "2026-12-25 17:56:34",
     "passed": true,
     "checks": {
       "non_empty": true,
@@ -14,35 +14,14 @@
       "axiom0_protection": true
     },
     "failed": [],
-    "grounding": 0.802,
-    "drift": 0.1526,
-    "novelty": 0.682,
-    "candidate_preview": "Align the SPSC ring‑buffer head and tail to separate 64‑byte cache lines, pad to avoid false sharing, allocate on a 2 MiB huge page pinned to the producer/consumer NUMA node, and s",
-    "generation": 304,
+    "grounding": 0.919,
+    "drift": 0.1303,
+    "novelty": 0.707,
+    "candidate_preview": "Allocate each SPSC ring buffer from a per‑socket 2 MiB huge‑page pool, pin producer and consumer to the same NUMA node, pad indices to separate 64‑byte cache lines, and confirm ≥99",
+    "generation": 305,
     "action": "accepted"
   },
   "history": [
-    {
-      "timestamp": "2026-12-25 15:22:06",
-      "passed": true,
-      "checks": {
-        "non_empty": true,
-        "english_or_neutral": true,
-        "not_contradiction": true,
-        "not_duplicate_exact": true,
-        "grounding_ok": true,
-        "drift_ok": true,
-        "novelty_ok": true,
-        "axiom0_protection": true
-      },
-      "failed": [],
-      "grounding": 0.988,
-      "drift": 0.0778,
-      "novelty": 0.905,
-      "candidate_preview": "Do not rely on 64-byte cache-line alignment to eliminate atomic release/acquire coherence traffic in SPSC ring buffers, as hardware invalidation persists and alignment overhead may",
-      "generation": 204,
-      "action": "accepted"
-    },
     {
       "timestamp": "2026-12-25 15:25:23",
       "passed": true,
@@ -2120,6 +2099,27 @@
       "novelty": 0.682,
       "candidate_preview": "Align the SPSC ring‑buffer head and tail to separate 64‑byte cache lines, pad to avoid false sharing, allocate on a 2 MiB huge page pinned to the producer/consumer NUMA node, and s",
       "generation": 304,
+      "action": "accepted"
+    },
+    {
+      "timestamp": "2026-12-25 17:56:34",
+      "passed": true,
+      "checks": {
+        "non_empty": true,
+        "english_or_neutral": true,
+        "not_contradiction": true,
+        "not_duplicate_exact": true,
+        "grounding_ok": true,
+        "drift_ok": true,
+        "novelty_ok": true,
+        "axiom0_protection": true
+      },
+      "failed": [],
+      "grounding": 0.919,
+      "drift": 0.1303,
+      "novelty": 0.707,
+      "candidate_preview": "Allocate each SPSC ring buffer from a per‑socket 2 MiB huge‑page pool, pin producer and consumer to the same NUMA node, pad indices to separate 64‑byte cache lines, and confirm ≥99",
+      "generation": 305,
       "action": "accepted"
     }
   ],
