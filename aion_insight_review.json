@@ -1,8 +1,22 @@
 {
-  "generated_at": "2026-12-25 18:48:43",
-  "latest_generation": 338,
+  "generated_at": "2026-12-25 18:50:26",
+  "latest_generation": 339,
   "count": 35,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 338,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. The ETAS pipeline must sustain a continuous ingest of ≥150 × 1 Hz GNSS/fault‑zone streams, eac…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +31,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 337,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical system parameters: - Audio DSP: 256‑sample frames @ 48 kHz → 5.33 kHz frame rate, tar…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -393,16 +393,16 @@
       "kind": "rule"
     },
     {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 308,
-      "last_generation": 308,
+      "category": "ERWEITERUNG",
+      "priority": "mittel",
+      "generation": 338,
+      "last_generation": 338,
       "count": 1,
-      "insight": "Allocate per‑socket 2 MiB huge‑page ring buffers, align head/tail to separate 64‑byte lines, pin producer/consumer to the same NUMA node, enable GPUDirect RDMA on the NI…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "insight": "Allocate a double‑buffered SPSC ring on 2 MiB huge pages per NUMA node, pin producer, consumer, and NIC DMA queue to that node, and switch buffers only after both buffer…",
+      "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
       "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
+        "aion_agent_network.py",
+        "cosmos_udp_beacon.py",
         "aion-watch"
       ],
       "kind": "rule"
