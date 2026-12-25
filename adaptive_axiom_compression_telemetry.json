@@ -1,20 +1,20 @@
 {
-  "timestamp": "2026-12-25 19:59:50",
+  "timestamp": "2026-12-25 20:01:10",
   "module": "AdaptiveAxiomCompressor_v4875",
-  "total_axioms_in_manifold": 36,
+  "total_axioms_in_manifold": 37,
   "active_focal_axioms": 18,
-  "compression_ratio": 0.5,
-  "compression_pct": 50.0,
+  "compression_ratio": 0.5135,
+  "compression_pct": 51.3,
   "target_cluster": "COGNITIVE_ENTROPY",
-  "cognitive_load_factor": 0.6522,
+  "cognitive_load_factor": 0.6422,
   "max_clause_chars": 148,
-  "compression_hash": "0xec36941dd7ae",
-  "latency_us": 5576.11,
+  "compression_hash": "0x3c2baedcc375",
+  "latency_us": 4658.07,
   "load_breakdown": {
-    "cognitive_load": 0.6522,
+    "cognitive_load": 0.6422,
     "fps_strain": 0.726,
     "entity_strain": 0.45,
-    "cpu_strain": 0.7242
+    "cpu_strain": 0.6742
   },
   "top_weighted_axioms": [
     {
@@ -26,30 +26,30 @@
     },
     {
       "index": 23,
-      "weight": 0.5589,
+      "weight": 0.5535,
       "cluster": "COGNITIVE_ENTROPY",
       "compressed_axiom": "Align head and tail atomics to separate 64‑byte lines, keep each message within a single line, and publish payload with a release store followed...",
       "immutable_anchor": false
     },
     {
-      "index": 35,
+      "index": 36,
       "weight": 0.397,
+      "cluster": "SYSTEM_GOVERNANCE",
+      "compressed_axiom": "Align producer head and consumer tail structs to distinct 64‑byte cache lines, use acquire/release atomics, and empirically benchmark cross‑core...",
+      "immutable_anchor": false
+    },
+    {
+      "index": 35,
+      "weight": 0.3873,
       "cluster": "SYSTEM_GOVERNANCE",
       "compressed_axiom": "Align each lock‑free ring‑buffer head and tail to distinct 64‑byte cache lines, allocate the buffer on a per‑NUMA huge‑page pool, and continuousl...",
       "immutable_anchor": false
     },
     {
       "index": 34,
-      "weight": 0.3871,
+      "weight": 0.3778,
       "cluster": "SYSTEM_GOVERNANCE",
       "compressed_axiom": "Allocate 256 KB, 64‑byte‑aligned GNSS chunks in pinned huge‑page memory, feed them into a double‑buffered SPSC ring, and launch each via cudaMemc...",
-      "immutable_anchor": false
-    },
-    {
-      "index": 33,
-      "weight": 0.3772,
-      "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Align each lock‑free queue's head and tail counters to separate 64‑byte cache lines, but validate that false sharing dominates latency via profil...",
       "immutable_anchor": false
     }
   ]

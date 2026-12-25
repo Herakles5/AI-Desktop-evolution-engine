@@ -52,9 +52,9 @@
     "mood": "confident",
     "confidence": 0.99,
     "uncertainty": 0.01,
-    "last_update": "2026-12-25T20:00:29",
+    "last_update": "2026-12-25T20:01:47",
     "stress": 0,
-    "curiosity": 0.102,
+    "curiosity": 0.101,
     "satisfaction": 1
   },
   "history": [
@@ -377,6 +377,14 @@
       "score": 1.0,
       "issues": [],
       "action": "adopt_rule:Align producer head and consumer tail structs to distinct 64‑byte cache lines, use acquire/release atomics, and empirically benchmark cross‑core traffic on each target CPU to confirm queue overhead st"
+    },
+    {
+      "ts": "2026-12-25T20:01:47",
+      "type": "value_check",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "action": "adopt_rule:Place each lock‑free SPSC ring buffer on a NUMA‑local 2 MiB huge page, align head and tail to separate 64‑byte cache lines, and pin producer and consumer to distinct cores on the same NUMA node, measu"
     }
   ],
   "outcomes": [
@@ -663,6 +671,14 @@
     {
       "ts": "2026-12-25T20:00:29",
       "action": "adopt_rule gen 382",
+      "expected": "useful verified rule",
+      "actual": "SELECTIVE_FOLDING",
+      "success": true,
+      "lesson": ""
+    },
+    {
+      "ts": "2026-12-25T20:01:47",
+      "action": "adopt_rule gen 383",
       "expected": "useful verified rule",
       "actual": "SELECTIVE_FOLDING",
       "success": true,
