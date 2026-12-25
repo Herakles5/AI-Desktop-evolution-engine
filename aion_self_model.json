@@ -52,9 +52,9 @@
     "mood": "confident",
     "confidence": 0.99,
     "uncertainty": 0.01,
-    "last_update": "2026-12-25T19:37:10",
+    "last_update": "2026-12-25T19:39:01",
     "stress": 0,
-    "curiosity": 0.104,
+    "curiosity": 0.102,
     "satisfaction": 1
   },
   "history": [
@@ -265,6 +265,14 @@
       "score": 1.0,
       "issues": [],
       "action": "adopt_rule:Place each SPSC ring‑buffer head and tail on separate 64‑byte‑aligned lines, update with release stores, pin the 2 MiB huge page for GPUDirect RDMA to a persistent GPU kernel, and ensure PCIe and laun"
+    },
+    {
+      "ts": "2026-12-25T19:39:01",
+      "type": "value_check",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "action": "adopt_rule:Pin NIC‑to‑GPU DMA queues and SPSC ring buffers to the same NUMA node, align each ring to 64‑byte cache lines, and benchmark upload latency; if >5 ms, repartition buffers or enable peer‑to‑peer DMA."
     }
   ],
   "outcomes": [
@@ -439,6 +447,14 @@
     {
       "ts": "2026-12-25T19:37:10",
       "action": "adopt_rule gen 368",
+      "expected": "useful verified rule",
+      "actual": "SELECTIVE_FOLDING",
+      "success": true,
+      "lesson": ""
+    },
+    {
+      "ts": "2026-12-25T19:39:01",
+      "action": "adopt_rule gen 369",
       "expected": "useful verified rule",
       "actual": "SELECTIVE_FOLDING",
       "success": true,

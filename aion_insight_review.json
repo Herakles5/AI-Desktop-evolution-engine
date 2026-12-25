@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 19:37:08",
-  "latest_generation": 368,
+  "generated_at": "2026-12-25 19:39:01",
+  "latest_generation": 369,
   "count": 34,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 368,
+      "last_generation": 368,
+      "count": 1,
+      "insight": "Place each SPSC ring‑buffer head and tail on separate 64‑byte‑aligned lines, update with release stores, pin the 2 MiB huge page for GPUDirect RDMA to a persistent GPU k…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 368,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Key system parameters: 1 Hz GNSS strain‑rate stream (~200 KB/s per station, ~10 k stations → ~…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 367,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical parameters: 24‑bit/192 kHz PCM stream (~4.6 MiB/s per channel), target end‑to‑end lat…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -461,21 +476,6 @@
       "targets": [
         "aion_episodic_graph.py",
         "topological_memory.py"
-      ],
-      "kind": "rule"
-    },
-    {
-      "category": "ERWEITERUNG",
-      "priority": "mittel",
-      "generation": 338,
-      "last_generation": 338,
-      "count": 1,
-      "insight": "Allocate a double‑buffered SPSC ring on 2 MiB huge pages per NUMA node, pin producer, consumer, and NIC DMA queue to that node, and switch buffers only after both buffer…",
-      "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
-      "targets": [
-        "aion_agent_network.py",
-        "cosmos_udp_beacon.py",
-        "aion-watch"
       ],
       "kind": "rule"
     },
