@@ -52,7 +52,7 @@
     "mood": "confident",
     "confidence": 0.99,
     "uncertainty": 0.01,
-    "last_update": "2026-12-25T20:07:32",
+    "last_update": "2026-12-25T20:09:49",
     "stress": 0,
     "curiosity": 0.101,
     "satisfaction": 1
@@ -417,6 +417,14 @@
       "score": 1.0,
       "issues": [],
       "action": "adopt_rule:Place each SPSC ring buffer, its 64‑byte‑aligned head/tail counters, and SIMD‑BLAKE3 worker threads on the same NUMA node, back the buffer with 2 MiB huge pages, and allocate the input chunks on that "
+    },
+    {
+      "ts": "2026-12-25T20:09:49",
+      "type": "value_check",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "action": "adopt_rule:Place each prompt‑graph partition on a NUMA node with a lock‑free, cache‑line‑aligned CSR adjacency buffer, but split vertices whose degree exceeds the local L3 capacity and replicate high‑degree edge"
     }
   ],
   "outcomes": [
@@ -743,6 +751,14 @@
     {
       "ts": "2026-12-25T20:07:32",
       "action": "adopt_rule gen 387",
+      "expected": "useful verified rule",
+      "actual": "SELECTIVE_FOLDING",
+      "success": true,
+      "lesson": ""
+    },
+    {
+      "ts": "2026-12-25T20:09:49",
+      "action": "adopt_rule gen 388",
       "expected": "useful verified rule",
       "actual": "SELECTIVE_FOLDING",
       "success": true,
