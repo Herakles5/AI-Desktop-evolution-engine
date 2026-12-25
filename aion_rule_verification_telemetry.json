@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25 17:52:46",
+  "updated_at": "2026-12-25 17:54:14",
   "last": {
-    "timestamp": "2026-12-25 17:52:46",
+    "timestamp": "2026-12-25 17:54:14",
     "passed": true,
     "checks": {
       "non_empty": true,
@@ -14,35 +14,14 @@
       "axiom0_protection": true
     },
     "failed": [],
-    "grounding": 0.587,
-    "drift": 0.1901,
-    "novelty": 0.81,
-    "candidate_preview": "Allocate each SPSC ring buffer on a 2 MiB huge page on the same NUMA node as the NIC DMA queue and consumer thread; verify IOMMU mapping, fallback to regular pages if huge pages un",
-    "generation": 302,
+    "grounding": 0.859,
+    "drift": 0.1381,
+    "novelty": 0.8,
+    "candidate_preview": "Place each ring buffer, its NIC DMA descriptor queue, and metadata on the same NUMA node with 2 MiB huge pages and align head/tail to separate 64‑byte cache lines; verify with perf",
+    "generation": 303,
     "action": "accepted"
   },
   "history": [
-    {
-      "timestamp": "2026-12-25 15:19:20",
-      "passed": true,
-      "checks": {
-        "non_empty": true,
-        "english_or_neutral": true,
-        "not_contradiction": true,
-        "not_duplicate_exact": true,
-        "grounding_ok": true,
-        "drift_ok": true,
-        "novelty_ok": true,
-        "axiom0_protection": true
-      },
-      "failed": [],
-      "grounding": 0.826,
-      "drift": 0.1149,
-      "novelty": 0.917,
-      "candidate_preview": "Implement double-buffered ring buffers in GPU-visible memory with 64-byte aligned head/tail indices and atomic release/acquire synchronization to eliminate false sharing. Do not gu",
-      "generation": 202,
-      "action": "accepted"
-    },
     {
       "timestamp": "2026-12-25 15:20:53",
       "passed": true,
@@ -2120,6 +2099,27 @@
       "novelty": 0.81,
       "candidate_preview": "Allocate each SPSC ring buffer on a 2 MiB huge page on the same NUMA node as the NIC DMA queue and consumer thread; verify IOMMU mapping, fallback to regular pages if huge pages un",
       "generation": 302,
+      "action": "accepted"
+    },
+    {
+      "timestamp": "2026-12-25 17:54:14",
+      "passed": true,
+      "checks": {
+        "non_empty": true,
+        "english_or_neutral": true,
+        "not_contradiction": true,
+        "not_duplicate_exact": true,
+        "grounding_ok": true,
+        "drift_ok": true,
+        "novelty_ok": true,
+        "axiom0_protection": true
+      },
+      "failed": [],
+      "grounding": 0.859,
+      "drift": 0.1381,
+      "novelty": 0.8,
+      "candidate_preview": "Place each ring buffer, its NIC DMA descriptor queue, and metadata on the same NUMA node with 2 MiB huge pages and align head/tail to separate 64‑byte cache lines; verify with perf",
+      "generation": 303,
       "action": "accepted"
     }
   ],

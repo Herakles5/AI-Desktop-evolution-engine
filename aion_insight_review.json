@@ -1,8 +1,22 @@
 {
-  "generated_at": "2026-12-25 17:53:05",
-  "latest_generation": 302,
+  "generated_at": "2026-12-25 17:54:09",
+  "latest_generation": 303,
   "count": 34,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 302,
+      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. To advance the ETAS forecasting service, we should initiate a structured multi…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +31,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 301,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical system parameters: - Audio: 48 kHz sample rate, 128‑sample (≈2.7 ms) AudioWorklet pro…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -440,6 +440,21 @@
     {
       "category": "ERWEITERUNG",
       "priority": "mittel",
+      "generation": 302,
+      "last_generation": 302,
+      "count": 1,
+      "insight": "Allocate each SPSC ring buffer on a 2 MiB huge page on the same NUMA node as the NIC DMA queue and consumer thread; verify IOMMU mapping, fallback to regular pages if hu…",
+      "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
+      "targets": [
+        "aion_agent_network.py",
+        "cosmos_udp_beacon.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "ERWEITERUNG",
+      "priority": "mittel",
       "generation": 295,
       "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. The peer’s observation that Unix domain sockets (UDS) can deliver roughly 20× …",
       "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
@@ -482,23 +497,9 @@
     },
     {
       "category": "ERWEITERUNG",
-      "priority": "mittel",
-      "generation": 272,
-      "last_generation": 272,
-      "count": 1,
-      "insight": "[NOISE_FILTERED Gen 272] Allocate the ring buffer with numa_alloc_onnode, pad head/tail counters to 64‑byte lines, and pin producer/consumer thre",
-      "suggestion": "Wissensgraph nutzbar machen: Graph-Export/Visualisierung, Suche über Episoden, automatische Cluster-Zusammenfassungen im Dashboard anzeigen.",
-      "targets": [
-        "aion_episodic_graph.py",
-        "topological_memory.py"
-      ],
-      "kind": "rule"
-    },
-    {
-      "category": "ERWEITERUNG",
       "priority": "niedrig",
-      "generation": 278,
-      "insight": "Requirements analysis for 'By Q2 2039, deploy a lock‑free, NUMA‑aware, real‑time ETAS spatiotemporal forecasting service that fuses 1 Hz GNSS‑RTK telemetry and 10 Hz fau…",
+      "generation": 302,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. { \"insight\": \"Critical system parameters:\\n- Telemetry ingest rate: 200 Hz × (≈200 bytes per G…",
       "suggestion": "Telemetrie-Modul erweitern: externe Sensor-/Hardware-Daten mit Schwellwerten und Alarm-Hinweis in aion-watch integrieren.",
       "targets": [
         "earthquake.cpp",
