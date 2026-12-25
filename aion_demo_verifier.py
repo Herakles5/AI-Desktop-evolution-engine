@@ -7,9 +7,15 @@ BASE=os.path.dirname(os.path.abspath(__file__))
 DEMOS=os.path.join(BASE,'demos')
 OUT=os.path.join(BASE,'aion_demo_verification.json')
 # Whitelist: demo filename -> safe integration action (no blind merge)
-PROMOTION_WHITELIST = {
-    # "phase_accumulator_sandbox.py": {"target":"none","note":"benchmark-only demo"}
-}
+WHITELIST_FILE=os.path.join(BASE,'aion_demo_whitelist.json')
+def _load_whitelist():
+    try:
+        d=json.load(open(WHITELIST_FILE,'r',encoding='utf-8'))
+        return d if isinstance(d,dict) else {}
+    except Exception:
+        return {}
+def _promotion_whitelist():
+    return _load_whitelist()
 
 def run_demo(path:str, timeout:int=20)->dict:
     t0=time.time()
@@ -35,7 +41,7 @@ def verify_all():
     for p in demos:
         r=run_demo(p)
         name=os.path.basename(p)
-        wl=PROMOTION_WHITELIST.get(name)
+        wl=_promotion_whitelist().get(name)
         r['promotion'] = {
             'eligible': bool(r.get('ok')),
             'whitelisted': bool(wl),
