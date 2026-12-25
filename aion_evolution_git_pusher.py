@@ -145,6 +145,9 @@ def audit_files_for_secrets(file_paths: List[str]) -> Tuple[bool, List[str]]:
 
 def _git_ready() -> Tuple[bool, str]:
     """Prüft, ob git, lokales Repo und Remote für einen Auto-Push bereit sind."""
+    # Auto-Push ist opt-in, um versehentliche Pushes/Secrets/Branch-Konflikte zu vermeiden.
+    if os.getenv("AION_GIT_AUTOPUSH", "0").lower() not in ("1", "true", "yes", "on"):
+        return False, "Auto-Push deaktiviert (AION_GIT_AUTOPUSH nicht gesetzt)"
     if shutil.which("git") is None:
         return False, "git ist nicht installiert"
     if not os.path.isdir(os.path.join(REPO_DIR, ".git")):
@@ -158,6 +161,15 @@ def _git_ready() -> Tuple[bool, str]:
             return False, "kein Git-Remote 'origin' konfiguriert"
     except Exception as e:
         return False, f"git remote check failed: {e}"
+    # Kein Push wenn Arbeitsbaum sensible Env-Datei enthält (sollte ignoriert sein, extra Schutz).
+    if os.path.exists(os.path.join(REPO_DIR, "aion_llm.env")) and os.getenv("AION_GIT_ALLOW_ENV_PUSH", "0").lower() not in ("1", "true", "yes", "on"):
+        # nur blockieren falls nicht ignoriert
+        try:
+            chk = subprocess.run(["git", "-C", REPO_DIR, "check-ignore", "aion_llm.env"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=5)
+            if chk.returncode != 0:
+                return False, "aion_llm.env wäre nicht ignoriert (Sicherheitsblock)"
+        except Exception:
+            pass
     return True, ""
 
 
