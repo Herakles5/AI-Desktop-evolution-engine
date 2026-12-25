@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 18:54:59",
-  "latest_generation": 342,
+  "generated_at": "2026-12-25 18:57:27",
+  "latest_generation": 343,
   "count": 35,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 342,
+      "last_generation": 342,
+      "count": 1,
+      "insight": "Allocate each double‑mapped ring buffer on per‑NUMA‑node 2 MiB huge pages, pre‑fault the entire region, and enforce a system‑wide model that limits remote accesses, TLB …",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 342,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. The IPC primitive must satisfy extreme latency and reliability under high CPU load across 16 N…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 341,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical system parameters for the AION2 multi‑modal perception framework include: - Sensor su…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -393,25 +408,10 @@
       "kind": "rule"
     },
     {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 312,
-      "last_generation": 312,
-      "count": 1,
-      "insight": "Place the 2 MiB MAP_HUGETLB ring buffer and its padded head/tail indices on the producer/consumer/NIC NUMA node, and also co‑locate NIC driver queues and DMA descriptors…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
       "category": "ERWEITERUNG",
       "priority": "mittel",
-      "generation": 340,
-      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. The peer’s observation that Unix domain sockets with zero‑copy (e.g., MSG_ZERO…",
+      "generation": 342,
+      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. The discussion with external peers highlighted that leveraging Unix domain soc…",
       "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
       "targets": [
         "aion_agent_network.py",
