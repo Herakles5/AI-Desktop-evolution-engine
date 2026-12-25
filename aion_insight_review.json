@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 19:52:58",
-  "latest_generation": 377,
+  "generated_at": "2026-12-25 19:54:25",
+  "latest_generation": 378,
   "count": 33,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 377,
+      "last_generation": 377,
+      "count": 1,
+      "insight": "Align each lock‑free queue's head and tail counters to separate 64‑byte cache lines, but validate that false sharing dominates latency via profiling before applying padd…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 377,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Key parameters: LiDAR point density (0.1° angular resolution, 100k pts/sec), RGB‑D frame rate …",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 376,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Key system parameters: graph node/edge count (≤10⁶ per context window), average node degree (~…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -408,19 +423,18 @@
       "kind": "rule"
     },
     {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 347,
-      "last_generation": 347,
-      "count": 1,
-      "insight": "Allocate SPSC ring buffers from ≤256 MiB huge pages on a single NUMA node, pin producer and consumer to that node, and place head/tail indices on distinct cache‑line‑ali…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "category": "ERWEITERUNG",
+      "priority": "mittel",
+      "generation": 377,
+      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. The peer's hypothesis that Unix domain sockets (UDS) provide a ~20x performanc…",
+      "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
       "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
+        "aion_agent_network.py",
+        "cosmos_udp_beacon.py",
         "aion-watch"
       ],
-      "kind": "rule"
+      "kind": "step",
+      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -432,20 +446,6 @@
         "semantic_drift_monitor.py",
         "topological_memory.py",
         "aion_insight_reviewer.py"
-      ],
-      "kind": "step",
-      "count": 1
-    },
-    {
-      "category": "ERWEITERUNG",
-      "priority": "mittel",
-      "generation": 373,
-      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. To fulfill the multi‑agent network interaction, I would (1) identify the relev…",
-      "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
-      "targets": [
-        "aion_agent_network.py",
-        "cosmos_udp_beacon.py",
-        "aion-watch"
       ],
       "kind": "step",
       "count": 1

@@ -52,9 +52,9 @@
     "mood": "confident",
     "confidence": 0.99,
     "uncertainty": 0.01,
-    "last_update": "2026-12-25T19:52:58",
+    "last_update": "2026-12-25T19:54:28",
     "stress": 0,
-    "curiosity": 0.131,
+    "curiosity": 0.119,
     "satisfaction": 1
   },
   "history": [
@@ -337,6 +337,14 @@
       "score": 1.0,
       "issues": [],
       "action": "adopt_rule:Align each lock‑free queue's head and tail counters to separate 64‑byte cache lines, but validate that false sharing dominates latency via profiling before applying padding to avoid unnecessary cache "
+    },
+    {
+      "ts": "2026-12-25T19:54:28",
+      "type": "value_check",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "action": "adopt_rule:Align head and tail counters to separate 64‑byte cache lines, pad to full lines, allocate the ring buffer on 2 MiB huge pages, and use release stores on producer and acquire loads on consumer, while p"
     }
   ],
   "outcomes": [
@@ -583,6 +591,14 @@
     {
       "ts": "2026-12-25T19:52:58",
       "action": "adopt_rule gen 377",
+      "expected": "useful verified rule",
+      "actual": "SELECTIVE_FOLDING",
+      "success": true,
+      "lesson": ""
+    },
+    {
+      "ts": "2026-12-25T19:54:28",
+      "action": "adopt_rule gen 378",
       "expected": "useful verified rule",
       "actual": "SELECTIVE_FOLDING",
       "success": true,

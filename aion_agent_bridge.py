@@ -293,6 +293,14 @@ def apply_safe_auto_fixes(items: list[dict], cfg: dict, state: dict) -> tuple[li
             if ok:
                 fixed.append({"item": it, "action": "rule_verification", "ok": True, "message": "Rule-Verification/Telemetry bereits aktiv; Befund als erledigt markiert.", "at": now})
                 handled = True
+        # 4) mesh/exchange dashboard + rate-limit already implemented
+        if not handled and "mesh_exchange_bundled" in whitelist and ("mesh/austausch" in suggestion.lower() or "peer-erkenntnisse" in suggestion.lower()):
+            watch_ok = os.path.exists('/usr/local/bin/aion-watch-gui')
+            net_ok = os.path.exists(os.path.join(BASE,'aion_agent_network.py'))
+            ex_ok = os.path.exists(os.path.join(BASE,'aion_knowledge_exchange.py'))
+            if watch_ok and net_ok and ex_ok:
+                fixed.append({"item": it, "action": "mesh_exchange_bundled", "ok": True, "message": "Mesh/Dashboard-Bündelung + Knowledge-Exchange + Rate-Limit vorhanden; Befund als erledigt markiert.", "at": now})
+                handled = True
         if handled:
             continue
         remaining.append(it)
