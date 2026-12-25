@@ -307,6 +307,18 @@ def apply_safe_auto_fixes(items: list[dict], cfg: dict, state: dict) -> tuple[li
             if ok:
                 fixed.append({"item": it, "action": "graph_dashboard", "ok": True, "message": "Graph-Export/Suche/Dashboard-Panel aktiv; Befund als erledigt markiert.", "at": now})
                 handled = True
+        # 6) LLM loop already configured
+        if not handled and "llm_loop_configured" in whitelist and ("llm-key" in suggestion.lower() or "groq_api_key" in suggestion.lower() or "evolution-loop durchbrechen" in suggestion.lower()):
+            env_ok = os.path.exists(os.path.join(BASE,'aion_llm.env'))
+            mode_ok = False
+            try:
+                perf=json.load(open(os.path.join(BASE,'aion_performance_telemetry.json')))
+                mode_ok = str(perf.get('mode','')).lower() in ('bounded+llm','llm','hybrid')
+            except Exception:
+                pass
+            if env_ok or mode_ok:
+                fixed.append({"item": it, "action": "llm_loop_configured", "ok": True, "message": "LLM bereits konfiguriert (bounded+llm/Env vorhanden); Befund als erledigt markiert.", "at": now})
+                handled = True
         if handled:
             continue
         remaining.append(it)
