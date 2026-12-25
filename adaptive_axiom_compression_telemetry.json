@@ -1,20 +1,20 @@
 {
-  "timestamp": "2026-12-25 19:04:55",
+  "timestamp": "2026-12-25 19:06:13",
   "module": "AdaptiveAxiomCompressor_v4875",
-  "total_axioms_in_manifold": 23,
-  "active_focal_axioms": 17,
-  "compression_ratio": 0.2609,
-  "compression_pct": 26.1,
+  "total_axioms_in_manifold": 24,
+  "active_focal_axioms": 18,
+  "compression_ratio": 0.25,
+  "compression_pct": 25.0,
   "target_cluster": "COGNITIVE_ENTROPY",
-  "cognitive_load_factor": 0.6612,
-  "max_clause_chars": 147,
-  "compression_hash": "0x258dc23eb6d1",
-  "latency_us": 2813.52,
+  "cognitive_load_factor": 0.6532,
+  "max_clause_chars": 148,
+  "compression_hash": "0xabd8b7eb89da",
+  "latency_us": 2646.67,
   "load_breakdown": {
-    "cognitive_load": 0.6612,
+    "cognitive_load": 0.6532,
     "fps_strain": 0.726,
     "entity_strain": 0.45,
-    "cpu_strain": 0.7692
+    "cpu_strain": 0.7292
   },
   "top_weighted_axioms": [
     {
@@ -25,31 +25,31 @@
       "immutable_anchor": true
     },
     {
-      "index": 22,
+      "index": 23,
       "weight": 0.397,
       "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Allocate SPSC ring buffers from ≤256 MiB huge pages on a single NUMA node, pin producer and consumer to that node, and place head/tail indices o...",
+      "compressed_axiom": "Place producer head and consumer tail counters on distinct 64‑byte cache‑line‑aligned pages local to each thread’s NUMA node, and partition the r...",
+      "immutable_anchor": false
+    },
+    {
+      "index": 22,
+      "weight": 0.3819,
+      "cluster": "SYSTEM_GOVERNANCE",
+      "compressed_axiom": "Allocate SPSC ring buffers from ≤256 MiB huge pages on a single NUMA node, pin producer and consumer to that node, and place head/tail indices on...",
       "immutable_anchor": false
     },
     {
       "index": 21,
-      "weight": 0.3812,
+      "weight": 0.3671,
       "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Allocate each double‑mapped SPSC ring on a single NUMA node using pre‑faulted 2 MiB huge pages no larger than 128 MiB, pin producer/consumer thr...",
+      "compressed_axiom": "Allocate each double‑mapped SPSC ring on a single NUMA node using pre‑faulted 2 MiB huge pages no larger than 128 MiB, pin producer/consumer thre...",
       "immutable_anchor": false
     },
     {
       "index": 17,
-      "weight": 0.3763,
+      "weight": 0.3657,
       "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Allocate each double‑mapped ring buffer on per‑NUMA‑node 2 MiB huge pages, pre‑fault the entire region, and enforce a system‑wide model that lim...",
-      "immutable_anchor": false
-    },
-    {
-      "index": 20,
-      "weight": 0.3658,
-      "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Pin each GPU’s hash work‑queue to the NUMA node directly hosting that GPU, use a double‑mapped 2 MiB‑huge‑page SPSC ring ≥256 MiB, and apply bac...",
+      "compressed_axiom": "Allocate each double‑mapped ring buffer on per‑NUMA‑node 2 MiB huge pages, pre‑fault the entire region, and enforce a system‑wide model that limi...",
       "immutable_anchor": false
     }
   ]
