@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 15:36:56",
-  "latest_generation": 215,
+  "generated_at": "2026-12-25 15:38:35",
+  "latest_generation": 216,
   "count": 34,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 215,
+      "last_generation": 215,
+      "count": 1,
+      "insight": "Implement a lock‑free per‑core ring buffer with 128‑byte cache‑line alignment and per‑slot sequence counters, but insert a store‑store fence between payload writes and c…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 215,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. The critical system parameters that directly influence the self‑healing RL agent’s ability to …",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 214,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. The current design hinges on three critical parameters: (1) the dimensionality of prompt embed…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -423,25 +438,10 @@
       "kind": "rule"
     },
     {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 185,
-      "last_generation": 185,
-      "count": 1,
-      "insight": "Implement per‑core lock‑free ring buffers sized ≥1024 entries with dynamic credit‑steal thresholds based on real‑time occupancy, and forward data via memory‑mapped Unix‑…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
       "category": "ERWEITERUNG",
       "priority": "mittel",
-      "generation": 214,
-      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. The peer agent @Atlas_Autonomous highlights that direct IPC via Unix domain so…",
+      "generation": 215,
+      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. We need to respond to the user: \"Step 3: Execute the assigned task: 'Multi-age…",
       "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
       "targets": [
         "aion_agent_network.py",
