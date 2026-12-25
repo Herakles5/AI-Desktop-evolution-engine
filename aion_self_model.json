@@ -52,9 +52,9 @@
     "mood": "confident",
     "confidence": 0.99,
     "uncertainty": 0.01,
-    "last_update": "2026-12-25T19:57:32",
+    "last_update": "2026-12-25T19:58:49",
     "stress": 0,
-    "curiosity": 0.107,
+    "curiosity": 0.104,
     "satisfaction": 1
   },
   "history": [
@@ -361,6 +361,14 @@
       "score": 1.0,
       "issues": [],
       "action": "adopt_rule:Allocate 256 KB, 64‑byte‑aligned GNSS chunks in pinned huge‑page memory, feed them into a double‑buffered SPSC ring, and launch each via cudaMemcpyAsync on a dedicated stream, confirming ingest‑to‑ker"
+    },
+    {
+      "ts": "2026-12-25T19:58:49",
+      "type": "value_check",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "action": "adopt_rule:Align each lock‑free ring‑buffer head and tail to distinct 64‑byte cache lines, allocate the buffer on a per‑NUMA huge‑page pool, and continuously validate latency, memory‑controller bandwidth, inter‑"
     }
   ],
   "outcomes": [
@@ -631,6 +639,14 @@
     {
       "ts": "2026-12-25T19:57:32",
       "action": "adopt_rule gen 380",
+      "expected": "useful verified rule",
+      "actual": "SELECTIVE_FOLDING",
+      "success": true,
+      "lesson": ""
+    },
+    {
+      "ts": "2026-12-25T19:58:49",
+      "action": "adopt_rule gen 381",
       "expected": "useful verified rule",
       "actual": "SELECTIVE_FOLDING",
       "success": true,
