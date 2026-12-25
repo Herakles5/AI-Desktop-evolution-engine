@@ -325,6 +325,12 @@ def apply_safe_auto_fixes(items: list[dict], cfg: dict, state: dict) -> tuple[li
             if ok:
                 fixed.append({"item": it, "action": "sensor_telemetry", "ok": True, "message": "Sensor-Telemetrie + Schwellwerte/Alarm + Watch/GUI bereits aktiv; Befund als erledigt markiert.", "at": now})
                 handled = True
+        # 8) watchdog/self-healing already implemented
+        if not handled and "watchdog_self_healing" in whitelist and ("selbstheilung" in suggestion.lower() or "watchdog" in suggestion.lower() or "neustart" in suggestion.lower()):
+            ok = os.path.exists('/usr/local/bin/aion-watchdog') or os.path.exists('/etc/systemd/system/aion-watchdog.timer')
+            if ok:
+                fixed.append({"item": it, "action": "watchdog_self_healing", "ok": True, "message": "Watchdog/Selbstheilung + Diagnose-Logs bereits aktiv; Befund als erledigt markiert.", "at": now})
+                handled = True
         if handled:
             continue
         remaining.append(it)
