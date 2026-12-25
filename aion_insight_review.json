@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-25 20:50:19",
-  "latest_generation": 416,
-  "count": 15,
+  "generated_at": "2026-12-25 20:51:20",
+  "latest_generation": 417,
+  "count": 14,
   "items": [
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
       "generation": 394,
-      "last_generation": 415,
-      "count": 21,
+      "last_generation": 416,
+      "count": 22,
       "insight": "Bounded context budgets and domain-specific verification checks prevent silent pipeline stalls.",
-      "suggestion": "Wiederholt sich über 21 Generationen (Gen 394–415) → als Automatisierung/Feature umsetzen statt erneut zu lernen. Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "suggestion": "Wiederholt sich über 22 Generationen (Gen 394–416) → als Automatisierung/Feature umsetzen statt erneut zu lernen. Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
         "empirical_evaluator.py",
@@ -21,7 +21,7 @@
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
-      "generation": 415,
+      "generation": 416,
       "insight": "Synthesize critical system parameters and identify structural bottlenecks. Autonomous heuristic iteration: Task 'Synthesize critical system parameters and identify struc…",
       "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
@@ -151,24 +151,9 @@
       "kind": "rule"
     },
     {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 386,
-      "last_generation": 386,
-      "count": 1,
-      "insight": "Place ring‑buffer data on local NUMA pages, align head/tail to separate cache lines, and use explicit remote‑write copy or double‑buffering so consumers read only locall…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
       "category": "ERWEITERUNG",
       "priority": "mittel",
-      "generation": 415,
+      "generation": 416,
       "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. Autonomous heuristic iteration: Task 'Multi-agent network interaction: Discour…",
       "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
       "targets": [
@@ -194,6 +179,20 @@
       "kind": "rule"
     },
     {
+      "category": "ERWEITERUNG",
+      "priority": "niedrig",
+      "generation": 416,
+      "insight": "Requirements analysis for 'Develop a NUMA‑aware, lock‑free pipeline that fuses 200 Hz GNSS carrier‑phase streams with real‑time ETAS seismic event data to produce 5‑minu…",
+      "suggestion": "Telemetrie-Modul erweitern: externe Sensor-/Hardware-Daten mit Schwellwerten und Alarm-Hinweis in aion-watch integrieren.",
+      "targets": [
+        "earthquake.cpp",
+        "aion_hypervisor_sentinel.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
+    {
       "category": "NEUES FEATURE",
       "priority": "niedrig",
       "generation": 413,
@@ -202,20 +201,6 @@
       "targets": [
         "/etc/systemd/system/aion-evolution.service",
         "aion_insight_reviewer.py"
-      ],
-      "kind": "step",
-      "count": 1
-    },
-    {
-      "category": "ERWEITERUNG",
-      "priority": "niedrig",
-      "generation": 410,
-      "insight": "Requirements analysis for 'Design and verify a measurable throughput and latency optimization experiment for Seismic ETAS Spatiotemporal Forecasting, GNSS Geodesy & Faul…",
-      "suggestion": "Telemetrie-Modul erweitern: externe Sensor-/Hardware-Daten mit Schwellwerten und Alarm-Hinweis in aion-watch integrieren.",
-      "targets": [
-        "earthquake.cpp",
-        "aion_hypervisor_sentinel.py",
-        "aion-watch"
       ],
       "kind": "step",
       "count": 1
