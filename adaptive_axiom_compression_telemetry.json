@@ -1,20 +1,20 @@
 {
-  "timestamp": "2026-12-25 17:35:39",
+  "timestamp": "2026-12-25 17:37:20",
   "module": "AdaptiveAxiomCompressor_v4875",
   "total_axioms_in_manifold": 61,
-  "active_focal_axioms": 18,
-  "compression_ratio": 0.7049,
-  "compression_pct": 70.5,
-  "target_cluster": "COGNITIVE_ENTROPY",
-  "cognitive_load_factor": 0.6301,
-  "max_clause_chars": 149,
-  "compression_hash": "0xfb436c72231d",
-  "latency_us": 6986.11,
+  "active_focal_axioms": 19,
+  "compression_ratio": 0.6885,
+  "compression_pct": 68.8,
+  "target_cluster": "DECENTRALIZED_MESH",
+  "cognitive_load_factor": 0.6081,
+  "max_clause_chars": 150,
+  "compression_hash": "0x34ed7cd95481",
+  "latency_us": 9712.61,
   "load_breakdown": {
-    "cognitive_load": 0.6301,
+    "cognitive_load": 0.6081,
     "fps_strain": 0.726,
     "entity_strain": 0.45,
-    "cpu_strain": 0.6133
+    "cpu_strain": 0.5033
   },
   "top_weighted_axioms": [
     {
@@ -25,31 +25,31 @@
       "immutable_anchor": true
     },
     {
-      "index": 60,
-      "weight": 0.397,
-      "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Allocate NUMA‑local, 64‑byte‑aligned pinned buffers via cudaHostAllocMapped, but only claim sub‑microsecond update latency if measured PCIe transf...",
-      "immutable_anchor": false
-    },
-    {
-      "index": 59,
-      "weight": 0.3912,
-      "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "When implementing low‑latency audio transport, use a lock‑free, 64‑byte cache‑line‑aligned ring buffer in NUMA‑local shared memory, bind producer...",
-      "immutable_anchor": false
-    },
-    {
       "index": 58,
-      "weight": 0.3854,
+      "weight": 0.4404,
       "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Allocate each lock‑free ring buffer wholly on one NUMA node, align head and tail to separate 64‑byte cache lines, pin producer and consumer to tha...",
+      "compressed_axiom": "Allocate each lock‑free ring buffer wholly on one NUMA node, align head and tail to separate 64‑byte cache lines, pin producer and consumer to that...",
       "immutable_anchor": false
     },
     {
-      "index": 57,
-      "weight": 0.3797,
+      "index": 56,
+      "weight": 0.429,
       "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Bind each lock‑free ring buffer, its compression context, and producer/consumer threads to a single NUMA node, align head/tail indices to 64‑byte...",
+      "compressed_axiom": "Pin producer/consumer threads and their 64‑byte‑aligned lock‑free rings to the same NUMA node, enforce placement with mbind/numactl, and continuous...",
+      "immutable_anchor": false
+    },
+    {
+      "index": 54,
+      "weight": 0.4177,
+      "cluster": "SYSTEM_GOVERNANCE",
+      "compressed_axiom": "Implement per‑NUMA‑node, 64‑byte‑aligned lock‑free ring buffers with cache‑line‑padded head/tail and ≥16 entries, but profile atomic contention and...",
+      "immutable_anchor": false
+    },
+    {
+      "index": 52,
+      "weight": 0.4066,
+      "cluster": "SYSTEM_GOVERNANCE",
+      "compressed_axiom": "Bind each lock‑free ring buffer to its consumer’s NUMA node with mbind, pad head/tail to a cache line, and continuously profile memory‑bandwidth, i...",
       "immutable_anchor": false
     }
   ]
