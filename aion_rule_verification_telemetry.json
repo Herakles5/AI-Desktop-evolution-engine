@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25 15:30:14",
+  "updated_at": "2026-12-25 15:31:33",
   "last": {
-    "timestamp": "2026-12-25 15:30:14",
+    "timestamp": "2026-12-25 15:31:33",
     "passed": true,
     "checks": {
       "non_empty": true,
@@ -14,11 +14,11 @@
       "axiom0_protection": true
     },
     "failed": [],
-    "grounding": 0.958,
-    "drift": 0.0944,
-    "novelty": 0.962,
-    "candidate_preview": "To guarantee correct ordering, issue a full memory fence after the payload write and before the index write, and a full fence before the payload read; validate ordering on all CPUs",
-    "generation": 210,
+    "grounding": 0.928,
+    "drift": 0.1242,
+    "novelty": 0.932,
+    "candidate_preview": "Ensure ring‑buffer index writes between GPU and DSP threads use acquire/release semantics only when accompanied by explicit GPU‑to‑CPU fences (e.g., vkQueueWaitIdle) and atomic dat",
+    "generation": 211,
     "action": "accepted"
   },
   "history": [
@@ -315,11 +315,32 @@
       "candidate_preview": "To guarantee correct ordering, issue a full memory fence after the payload write and before the index write, and a full fence before the payload read; validate ordering on all CPUs",
       "generation": 210,
       "action": "accepted"
+    },
+    {
+      "timestamp": "2026-12-25 15:31:33",
+      "passed": true,
+      "checks": {
+        "non_empty": true,
+        "english_or_neutral": true,
+        "not_contradiction": true,
+        "not_duplicate_exact": true,
+        "grounding_ok": true,
+        "drift_ok": true,
+        "novelty_ok": true,
+        "axiom0_protection": true
+      },
+      "failed": [],
+      "grounding": 0.928,
+      "drift": 0.1242,
+      "novelty": 0.932,
+      "candidate_preview": "Ensure ring‑buffer index writes between GPU and DSP threads use acquire/release semantics only when accompanied by explicit GPU‑to‑CPU fences (e.g., vkQueueWaitIdle) and atomic dat",
+      "generation": 211,
+      "action": "accepted"
     }
   ],
   "counts": {
-    "total": 14,
-    "passed": 14,
+    "total": 15,
+    "passed": 15,
     "failed": 0
   }
 }
