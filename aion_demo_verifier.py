@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Run sandbox demos safely and record results."""
+"""Run sandbox demos safely, record results, and mark promotion candidates."""
 from __future__ import annotations
 import glob, json, os, subprocess, sys, time
 from datetime import datetime
 BASE=os.path.dirname(os.path.abspath(__file__))
 DEMOS=os.path.join(BASE,'demos')
 OUT=os.path.join(BASE,'aion_demo_verification.json')
+# Whitelist: demo filename -> safe integration action (no blind merge)
+PROMOTION_WHITELIST = {
+    # "phase_accumulator_sandbox.py": {"target":"none","note":"benchmark-only demo"}
+}
 
 def run_demo(path:str, timeout:int=20)->dict:
     t0=time.time()
@@ -27,12 +31,24 @@ def run_demo(path:str, timeout:int=20)->dict:
 
 def verify_all():
     demos=sorted([p for p in glob.glob(os.path.join(DEMOS,'*.py'))])
-    results=[run_demo(p) for p in demos]
+    results=[]
+    for p in demos:
+        r=run_demo(p)
+        name=os.path.basename(p)
+        wl=PROMOTION_WHITELIST.get(name)
+        r['promotion'] = {
+            'eligible': bool(r.get('ok')),
+            'whitelisted': bool(wl),
+            'status': 'promoted' if (r.get('ok') and wl and wl.get('target') and wl.get('target')!='none') else ('ready_for_whitelist' if r.get('ok') else 'failed'),
+            'note': (wl or {}).get('note','No whitelist integration rule; manual/explicit decision required.'),
+        }
+        results.append(r)
     report={
         'ts': datetime.now().isoformat(timespec='seconds'),
         'total': len(results),
         'ok': sum(1 for r in results if r.get('ok')),
         'failed': sum(1 for r in results if not r.get('ok')),
+        'promotion_candidates': [r['demo'] for r in results if r.get('ok') and not r.get('promotion',{}).get('whitelisted')],
         'results': results[-50:],
     }
     tmp=OUT+'.tmp'
@@ -42,4 +58,4 @@ def verify_all():
 
 if __name__=='__main__':
     r=verify_all()
-    print(json.dumps({k:r[k] for k in ['ts','total','ok','failed']}, ensure_ascii=False))
+    print(json.dumps({k:r[k] for k in ['ts','total','ok','failed','promotion_candidates']}, ensure_ascii=False))
