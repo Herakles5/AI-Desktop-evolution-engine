@@ -1,12 +1,27 @@
 {
-  "generated_at": "2026-12-25 15:46:27",
-  "latest_generation": 221,
+  "generated_at": "2026-12-25 15:47:58",
+  "latest_generation": 222,
   "count": 34,
   "items": [
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
-      "generation": 220,
+      "generation": 221,
+      "last_generation": 221,
+      "count": 1,
+      "insight": "Bounded context budgets and domain-specific verification checks prevent silent pipeline stalls.",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 221,
       "insight": "Synthesize critical system parameters and identify structural bottlenecks. Autonomous heuristic iteration: Task 'Synthesize critical system parameters and identify struc…",
       "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
@@ -408,19 +423,18 @@
       "kind": "rule"
     },
     {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 191,
-      "last_generation": 191,
-      "count": 1,
-      "insight": "Implement per‑NUMA cache‑line‑aligned ring‑buffer shards with lock‑free credit back‑pressure, and add a globally‑ordered atomic sequence number broadcast to all GPUs to …",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "category": "ERWEITERUNG",
+      "priority": "mittel",
+      "generation": 221,
+      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. Autonomous heuristic iteration: Task 'Multi-agent network interaction: Discour…",
+      "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
       "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
+        "aion_agent_network.py",
+        "cosmos_udp_beacon.py",
         "aion-watch"
       ],
-      "kind": "rule"
+      "kind": "step",
+      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -436,20 +450,6 @@
         "aion_insight_reviewer.py"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "ERWEITERUNG",
-      "priority": "mittel",
-      "generation": 220,
-      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. While the 20x latency reduction of Unix domain sockets over REST is empiricall…",
-      "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
-      "targets": [
-        "aion_agent_network.py",
-        "cosmos_udp_beacon.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
