@@ -803,7 +803,17 @@ class AutonomousEvolutionEngine:
         try:
             from aion_self_model import summary as _sm_summary
             _sm=_sm_summary()
-            self_model_ctx = f"Self-Model: confidence={_sm.get('confidence')} uncertainty={_sm.get('uncertainty')} values={'; '.join((_sm.get('values') or [])[:4])}\n"
+            goals=_sm.get('goals',{}) if isinstance(_sm,dict) else {}
+            profile=_sm.get('profile',{}) if isinstance(_sm,dict) else {}
+            st=(goals.get('short_term') or [])[-2:]
+            pref = f"lang={profile.get('language','')}; style={profile.get('style','')}"
+            self_model_ctx = (
+                f"Self-Model: confidence={((_sm.get('state') or {}).get('confidence'))} uncertainty={((_sm.get('state') or {}).get('uncertainty'))} "
+                f"mood={((_sm.get('state') or {}).get('mood'))} curiosity={((_sm.get('state') or {}).get('curiosity'))}\n"
+                f"Values: {'; '.join((_sm.get('values') or [])[:4])}\n"
+                f"User-Profile: {pref}\n"
+                f"Active-Goals: {' | '.join(st) if st else 'learn from outcomes'}\n"
+            )
         except Exception:
             self_model_ctx = ""
         system_prompt = (
