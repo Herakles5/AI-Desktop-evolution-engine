@@ -1,13 +1,28 @@
 {
-  "generated_at": "2026-12-25 20:04:39",
-  "latest_generation": 385,
+  "generated_at": "2026-12-25 20:06:16",
+  "latest_generation": 386,
   "count": 33,
   "items": [
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
-      "generation": 384,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical parameters: 64‑byte cache‑line size, separate 64‑byte aligned head/tail atomics, NUMA…",
+      "generation": 385,
+      "last_generation": 385,
+      "count": 1,
+      "insight": "Place the audio‑to‑animation ring buffer on 2 MiB huge pages, pin it to the GPU’s NUMA node, pad head/tail to distinct 64‑byte cache lines, and validate ≤15 ms end‑to‑en…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 385,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical parameters: sub‑bass DSP latency ≤15 ms, THD ≤‑2 dB at 30 Hz, rendering ≥90 fps, nano…",
       "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
@@ -384,21 +399,6 @@
       "last_generation": 357,
       "count": 1,
       "insight": "Allocate the SPSC ring buffer on a 2 MiB huge page aligned to 64‑byte, place head and tail counters on distinct cache lines, pin producer/consumer to the same NUMA node,…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 355,
-      "last_generation": 355,
-      "count": 1,
-      "insight": "Place each ring‑buffer head and tail on separate 64‑byte cache‑line‑aligned pages bound to the producer/consumer’s NUMA node, co‑locate payload in distinct pages, use hu…",
       "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
