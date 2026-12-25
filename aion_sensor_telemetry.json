@@ -1,15 +1,15 @@
 {
-  "timestamp": "2026-12-25 23:35:02",
-  "status": "OK",
+  "timestamp": "2026-12-25 23:36:27",
+  "status": "WARN",
   "metrics": {
     "cpu_count": 8,
     "load": [
-      8.08,
-      8.18,
-      8.16
+      7.47,
+      8.02,
+      8.11
     ],
-    "load_per_cpu": 1.01,
-    "cpu_temp_c": 79.0,
+    "load_per_cpu": 0.93,
+    "cpu_temp_c": 80.0,
     "temps": [
       {
         "source": "acpitz",
@@ -29,22 +29,22 @@
       {
         "source": "coretemp",
         "label": "Package id 0",
-        "celsius": 79.0
+        "celsius": 80.0
       },
       {
         "source": "coretemp",
         "label": "Core 0",
-        "celsius": 77.0
+        "celsius": 76.0
       },
       {
         "source": "coretemp",
         "label": "Core 1",
-        "celsius": 78.0
+        "celsius": 76.0
       },
       {
         "source": "coretemp",
         "label": "Core 2",
-        "celsius": 78.0
+        "celsius": 80.0
       },
       {
         "source": "coretemp",
@@ -56,23 +56,23 @@
       {
         "source": "nouveau",
         "label": "fan1",
-        "rpm": 1543
+        "rpm": 1565
       }
     ],
     "mem_total_mb": 15860.5,
-    "mem_available_mb": 9781.4,
-    "mem_available_pct": 61.7,
+    "mem_available_mb": 9808.8,
+    "mem_available_pct": 61.8,
     "disk": {
       "mount": "/media/root/0EA84985A8496BF1",
       "used_pct": 84.6,
-      "free_gb": 287.2,
+      "free_gb": 287.1,
       "total_gb": 1863.0
     },
     "seismic": {
       "available": true,
       "source": "USGS M2.5+ 24h",
-      "fetched_epoch": 1798241428.963584,
-      "updated": "2026-12-25 23:30:28",
+      "fetched_epoch": 1798241745.7189305,
+      "updated": "2026-12-25 23:35:45",
       "count": 51,
       "max_magnitude": 5.5,
       "latest": {
@@ -93,5 +93,13 @@
     "hdd_used_alarm_pct": 94.0,
     "seismic_warn_mag": 6.0
   },
-  "alarms": []
+  "alarms": [
+    {
+      "level": "WARN",
+      "metric": "cpu_temp",
+      "value": 80.0,
+      "threshold": 80.0,
+      "message": "CPU-Temperatur 80°C (Warnung ab 80°C)"
+    }
+  ]
 }
