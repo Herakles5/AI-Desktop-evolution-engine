@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 18:57:27",
-  "latest_generation": 343,
+  "generated_at": "2026-12-25 18:58:35",
+  "latest_generation": 344,
   "count": 35,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 343,
+      "last_generation": 343,
+      "count": 1,
+      "insight": "Allocate SPSC ring buffers on a single 2 MiB huge page, double‑map them, pin producer and consumer threads to the same NUMA node, and verify the NIC’s PCIe function resi…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 343,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical system parameters include: per‑NUMA‑node double‑mapped ring buffers sized on 2 MiB hu…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 342,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. The IPC primitive must satisfy extreme latency and reliability under high CPU load across 16 N…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -384,21 +399,6 @@
       "last_generation": 314,
       "count": 1,
       "insight": "Assign each producer‑consumer pair to a dedicated NUMA node with lock‑free SPSC ring buffers ≥4 MiB, 64‑byte padded, and pin NIC DMA queues, ensuring per‑node memory ban…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 313,
-      "last_generation": 313,
-      "count": 1,
-      "insight": "Allocate the 2 MiB SPSC ring buffer on a single NUMA node, pad head/tail to separate 64‑byte lines, pin both threads, and continuously monitor their CPU affinity; if mig…",
       "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
