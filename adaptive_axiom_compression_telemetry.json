@@ -1,20 +1,20 @@
 {
-  "timestamp": "2026-12-25 20:10:51",
+  "timestamp": "2026-12-25 20:12:20",
   "module": "AdaptiveAxiomCompressor_v4875",
-  "total_axioms_in_manifold": 40,
+  "total_axioms_in_manifold": 41,
   "active_focal_axioms": 18,
-  "compression_ratio": 0.55,
-  "compression_pct": 55.0,
+  "compression_ratio": 0.561,
+  "compression_pct": 56.1,
   "target_cluster": "COGNITIVE_ENTROPY",
-  "cognitive_load_factor": 0.6424,
+  "cognitive_load_factor": 0.6432,
   "max_clause_chars": 148,
-  "compression_hash": "0x5dfc72f851b5",
-  "latency_us": 5236.01,
+  "compression_hash": "0x694ff2458936",
+  "latency_us": 11720.43,
   "load_breakdown": {
-    "cognitive_load": 0.6424,
+    "cognitive_load": 0.6432,
     "fps_strain": 0.726,
     "entity_strain": 0.45,
-    "cpu_strain": 0.675
+    "cpu_strain": 0.6792
   },
   "top_weighted_axioms": [
     {
@@ -26,30 +26,30 @@
     },
     {
       "index": 22,
-      "weight": 0.5322,
+      "weight": 0.5283,
       "cluster": "COGNITIVE_ENTROPY",
       "compressed_axiom": "Align head and tail atomics to separate 64‑byte lines, keep each message within a single line, and publish payload with a release store followed...",
       "immutable_anchor": false
     },
     {
-      "index": 39,
+      "index": 40,
       "weight": 0.397,
+      "cluster": "SYSTEM_GOVERNANCE",
+      "compressed_axiom": "Align each lock‑free ring‑buffer head and tail on separate 64‑byte cache lines and measure inter‑node contention; if latency exceeds 5 µs, introd...",
+      "immutable_anchor": false
+    },
+    {
+      "index": 39,
+      "weight": 0.3883,
       "cluster": "SYSTEM_GOVERNANCE",
       "compressed_axiom": "Place each prompt‑graph partition on a NUMA node with a lock‑free, cache‑line‑aligned CSR adjacency buffer, but split vertices whose degree excee...",
       "immutable_anchor": false
     },
     {
       "index": 38,
-      "weight": 0.3881,
+      "weight": 0.3797,
       "cluster": "SYSTEM_GOVERNANCE",
       "compressed_axiom": "Place ring‑buffer data on local NUMA pages, align head/tail to separate cache lines, and use explicit remote‑write copy or double‑buffering so co...",
-      "immutable_anchor": false
-    },
-    {
-      "index": 37,
-      "weight": 0.3792,
-      "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Place the audio‑to‑animation ring buffer on 2 MiB huge pages, pin it to the GPU’s NUMA node, pad head/tail to distinct 64‑byte cache lines, and v...",
       "immutable_anchor": false
     }
   ]

@@ -1,18 +1,46 @@
 {
-  "generated_at": "2026-12-25 20:11:32",
-  "latest_generation": 389,
-  "count": 33,
+  "generated_at": "2026-12-25 20:13:13",
+  "latest_generation": 390,
+  "count": 34,
   "items": [
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
-      "generation": 388,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Key system parameters: 10,000‑node prompt graph, average degree ~8‑12, node feature dimensiona…",
+      "generation": 389,
+      "last_generation": 389,
+      "count": 1,
+      "insight": "Align each lock‑free ring‑buffer head and tail on separate 64‑byte cache lines and measure inter‑node contention; if latency exceeds 5 µs, introduce remote‑node bufferin…",
       "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
         "empirical_evaluator.py",
         "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 389,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Key system parameters: per‑sensor frame rate (≥1 kHz), end‑to‑end latency budget (30 ms), tran…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 389,
+      "insight": "Requirements analysis for 'Design and deploy a lock‑free, NUMA‑aware multi‑modal perception‑RL loop that automatically detects and repairs any sensor‑stream failure with…",
+      "suggestion": "Evolution-Loop durchbrechen: LLM-Key setzen (GROQ_API_KEY/OPENAI_API_KEY) oder Aufgabenvielfalt/Prompt-Kontext erweitern; doppelte Regeln zählen und bei Stillstand neue Domänen erzwingen.",
+      "targets": [
+        "evolution_engine.py",
+        "/etc/systemd/system/aion-evolution.service"
       ],
       "kind": "step",
       "count": 1
@@ -384,21 +412,6 @@
       "last_generation": 361,
       "count": 1,
       "insight": "Place each SPSC ring‑buffer on a 2 MiB huge page, align head and tail to distinct 64‑byte cache lines, pin to the GPU‑accessible NUMA node, and batch‑write RMS envelopes…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 359,
-      "last_generation": 359,
-      "count": 1,
-      "insight": "Place each sensor‑to‑GPU SPSC ring buffer in host memory on the NUMA node nearest the GPU, allocate with 2 MiB huge pages, align head and tail on separate 64‑byte cache‑…",
       "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
