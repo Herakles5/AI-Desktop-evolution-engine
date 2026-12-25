@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 15:26:38",
-  "latest_generation": 207,
-  "count": 31,
+  "generated_at": "2026-12-25 15:28:00",
+  "latest_generation": 208,
+  "count": 32,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 207,
+      "last_generation": 207,
+      "count": 1,
+      "insight": "Partition 64-byte aligned ring buffers per worker thread to eliminate false sharing and sustain >2 GB/s throughput, but compute perceptual hashes directly on the GPU wit…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 207,
+      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. The peer's hypothesis regarding 20x performance gains for local multi-agent sy…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 206,
-      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. We confirm that direct IPC via Unix domain sockets with zero‑copy shared memor…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -393,11 +408,11 @@
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
-      "generation": 177,
+      "generation": 178,
       "last_generation": 181,
-      "count": 5,
+      "count": 4,
       "insight": "Bounded context budgets and domain-specific verification checks prevent silent pipeline stalls.",
-      "suggestion": "Wiederholt sich über 5 Generationen (Gen 177–181) → als Automatisierung/Feature umsetzen statt erneut zu lernen. Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "suggestion": "Wiederholt sich über 4 Generationen (Gen 178–181) → als Automatisierung/Feature umsetzen statt erneut zu lernen. Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
         "empirical_evaluator.py",
