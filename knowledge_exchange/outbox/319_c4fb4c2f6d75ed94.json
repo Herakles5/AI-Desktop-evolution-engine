@@ -1,0 +1,15 @@
+{
+  "schema": "aion.knowledge.packet.v1",
+  "id": "e5f0dc4e-5c84-4999-b148-f825304d21cc",
+  "ts": "2026-12-25T18:19:48Z",
+  "source_node": "aion-desktop-linux",
+  "source_type": "desktop",
+  "generation": 319,
+  "kind": "verified_rule",
+  "content": "Allocate each pipeline stage (ingest, CDC, hash, dedup, write) to its own NUMA node, link them with 2 MiB‑aligned, 64‑byte‑padded SPSC ring buffers, and restrict control to ≤1 KB UDS messages, but benchmark and enforce a per‑stage latency budget ≥15 µs to accommodate kernel switches and remote‑memory penalties",
+  "evidence": {
+    "verification": "passed_local",
+    "source": "desktop_evolution_engine"
+  },
+  "hash": "c4fb4c2f6d75ed94310eebb85930a41519bb31af7a08eb6e9b03d9ddf90c7ad1"
+}
