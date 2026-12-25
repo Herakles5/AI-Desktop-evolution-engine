@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25 17:04:22",
+  "updated_at": "2026-12-25 17:05:28",
   "last": {
-    "timestamp": "2026-12-25 17:04:22",
+    "timestamp": "2026-12-25 17:05:28",
     "passed": true,
     "checks": {
       "non_empty": true,
@@ -14,11 +14,11 @@
       "axiom0_protection": true
     },
     "failed": [],
-    "grounding": 0.911,
-    "drift": 0.1274,
-    "novelty": 0.843,
-    "candidate_preview": "Allocate a padded per‑core ring buffer and bind it and its consumer thread to the same NUMA socket, but also implement a fallback work‑stealing queue for cross‑socket traffic, and ",
-    "generation": 273,
+    "grounding": 0.862,
+    "drift": 0.132,
+    "novelty": 0.867,
+    "candidate_preview": "Pin producer and consumer threads and their mbind‑bound ring‑buffer to the same NUMA node, schedule them on local cores, and run under a real‑time kernel with interrupts masked to ",
+    "generation": 274,
     "action": "accepted"
   },
   "history": [
@@ -1617,11 +1617,32 @@
       "candidate_preview": "Allocate a padded per‑core ring buffer and bind it and its consumer thread to the same NUMA socket, but also implement a fallback work‑stealing queue for cross‑socket traffic, and ",
       "generation": 273,
       "action": "accepted"
+    },
+    {
+      "timestamp": "2026-12-25 17:05:28",
+      "passed": true,
+      "checks": {
+        "non_empty": true,
+        "english_or_neutral": true,
+        "not_contradiction": true,
+        "not_duplicate_exact": true,
+        "grounding_ok": true,
+        "drift_ok": true,
+        "novelty_ok": true,
+        "axiom0_protection": true
+      },
+      "failed": [],
+      "grounding": 0.862,
+      "drift": 0.132,
+      "novelty": 0.867,
+      "candidate_preview": "Pin producer and consumer threads and their mbind‑bound ring‑buffer to the same NUMA node, schedule them on local cores, and run under a real‑time kernel with interrupts masked to ",
+      "generation": 274,
+      "action": "accepted"
     }
   ],
   "counts": {
-    "total": 76,
-    "passed": 76,
+    "total": 77,
+    "passed": 77,
     "failed": 0
   }
 }

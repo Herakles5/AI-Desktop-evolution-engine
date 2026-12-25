@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-25 17:04:21",
-  "latest_generation": 273,
-  "count": 16,
+  "generated_at": "2026-12-25 17:06:02",
+  "latest_generation": 274,
+  "count": 17,
   "items": [
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
-      "generation": 272,
-      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. The peer’s observation that Unix domain sockets (UDS) provide roughly a 20× pe…",
+      "generation": 273,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical system parameters: - Aggregate ingest target: ≥200 TB/h ≈ 55.6 GB/s total, ~0.43 GB/s…",
       "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
@@ -185,15 +185,30 @@
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
-      "generation": 243,
+      "generation": 244,
       "last_generation": 260,
-      "count": 18,
+      "count": 17,
       "insight": "Bounded context budgets and domain-specific verification checks prevent silent pipeline stalls.",
-      "suggestion": "Wiederholt sich über 18 Generationen (Gen 243–260) → als Automatisierung/Feature umsetzen statt erneut zu lernen. Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "suggestion": "Wiederholt sich über 17 Generationen (Gen 244–260) → als Automatisierung/Feature umsetzen statt erneut zu lernen. Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
         "empirical_evaluator.py",
         "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "mittel",
+      "generation": 273,
+      "last_generation": 273,
+      "count": 1,
+      "insight": "Allocate a padded per‑core ring buffer and bind it and its consumer thread to the same NUMA socket, but also implement a fallback work‑stealing queue for cross‑socket tr…",
+      "suggestion": "Automatische Verifikation ergänzen: Pflicht-Checks/Tests vor Regelübernahme, Widerspruchsprüfung gegen bestehende Axiome, Ergebnis als Telemetrie protokollieren.",
+      "targets": [
+        "semantic_drift_monitor.py",
+        "topological_memory.py",
+        "aion_insight_reviewer.py"
       ],
       "kind": "rule"
     },
