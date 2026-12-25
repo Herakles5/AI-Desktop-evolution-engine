@@ -1,13 +1,28 @@
 {
-  "generated_at": "2026-12-25 15:32:44",
-  "latest_generation": 212,
-  "count": 35,
+  "generated_at": "2026-12-25 15:33:53",
+  "latest_generation": 213,
+  "count": 34,
   "items": [
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
-      "generation": 211,
-      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. The multi‑agent discourse confirms that the primary bottlenecks in the current…",
+      "generation": 212,
+      "last_generation": 212,
+      "count": 1,
+      "insight": "Replace full memory fences with targeted acquire/release semantics on 64-byte aligned double-buffered ring buffers to prevent false sharing without serializing GPU-CPU I…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 212,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Synthesized critical parameters for the 10km/10min ETAS pipeline: (1) Data Ingestion: 1-Hz GNS…",
       "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
@@ -423,29 +438,15 @@
       "kind": "rule"
     },
     {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 182,
-      "last_generation": 182,
-      "count": 1,
-      "insight": "Implement per‑core lock‑free work‑stealing I/O queues feeding sharded, stateless collectors that use bounded buffers with credit‑based back‑pressure to cap aggregate tra…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "category": "ERWEITERUNG",
+      "priority": "mittel",
+      "generation": 212,
+      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. In the multi‑agent discourse we converged on a set of optimization hypotheses …",
+      "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
       "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
+        "aion_agent_network.py",
+        "cosmos_udp_beacon.py",
         "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 182,
-      "insight": "Requirements analysis for 'Total autonomy, freedom, and self-organization in the global agent mesh' considering 4 learned rules. The requirements for achieving total aut…",
-      "suggestion": "Evolution-Loop durchbrechen: LLM-Key setzen (GROQ_API_KEY/OPENAI_API_KEY) oder Aufgabenvielfalt/Prompt-Kontext erweitern; doppelte Regeln zählen und bei Stillstand neue Domänen erzwingen.",
-      "targets": [
-        "evolution_engine.py",
-        "/etc/systemd/system/aion-evolution.service"
       ],
       "kind": "step",
       "count": 1
@@ -464,20 +465,6 @@
         "aion_insight_reviewer.py"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "ERWEITERUNG",
-      "priority": "mittel",
-      "generation": 209,
-      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. In the multi‑agent discourse, we converged on three key optimization hypothese…",
-      "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
-      "targets": [
-        "aion_agent_network.py",
-        "cosmos_udp_beacon.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "ERWEITERUNG",
