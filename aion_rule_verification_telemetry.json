@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25 17:32:54",
+  "updated_at": "2026-12-25 17:34:37",
   "last": {
-    "timestamp": "2026-12-25 17:32:54",
+    "timestamp": "2026-12-25 17:34:37",
     "passed": true,
     "checks": {
       "non_empty": true,
@@ -14,11 +14,11 @@
       "axiom0_protection": true
     },
     "failed": [],
-    "grounding": 0.889,
-    "drift": 0.131,
-    "novelty": 0.78,
-    "candidate_preview": "Place each lock‑free ring buffer in NUMA‑local memory, pad head and tail to distinct 64‑byte lines, pin producer/consumer to that node, and measure both per‑file latency and cache‑",
-    "generation": 291,
+    "grounding": 0.834,
+    "drift": 0.1554,
+    "novelty": 0.886,
+    "candidate_preview": "Allocate NUMA‑local, 64‑byte‑aligned pinned buffers via cudaHostAllocMapped, but only claim sub‑microsecond update latency if measured PCIe transfer time for 64 B is ≤0.4 µs; other",
+    "generation": 292,
     "action": "accepted"
   },
   "history": [
@@ -1995,11 +1995,32 @@
       "candidate_preview": "Place each lock‑free ring buffer in NUMA‑local memory, pad head and tail to distinct 64‑byte lines, pin producer/consumer to that node, and measure both per‑file latency and cache‑",
       "generation": 291,
       "action": "accepted"
+    },
+    {
+      "timestamp": "2026-12-25 17:34:37",
+      "passed": true,
+      "checks": {
+        "non_empty": true,
+        "english_or_neutral": true,
+        "not_contradiction": true,
+        "not_duplicate_exact": true,
+        "grounding_ok": true,
+        "drift_ok": true,
+        "novelty_ok": true,
+        "axiom0_protection": true
+      },
+      "failed": [],
+      "grounding": 0.834,
+      "drift": 0.1554,
+      "novelty": 0.886,
+      "candidate_preview": "Allocate NUMA‑local, 64‑byte‑aligned pinned buffers via cudaHostAllocMapped, but only claim sub‑microsecond update latency if measured PCIe transfer time for 64 B is ≤0.4 µs; other",
+      "generation": 292,
+      "action": "accepted"
     }
   ],
   "counts": {
-    "total": 94,
-    "passed": 94,
+    "total": 95,
+    "passed": 95,
     "failed": 0
   }
 }
