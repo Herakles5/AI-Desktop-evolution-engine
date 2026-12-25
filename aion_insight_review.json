@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 20:13:13",
-  "latest_generation": 390,
+  "generated_at": "2026-12-25 20:14:28",
+  "latest_generation": 391,
   "count": 34,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 390,
+      "last_generation": 390,
+      "count": 1,
+      "insight": "Allocate producer head and consumer tail in distinct 64‑byte cache‑line‑aligned, NUMA‑bound structs padded ≥56 B, and keep a local shadow copy refreshed with relaxed ato…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 390,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical parameters: 64‑byte cache line size, 2 MiB huge‑page alignment, NUMA node latency (~7…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 389,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Key system parameters: per‑sensor frame rate (≥1 kHz), end‑to‑end latency budget (30 ms), tran…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -483,19 +498,6 @@
       "last_generation": 372,
       "count": 1,
       "insight": "[NOISE_FILTERED Gen 372] Place head counter on producer NUMA, tail on consumer NUMA, pad each to a 64‑byte line, and replicate or prefetch payloa",
-      "suggestion": "Regel als neue Anforderung/Feature-Kandidat prüfen und in einer Sandbox (demos/) empirisch testen.",
-      "targets": [
-        "demos/"
-      ],
-      "kind": "rule"
-    },
-    {
-      "category": "ERWEITERUNG",
-      "priority": "niedrig",
-      "generation": 360,
-      "last_generation": 360,
-      "count": 1,
-      "insight": "Align head and tail atomics to separate 64‑byte lines, keep each message within a single line, and publish payload with a release store followed by an atomic release cou…",
       "suggestion": "Regel als neue Anforderung/Feature-Kandidat prüfen und in einer Sandbox (demos/) empirisch testen.",
       "targets": [
         "demos/"
