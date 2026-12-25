@@ -1,20 +1,20 @@
 {
-  "timestamp": "2026-12-25 17:08:23",
+  "timestamp": "2026-12-25 17:10:07",
   "module": "AdaptiveAxiomCompressor_v4875",
-  "total_axioms_in_manifold": 52,
-  "active_focal_axioms": 19,
-  "compression_ratio": 0.6346,
-  "compression_pct": 63.5,
-  "target_cluster": "DECENTRALIZED_MESH",
-  "cognitive_load_factor": 0.6159,
-  "max_clause_chars": 150,
-  "compression_hash": "0xc931019b631b",
-  "latency_us": 6745.98,
+  "total_axioms_in_manifold": 51,
+  "active_focal_axioms": 18,
+  "compression_ratio": 0.6471,
+  "compression_pct": 64.7,
+  "target_cluster": "COGNITIVE_ENTROPY",
+  "cognitive_load_factor": 0.6387,
+  "max_clause_chars": 148,
+  "compression_hash": "0xb7a7a96e9708",
+  "latency_us": 7161.88,
   "load_breakdown": {
-    "cognitive_load": 0.6159,
+    "cognitive_load": 0.6387,
     "fps_strain": 0.726,
     "entity_strain": 0.45,
-    "cpu_strain": 0.5425
+    "cpu_strain": 0.6567
   },
   "top_weighted_axioms": [
     {
@@ -25,31 +25,31 @@
       "immutable_anchor": true
     },
     {
-      "index": 30,
-      "weight": 0.5389,
-      "cluster": "DECENTRALIZED_MESH",
-      "compressed_axiom": "Distribute Murmur3 hashing across a pool of CPU cores or use a SIMD‑optimized implementation, ensuring per‑core throughput <10 GB/s, then forward o...",
-      "immutable_anchor": false
-    },
-    {
-      "index": 51,
-      "weight": 0.452,
+      "index": 50,
+      "weight": 0.397,
       "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Pin producer and consumer threads and their mbind‑bound ring‑buffer to the same NUMA node, schedule them on local cores, and run under a real‑time...",
+      "compressed_axiom": "Pin producer and consumer threads and their mbind‑bound ring‑buffer to the same NUMA node, schedule them on local cores, and run under a real‑tim...",
       "immutable_anchor": false
     },
     {
       "index": 49,
-      "weight": 0.4384,
+      "weight": 0.39,
       "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Place each per‑core DSP ring buffer in a pinned, page‑locked, core‑local memfd, align head/tail on separate 64‑byte cache lines, bind producer/cons...",
+      "compressed_axiom": "Allocate a padded per‑core ring buffer and bind it and its consumer thread to the same NUMA socket, but also implement a fallback work‑stealing q...",
       "immutable_anchor": false
     },
     {
       "index": 48,
-      "weight": 0.4317,
+      "weight": 0.3831,
       "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Allocate each core's lock‑free ring buffer from a dedicated memfd, bind its pages to the core's NUMA node with mbind, and continuously verify bindi...",
+      "compressed_axiom": "Allocate each core's lock‑free ring buffer from a dedicated memfd, bind its pages to the core's NUMA node with mbind, and continuously verify bin...",
+      "immutable_anchor": false
+    },
+    {
+      "index": 47,
+      "weight": 0.3763,
+      "cluster": "SYSTEM_GOVERNANCE",
+      "compressed_axiom": "Bind each lock‑free ring buffer’s producer and consumer threads to the same NUMA node, allocate the buffer in that node’s local memory, and pad h...",
       "immutable_anchor": false
     }
   ]

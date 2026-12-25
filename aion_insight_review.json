@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 17:09:15",
-  "latest_generation": 276,
-  "count": 19,
+  "generated_at": "2026-12-25 17:10:47",
+  "latest_generation": 277,
+  "count": 20,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 276,
+      "last_generation": 276,
+      "count": 1,
+      "insight": "Allocate each per‑core lock‑free ring on a NUMA‑local hugepage, pad head and tail to separate 64‑byte cache lines, and pre‑fetch the consumer’s next slot while ensuring …",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 276,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical system parameters for the target IPC primitive include: 64‑byte message payload, ≤500…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 275,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical system parameters include: - Sensor modalities: vision (30 fps, 1080p, ~150 MB/s), au…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -215,17 +230,31 @@
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
-      "generation": 246,
+      "generation": 247,
       "last_generation": 260,
-      "count": 15,
+      "count": 14,
       "insight": "Bounded context budgets and domain-specific verification checks prevent silent pipeline stalls.",
-      "suggestion": "Wiederholt sich über 15 Generationen (Gen 246–260) → als Automatisierung/Feature umsetzen statt erneut zu lernen. Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "suggestion": "Wiederholt sich über 14 Generationen (Gen 247–260) → als Automatisierung/Feature umsetzen statt erneut zu lernen. Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
         "empirical_evaluator.py",
         "aion-watch"
       ],
       "kind": "rule"
+    },
+    {
+      "category": "ERWEITERUNG",
+      "priority": "mittel",
+      "generation": 276,
+      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. The peer’s observation that Unix domain sockets (UDS) provide ~20x lower laten…",
+      "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
+      "targets": [
+        "aion_agent_network.py",
+        "cosmos_udp_beacon.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -255,20 +284,6 @@
         "topological_memory.py"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "ERWEITERUNG",
-      "priority": "mittel",
-      "generation": 264,
-      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. The hypothesis that Unix Domain Sockets (UDS) outperform REST by 20x is valid …",
-      "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
-      "targets": [
-        "aion_agent_network.py",
-        "cosmos_udp_beacon.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "ERWEITERUNG",
