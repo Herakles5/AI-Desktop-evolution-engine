@@ -1,20 +1,20 @@
 {
-  "timestamp": "2026-12-25 17:50:04",
+  "timestamp": "2026-12-25 17:52:12",
   "module": "AdaptiveAxiomCompressor_v4875",
-  "total_axioms_in_manifold": 68,
-  "active_focal_axioms": 18,
-  "compression_ratio": 0.7353,
-  "compression_pct": 73.5,
-  "target_cluster": "COGNITIVE_ENTROPY",
-  "cognitive_load_factor": 0.6556,
-  "max_clause_chars": 147,
-  "compression_hash": "0x2c44f5ece958",
-  "latency_us": 9768.25,
+  "total_axioms_in_manifold": 69,
+  "active_focal_axioms": 19,
+  "compression_ratio": 0.7246,
+  "compression_pct": 72.5,
+  "target_cluster": "DECENTRALIZED_MESH",
+  "cognitive_load_factor": 0.6211,
+  "max_clause_chars": 150,
+  "compression_hash": "0xc7f543f18455",
+  "latency_us": 9129.76,
   "load_breakdown": {
-    "cognitive_load": 0.6556,
+    "cognitive_load": 0.6211,
     "fps_strain": 0.726,
     "entity_strain": 0.45,
-    "cpu_strain": 0.7408
+    "cpu_strain": 0.5683
   },
   "top_weighted_axioms": [
     {
@@ -25,31 +25,31 @@
       "immutable_anchor": true
     },
     {
-      "index": 67,
-      "weight": 0.397,
+      "index": 68,
+      "weight": 0.452,
       "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Allocate each SPSC ring buffer from a per‑socket 2 MiB huge‑page pool, mlock pages, pin producer/consumer threads and NIC DMA queues to the same...",
-      "immutable_anchor": false
-    },
-    {
-      "index": 66,
-      "weight": 0.3918,
-      "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Bind each SPSC ring‑buffer’s producer and consumer to the same NUMA node, pad head/tail indices to separate 64‑byte cache lines, and batch packe...",
-      "immutable_anchor": false
-    },
-    {
-      "index": 65,
-      "weight": 0.3866,
-      "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Pre‑allocate a pool of 2 MiB huge pages, lock them, bind to the target NUMA node, align buffers to 64 B, and use lock‑free shared‑memory ring bu...",
+      "compressed_axiom": "Allocate the AudioWorklet DSP ring buffer on a 2 MiB huge page pinned to the DSP thread’s NUMA node, align head/tail counters to separate 64‑byte c...",
       "immutable_anchor": false
     },
     {
       "index": 64,
-      "weight": 0.3815,
+      "weight": 0.4317,
       "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Place each ingestion pipeline on a dedicated NUMA node using a lock‑free SPSC ring buffer, bind its NIC DMA queue and GPU hashing kernel to that...",
+      "compressed_axiom": "Place each ingestion pipeline on a dedicated NUMA node using a lock‑free SPSC ring buffer, bind its NIC DMA queue and GPU hashing kernel to that no...",
+      "immutable_anchor": false
+    },
+    {
+      "index": 62,
+      "weight": 0.4217,
+      "cluster": "SYSTEM_GOVERNANCE",
+      "compressed_axiom": "Allocate a cache‑line‑aligned SPSC ring buffer on huge pages per NUMA node, bind producer and consumer threads to that node, and replace futex‑base...",
+      "immutable_anchor": false
+    },
+    {
+      "index": 58,
+      "weight": 0.4021,
+      "cluster": "SYSTEM_GOVERNANCE",
+      "compressed_axiom": "Allocate each lock‑free ring buffer wholly on one NUMA node, align head and tail to separate 64‑byte cache lines, pin producer and consumer to that...",
       "immutable_anchor": false
     }
   ]
