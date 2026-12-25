@@ -50,9 +50,9 @@
   ],
   "state": {
     "mood": "confident",
-    "confidence": 0.97,
-    "uncertainty": 0.03,
-    "last_update": "2026-12-25T19:21:40",
+    "confidence": 0.99,
+    "uncertainty": 0.01,
+    "last_update": "2026-12-25T19:23:25",
     "stress": 0,
     "curiosity": 0.101,
     "satisfaction": 1
@@ -185,6 +185,14 @@
       "score": 1.0,
       "issues": [],
       "action": "adopt_rule:Allocate lock‑free SPSC ring buffers on 2 MiB huge pages, pad head/tail to cache lines, and NUMA‑pin them to the consuming GPU, but verify traversal latency against actual memory‑bandwidth and GPU‑CPU"
+    },
+    {
+      "ts": "2026-12-25T19:23:25",
+      "type": "value_check",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "action": "adopt_rule:Place each sensor‑to‑GPU SPSC ring buffer in host memory on the NUMA node nearest the GPU, allocate with 2 MiB huge pages, align head and tail on separate 64‑byte cache‑line pages, and measure PCIe/NV"
     }
   ],
   "outcomes": [
@@ -279,6 +287,14 @@
     {
       "ts": "2026-12-25T19:21:40",
       "action": "adopt_rule gen 358",
+      "expected": "useful verified rule",
+      "actual": "SELECTIVE_FOLDING",
+      "success": true,
+      "lesson": ""
+    },
+    {
+      "ts": "2026-12-25T19:23:25",
+      "action": "adopt_rule gen 359",
       "expected": "useful verified rule",
       "actual": "SELECTIVE_FOLDING",
       "success": true,
