@@ -1,20 +1,20 @@
 {
-  "timestamp": "2026-12-25 18:53:11",
+  "timestamp": "2026-12-25 18:54:29",
   "module": "AdaptiveAxiomCompressor_v4875",
-  "total_axioms_in_manifold": 92,
+  "total_axioms_in_manifold": 93,
   "active_focal_axioms": 18,
-  "compression_ratio": 0.8043,
-  "compression_pct": 80.4,
-  "target_cluster": "COGNITIVE_ENTROPY",
-  "cognitive_load_factor": 0.6571,
+  "compression_ratio": 0.8065,
+  "compression_pct": 80.7,
+  "target_cluster": "DECENTRALIZED_MESH",
+  "cognitive_load_factor": 0.6552,
   "max_clause_chars": 147,
-  "compression_hash": "0xa6d59fdc1e0e",
-  "latency_us": 11424.64,
+  "compression_hash": "0xabb40b1e2af6",
+  "latency_us": 13947.4,
   "load_breakdown": {
-    "cognitive_load": 0.6571,
+    "cognitive_load": 0.6552,
     "fps_strain": 0.726,
     "entity_strain": 0.45,
-    "cpu_strain": 0.7483
+    "cpu_strain": 0.7392
   },
   "top_weighted_axioms": [
     {
@@ -25,31 +25,31 @@
       "immutable_anchor": true
     },
     {
-      "index": 91,
-      "weight": 0.397,
-      "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Allocate each compression ring buffer on node‑local huge pages and pin its producer/consumer threads to that NUMA node. If remote reads exceed 5...",
-      "immutable_anchor": false
-    },
-    {
-      "index": 90,
-      "weight": 0.3932,
-      "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Allocate a 2 MiB huge‑page SPSC ring per NUMA node, bind it to a single NIC DMA queue, align atomics to cache lines, and instrument the full pac...",
-      "immutable_anchor": false
-    },
-    {
       "index": 89,
-      "weight": 0.3893,
+      "weight": 0.6587,
       "cluster": "DECENTRALIZED_MESH",
       "compressed_axiom": "Allocate a double‑buffered SPSC ring on 2 MiB huge pages per NUMA node, pin producer, consumer, and NIC DMA queue to that node, and switch buffe...",
       "immutable_anchor": false
     },
     {
-      "index": 88,
-      "weight": 0.3855,
+      "index": 68,
+      "weight": 0.5837,
+      "cluster": "DECENTRALIZED_MESH",
+      "compressed_axiom": "Allocate SPSC ring buffers on 2 MiB huge pages, pad atomics to 64‑byte lines, pin producer, consumer, and NIC DMA queue to one NUMA node, and co...",
+      "immutable_anchor": false
+    },
+    {
+      "index": 92,
+      "weight": 0.452,
       "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Use a persistent GPU kernel that consumes 256‑sample descriptors from a lock‑free, cache‑line‑padded SPSC queue, and integrate a host‑side watch...",
+      "compressed_axiom": "Limit each GPU’s pre‑staged model shard to a size that fits PCIe/NVLink transfer and CUDA‑event spin‑wait latency within the measured 5 ms recov...",
+      "immutable_anchor": false
+    },
+    {
+      "index": 86,
+      "weight": 0.4295,
+      "cluster": "SYSTEM_GOVERNANCE",
+      "compressed_axiom": "Always allocate the latest checkpoint on a per‑NUMA RAM‑disk with 2 MiB huge pages, but fall back to regular pages and release pins when RAM >80...",
       "immutable_anchor": false
     }
   ]

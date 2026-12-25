@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 18:53:25",
-  "latest_generation": 341,
+  "generated_at": "2026-12-25 18:54:59",
+  "latest_generation": 342,
   "count": 35,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 341,
+      "last_generation": 341,
+      "count": 1,
+      "insight": "Limit each GPU’s pre‑staged model shard to a size that fits PCIe/NVLink transfer and CUDA‑event spin‑wait latency within the measured 5 ms recovery budget; otherwise red…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 341,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical system parameters for the AION2 multi‑modal perception framework include: - Sensor su…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 340,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Key system parameters include: 2 MiB huge‑page SPSC rings per NUMA node, single NIC DMA queue …",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -466,18 +481,17 @@
     },
     {
       "category": "ERWEITERUNG",
-      "priority": "mittel",
-      "generation": 311,
-      "last_generation": 311,
-      "count": 1,
-      "insight": "Allocate SPSC ring buffers on 2 MiB huge pages, pad atomics to 64‑byte lines, pin producer, consumer, and NIC DMA queue to one NUMA node, and confirm the NIC’s PCIe root…",
-      "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
+      "priority": "niedrig",
+      "generation": 341,
+      "insight": "Requirements analysis for 'By Q2 2035, develop and validate an autonomous multi‑modal perception framework for AION2 that detects any vision, audio, or haptic sensor dro…",
+      "suggestion": "Telemetrie-Modul erweitern: externe Sensor-/Hardware-Daten mit Schwellwerten und Alarm-Hinweis in aion-watch integrieren.",
       "targets": [
-        "aion_agent_network.py",
-        "cosmos_udp_beacon.py",
+        "earthquake.cpp",
+        "aion_hypervisor_sentinel.py",
         "aion-watch"
       ],
-      "kind": "rule"
+      "kind": "step",
+      "count": 1
     },
     {
       "category": "ERWEITERUNG",
@@ -491,20 +505,6 @@
         "demos/"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "ERWEITERUNG",
-      "priority": "niedrig",
-      "generation": 326,
-      "insight": "Requirements analysis for 'Deploy a federated, GPU‑accelerated ETAS pipeline that fuses 1 Hz real‑time GNSS displacement vectors and 10 Hz fault‑zone strain telemetry to…",
-      "suggestion": "Telemetrie-Modul erweitern: externe Sensor-/Hardware-Daten mit Schwellwerten und Alarm-Hinweis in aion-watch integrieren.",
-      "targets": [
-        "earthquake.cpp",
-        "aion_hypervisor_sentinel.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "NEUES FEATURE",

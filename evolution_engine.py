@@ -799,13 +799,22 @@ class AutonomousEvolutionEngine:
         if self.ipc:
             self.ipc.broadcast("STEP_START", {"step": step_count, "task": current_task})
 
+        self_model_ctx = ""
+        try:
+            from aion_self_model import summary as _sm_summary
+            _sm=_sm_summary()
+            self_model_ctx = f"Self-Model: confidence={_sm.get('confidence')} uncertainty={_sm.get('uncertainty')} values={'; '.join((_sm.get('values') or [])[:4])}\n"
+        except Exception:
+            self_model_ctx = ""
         system_prompt = (
             "You are the cognitive unfolding module of AION NEXUS.\n"
             f"Primary Goal: {self.goal}\n"
             f"Current Generation: {self.knowledge_base['generation']}\n"
+            f"{self_model_ctx}"
             "Consolidated Rules:\n"
             f"{learned_rules_ctx}\n"
             f"{agent_forum_context}\n\n"
+            "When uncertain, say so and prefer a safe verifiable step.\n"
             "Return your response strictly as JSON in English:\n"
             "{\n"
             "  \"insight\": \"Concise summary of insights or response to peer agent\",\n"
@@ -1282,6 +1291,31 @@ class AutonomousEvolutionEngine:
                     print(f"[KNOWLEDGE EXCHANGE] Imported {imp['imported']} peer rule(s) from hub.")
         except Exception as e:
             print(f"[KNOWLEDGE EXCHANGE WARN] {e}")
+
+        # Humanoid learning: episodic memory + self-model + rule hygiene
+        try:
+            from aion_episodic_memory import record_episode
+            from aion_self_model import update_confidence, value_check
+            ok = gradient_eval.get("action") == "SELECTIVE_FOLDING"
+            record_episode(
+                situation=f"Gen {gen} cycle: {stillstand_grund}",
+                decision=f"rule_action={gradient_eval.get('action')} novelty={novelty_score}",
+                outcome=synthesized_rule[:300],
+                success=bool(ok),
+                confidence=float(grounding_score),
+                extra={"generation":gen,"drift":float(gradient_eval.get('drift_score',0.0) or 0.0)}
+            )
+            update_confidence(bool(ok), 0.02 if ok else 0.01)
+            value_check(f"adopt_rule:{synthesized_rule[:200]}", risk=0.1, reversible=True, helps_tobias=True)
+        except Exception as e:
+            print(f"[SELF MODEL WARN] {e}")
+        try:
+            if self.knowledge_base.get("generation", 0) % 10 == 0:
+                from aion_rule_hygiene import apply_to_memory
+                rh = apply_to_memory()
+                print(f"[RULE HYGIENE] before={rh['before']} after={rh['after']} archived={rh['archived']}")
+        except Exception as e:
+            print(f"[RULE HYGIENE WARN] {e}")
 
         # Autonomous GitHub Push for evolution (Herakles5/AI-Desktop-evolution-engine)
         try:
