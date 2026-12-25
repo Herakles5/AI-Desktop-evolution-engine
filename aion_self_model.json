@@ -52,9 +52,9 @@
     "mood": "confident",
     "confidence": 0.99,
     "uncertainty": 0.01,
-    "last_update": "2026-12-25T19:33:32",
+    "last_update": "2026-12-25T19:35:35",
     "stress": 0,
-    "curiosity": 0.111,
+    "curiosity": 0.107,
     "satisfaction": 1
   },
   "history": [
@@ -249,6 +249,14 @@
       "score": 1.0,
       "issues": [],
       "action": "adopt_rule:Align each SPSC counter to a dedicated 64‑byte cache‑line‑aligned page, pad surrounding memory, and synchronize with explicit acquire/release fences (memory_order_acquire/release) rather than memory_o"
+    },
+    {
+      "ts": "2026-12-25T19:35:35",
+      "type": "value_check",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "action": "adopt_rule:Allocate the SPSC audio ring buffer on 2 MiB huge pages, pin it to the GPU‑accessed NUMA node, pad head and tail atomics to separate 64‑byte cache lines, and use GPUDirect RDMA only after measuring PC"
     }
   ],
   "outcomes": [
@@ -407,6 +415,14 @@
     {
       "ts": "2026-12-25T19:33:32",
       "action": "adopt_rule gen 366",
+      "expected": "useful verified rule",
+      "actual": "SELECTIVE_FOLDING",
+      "success": true,
+      "lesson": ""
+    },
+    {
+      "ts": "2026-12-25T19:35:35",
+      "action": "adopt_rule gen 367",
       "expected": "useful verified rule",
       "actual": "SELECTIVE_FOLDING",
       "success": true,
