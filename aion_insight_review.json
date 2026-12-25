@@ -1,13 +1,28 @@
 {
-  "generated_at": "2026-12-25 19:25:51",
-  "latest_generation": 361,
+  "generated_at": "2026-12-25 19:27:06",
+  "latest_generation": 362,
   "count": 34,
   "items": [
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
-      "generation": 360,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Key system parameters for a lock‑free per‑CPU SPSC ring on 2 MiB huge pages: - **Cache line si…",
+      "generation": 361,
+      "last_generation": 361,
+      "count": 1,
+      "insight": "Place each SPSC ring‑buffer on a 2 MiB huge page, align head and tail to distinct 64‑byte cache lines, pin to the GPU‑accessible NUMA node, and batch‑write RMS envelopes…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 361,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Key system parameters: - AudioWorklet sample rate (typically 48 kHz) and processing block size…",
       "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
@@ -384,21 +399,6 @@
       "last_generation": 332,
       "count": 1,
       "insight": "Batch GNSS epochs into ≥64 KB blocks, launch one high‑priority CUDA kernel per block on a dedicated stream, but first confirm via roofline and occupancy analysis that la…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 331,
-      "last_generation": 331,
-      "count": 1,
-      "insight": "Allocate the lock‑free SPSC ring on a 2 MiB huge page, cache‑line pad indices, and pin producer and DMA consumer threads to one NUMA node; then monitor OS, interrupt, an…",
       "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",

@@ -52,9 +52,9 @@
     "mood": "confident",
     "confidence": 0.99,
     "uncertainty": 0.01,
-    "last_update": "2026-12-25T19:25:51",
+    "last_update": "2026-12-25T19:27:11",
     "stress": 0,
-    "curiosity": 0.245,
+    "curiosity": 0.187,
     "satisfaction": 1
   },
   "history": [
@@ -209,6 +209,14 @@
       "score": 1.0,
       "issues": [],
       "action": "adopt_rule:Place each SPSC ring‑buffer on a 2 MiB huge page, align head and tail to distinct 64‑byte cache lines, pin to the GPU‑accessible NUMA node, and batch‑write RMS envelopes via a DMA‑mapped shared buffer"
+    },
+    {
+      "ts": "2026-12-25T19:27:11",
+      "type": "value_check",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "action": "adopt_rule:Place each SPSC ring‑buffer head and tail counter on separate 64‑byte cache‑line‑aligned addresses inside a 2 MiB huge page pinned to the producer’s NUMA node, and run the consumer on the same node to"
     }
   ],
   "outcomes": [
@@ -327,6 +335,14 @@
     {
       "ts": "2026-12-25T19:25:51",
       "action": "adopt_rule gen 361",
+      "expected": "useful verified rule",
+      "actual": "SELECTIVE_FOLDING",
+      "success": true,
+      "lesson": ""
+    },
+    {
+      "ts": "2026-12-25T19:27:11",
+      "action": "adopt_rule gen 362",
       "expected": "useful verified rule",
       "actual": "SELECTIVE_FOLDING",
       "success": true,
