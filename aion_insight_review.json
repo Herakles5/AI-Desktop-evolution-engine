@@ -1,13 +1,28 @@
 {
-  "generated_at": "2026-12-25 17:54:09",
-  "latest_generation": 303,
+  "generated_at": "2026-12-25 17:55:23",
+  "latest_generation": 304,
   "count": 34,
   "items": [
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
-      "generation": 302,
-      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. To advance the ETAS forecasting service, we should initiate a structured multi…",
+      "generation": 303,
+      "last_generation": 303,
+      "count": 1,
+      "insight": "Place each ring buffer, its NIC DMA descriptor queue, and metadata on the same NUMA node with 2 MiB huge pages and align head/tail to separate 64‑byte cache lines; verif…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 303,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical parameters: target ingest throughput ≥12 TB/min (≈200 GB/s) across 128 nodes → ~1.56 …",
       "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
       "targets": [
         "evolution_engine.py",
@@ -479,21 +494,6 @@
       ],
       "kind": "step",
       "count": 1
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "mittel",
-      "generation": 273,
-      "last_generation": 273,
-      "count": 1,
-      "insight": "Allocate a padded per‑core ring buffer and bind it and its consumer thread to the same NUMA socket, but also implement a fallback work‑stealing queue for cross‑socket tr…",
-      "suggestion": "Automatische Verifikation ergänzen: Pflicht-Checks/Tests vor Regelübernahme, Widerspruchsprüfung gegen bestehende Axiome, Ergebnis als Telemetrie protokollieren.",
-      "targets": [
-        "semantic_drift_monitor.py",
-        "topological_memory.py",
-        "aion_insight_reviewer.py"
-      ],
-      "kind": "rule"
     },
     {
       "category": "ERWEITERUNG",
