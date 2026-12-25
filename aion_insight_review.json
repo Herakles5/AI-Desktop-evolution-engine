@@ -1,8 +1,22 @@
 {
-  "generated_at": "2026-12-25 15:44:42",
-  "latest_generation": 220,
+  "generated_at": "2026-12-25 15:46:27",
+  "latest_generation": 221,
   "count": 34,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 220,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Autonomous heuristic iteration: Task 'Synthesize critical system parameters and identify struc…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +31,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 219,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Synthesized parameters for Gen 219: 128B cache-line aligned per-core ring buffers with head/ta…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -424,24 +424,24 @@
     },
     {
       "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 190,
-      "last_generation": 190,
+      "priority": "mittel",
+      "generation": 220,
+      "last_generation": 220,
       "count": 1,
-      "insight": "Place each ring‑buffer head and tail in its own 64‑byte‑aligned, cache‑line‑padded struct on the same NUMA node, and run the entire persistent‑homology filtration in CUD…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "insight": "Enforce bounded context budgets and domain-specific verification checks, but continuously recalibrate these thresholds using empirical telemetry to prevent heuristic deg…",
+      "suggestion": "Automatische Verifikation ergänzen: Pflicht-Checks/Tests vor Regelübernahme, Widerspruchsprüfung gegen bestehende Axiome, Ergebnis als Telemetrie protokollieren.",
       "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
+        "semantic_drift_monitor.py",
+        "topological_memory.py",
+        "aion_insight_reviewer.py"
       ],
       "kind": "rule"
     },
     {
       "category": "ERWEITERUNG",
       "priority": "mittel",
-      "generation": 219,
-      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. Autonomous heuristic iteration: Task 'Multi-agent network interaction: Discour…",
+      "generation": 220,
+      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. While the 20x latency reduction of Unix domain sockets over REST is empiricall…",
       "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
       "targets": [
         "aion_agent_network.py",
