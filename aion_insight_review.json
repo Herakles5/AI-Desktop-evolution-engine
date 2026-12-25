@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 19:15:05",
-  "latest_generation": 354,
+  "generated_at": "2026-12-25 19:17:07",
+  "latest_generation": 355,
   "count": 33,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 354,
+      "last_generation": 354,
+      "count": 1,
+      "insight": "Place producer head and consumer tail counters on distinct 64‑byte cache‑line‑aligned 2 MiB huge pages, and pad each 128‑byte message slot with 64‑byte filler so both ha…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 354,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical parameters: 128‑byte payload, 2 MiB double‑mapped huge‑page per SPSC ring, max 2 M ms…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 353,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical parameters: 1080p@60fps (≈124 Mpix/s), 48 kHz stereo audio (≈1.5 Mbps), end‑to‑end la…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -393,25 +408,10 @@
       "kind": "rule"
     },
     {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 324,
-      "last_generation": 324,
-      "count": 1,
-      "insight": "Place each ring‑buffer and its padded 64‑byte atomic counters on the NUMA node shared by its producer and consumer; if threads run on different nodes, use per‑node buffe…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
       "category": "ERWEITERUNG",
       "priority": "mittel",
-      "generation": 351,
-      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. The claim that Unix domain sockets (UDS) provide ~20x lower latency than REST …",
+      "generation": 354,
+      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. To advance the optimization hypotheses, we will initiate a structured discours…",
       "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
       "targets": [
         "aion_agent_network.py",

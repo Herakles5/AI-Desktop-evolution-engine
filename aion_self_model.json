@@ -50,11 +50,11 @@
   ],
   "state": {
     "mood": "confident",
-    "confidence": 0.89,
-    "uncertainty": 0.11,
-    "last_update": "2026-12-25T19:15:11",
+    "confidence": 0.91,
+    "uncertainty": 0.09,
+    "last_update": "2026-12-25T19:17:10",
     "stress": 0,
-    "curiosity": 0.11,
+    "curiosity": 0.106,
     "satisfaction": 1
   },
   "history": [
@@ -153,6 +153,14 @@
       "score": 1.0,
       "issues": [],
       "action": "adopt_rule:Place producer head and consumer tail counters on distinct 64‑byte cache‑line‑aligned 2 MiB huge pages, and pad each 128‑byte message slot with 64‑byte filler so both halves occupy separate cache line"
+    },
+    {
+      "ts": "2026-12-25T19:17:10",
+      "type": "value_check",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "action": "adopt_rule:Place each ring‑buffer head and tail on separate 64‑byte cache‑line‑aligned pages bound to the producer/consumer’s NUMA node, co‑locate payload in distinct pages, use huge‑pages to limit TLB pressure,"
     }
   ],
   "outcomes": [
@@ -215,6 +223,14 @@
     {
       "ts": "2026-12-25T19:15:11",
       "action": "adopt_rule gen 354",
+      "expected": "useful verified rule",
+      "actual": "SELECTIVE_FOLDING",
+      "success": true,
+      "lesson": ""
+    },
+    {
+      "ts": "2026-12-25T19:17:10",
+      "action": "adopt_rule gen 355",
       "expected": "useful verified rule",
       "actual": "SELECTIVE_FOLDING",
       "success": true,
