@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 19:17:07",
-  "latest_generation": 355,
+  "generated_at": "2026-12-25 19:18:21",
+  "latest_generation": 356,
   "count": 33,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 355,
+      "last_generation": 355,
+      "count": 1,
+      "insight": "Place each ring‑buffer head and tail on separate 64‑byte cache‑line‑aligned pages bound to the producer/consumer’s NUMA node, co‑locate payload in distinct pages, use hu…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 355,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical parameters: 144 Hz audio DSP tick (≈6.94 ms period), target ≤2 ms AV latency, 99.5 % …",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 354,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical parameters: 128‑byte payload, 2 MiB double‑mapped huge‑page per SPSC ring, max 2 M ms…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -448,20 +463,6 @@
         "semantic_drift_monitor.py",
         "topological_memory.py",
         "aion_insight_reviewer.py"
-      ],
-      "kind": "rule"
-    },
-    {
-      "category": "ERWEITERUNG",
-      "priority": "mittel",
-      "generation": 325,
-      "last_generation": 325,
-      "count": 1,
-      "insight": "[NOISE_FILTERED Gen 325] Allocate ring buffer, padded atomics, and pinned DMA region on a 2 MiB huge page bound to the same NUMA node as DSP and",
-      "suggestion": "Wissensgraph nutzbar machen: Graph-Export/Visualisierung, Suche über Episoden, automatische Cluster-Zusammenfassungen im Dashboard anzeigen.",
-      "targets": [
-        "aion_episodic_graph.py",
-        "topological_memory.py"
       ],
       "kind": "rule"
     },

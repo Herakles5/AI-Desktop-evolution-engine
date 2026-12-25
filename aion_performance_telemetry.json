@@ -1,6 +1,6 @@
 {
   "mode": "bounded+llm",
-  "updated_at": "2026-12-25 19:16:04",
+  "updated_at": "2026-12-25 19:18:05",
   "budgets": {
     "context_max_rules": 6,
     "context_rule_budget_chars": 1200,
@@ -9,32 +9,32 @@
     "llm_timeout_sec": 20.0
   },
   "last_step": {
-    "timestamp": "2026-12-25 19:16:04",
-    "generation": 355,
+    "timestamp": "2026-12-25 19:18:05",
+    "generation": 356,
     "step": 2,
     "task": "Synthesize critical system parameters and identify structural bottlenecks.",
-    "step_ms": 5837.46,
-    "llm_ms": 5805.88,
+    "step_ms": 6644.94,
+    "llm_ms": 6619.06,
     "step_budget_ms": 25000.0,
     "within_step_budget": true,
     "llm_active": true,
     "llm_reply": true,
-    "info_gain": 0.861,
-    "insight_len": 1066,
+    "info_gain": 0.891,
+    "insight_len": 2084,
     "context": {
       "rules_before": 10,
       "rules_after": 6,
-      "chars_before": 1594,
-      "chars_after": 991,
+      "chars_before": 1611,
+      "chars_after": 1001,
       "deduped_rules": 0,
       "trimmed_rules": 4,
-      "trimmed_chars": 603,
+      "trimmed_chars": 610,
       "char_budget": 1200,
       "max_rules": 6
     },
     "prompt": {
-      "chars_before": 2342,
-      "chars_after": 2342,
+      "chars_before": 2350,
+      "chars_after": 2350,
       "budget_chars": 6000,
       "truncated": false
     },
@@ -48,28 +48,6 @@
     "rss_mb": 59.29
   },
   "recent_steps": [
-    {
-      "generation": 343,
-      "step": 2,
-      "timestamp": "2026-12-25 18:56:44",
-      "step_ms": 6228.96,
-      "llm_ms": 6200.63,
-      "rules": "10->6",
-      "chars": "1585->986",
-      "verify": true,
-      "info_gain": 0.832
-    },
-    {
-      "generation": 344,
-      "step": 1,
-      "timestamp": "2026-12-25 18:58:10",
-      "step_ms": 4891.76,
-      "llm_ms": 4869.1,
-      "rules": "10->6",
-      "chars": "1595->992",
-      "verify": true,
-      "info_gain": 0.864
-    },
     {
       "generation": 344,
       "step": 2,
@@ -377,9 +355,51 @@
       "chars": "1594->991",
       "verify": true,
       "info_gain": 0.861
+    },
+    {
+      "generation": 356,
+      "step": 1,
+      "timestamp": "2026-12-25 19:17:58",
+      "step_ms": 10977.27,
+      "llm_ms": 1526.57,
+      "rules": "10->6",
+      "chars": "1603->997",
+      "verify": true,
+      "info_gain": 0.818
+    },
+    {
+      "generation": 356,
+      "step": 2,
+      "timestamp": "2026-12-25 19:18:05",
+      "step_ms": 6644.94,
+      "llm_ms": 6619.06,
+      "rules": "10->6",
+      "chars": "1611->1001",
+      "verify": true,
+      "info_gain": 0.891
     }
   ],
   "current_cycle": {
+    "generation": 356,
+    "started_epoch": 1798226267.1720567,
+    "started_at": "2026-12-25 19:17:47",
+    "steps": 2,
+    "total_step_ms": 17622.21,
+    "avg_step_ms": 8811.1,
+    "llm_calls": 2,
+    "llm_ms": 8145.63,
+    "context_chars_before": 3214,
+    "context_chars_after": 1998,
+    "rules_before": 20,
+    "rules_after": 12,
+    "prompt_chars_before": 5374,
+    "prompt_chars_after": 5374,
+    "verification_pass": 2,
+    "verification_fail": 0,
+    "repairs": 0,
+    "step_budget_exceeded": 0
+  },
+  "last_cycle": {
     "generation": 355,
     "started_epoch": 1798226146.1962104,
     "started_at": "2026-12-25 19:15:46",
@@ -397,44 +417,15 @@
     "verification_pass": 2,
     "verification_fail": 0,
     "repairs": 0,
-    "step_budget_exceeded": 0
-  },
-  "last_cycle": {
-    "generation": 354,
-    "started_epoch": 1798226054.3218846,
-    "started_at": "2026-12-25 19:14:14",
-    "steps": 3,
-    "total_step_ms": 24043.61,
-    "avg_step_ms": 8014.54,
-    "llm_calls": 3,
-    "llm_ms": 15199.0,
-    "context_chars_before": 4808,
-    "context_chars_after": 2991,
-    "rules_before": 30,
-    "rules_after": 18,
-    "prompt_chars_before": 7552,
-    "prompt_chars_after": 7552,
-    "verification_pass": 3,
-    "verification_fail": 0,
-    "repairs": 0,
     "step_budget_exceeded": 0,
-    "cycle_ms": 61858.11,
-    "throughput_steps_per_sec": 0.048,
-    "finished_at": "2026-12-25 19:15:16",
-    "reason": "Cycle step limit (3) reached.",
+    "cycle_ms": 90955.48,
+    "throughput_steps_per_sec": 0.022,
+    "finished_at": "2026-12-25 19:17:17",
+    "reason": "Primary objective successfully completed.",
     "rss_mb": 59.29,
     "completed": true
   },
   "recent_cycles": [
-    {
-      "generation": 335,
-      "finished_at": "2026-12-25 18:44:28",
-      "steps": 2,
-      "cycle_ms": 57412.46,
-      "avg_step_ms": 11108.48,
-      "verify_pass": 2,
-      "verify_fail": 0
-    },
     {
       "generation": 336,
       "finished_at": "2026-12-25 18:45:43",
@@ -604,6 +595,15 @@
       "cycle_ms": 61858.11,
       "avg_step_ms": 8014.54,
       "verify_pass": 3,
+      "verify_fail": 0
+    },
+    {
+      "generation": 355,
+      "finished_at": "2026-12-25 19:17:17",
+      "steps": 2,
+      "cycle_ms": 90955.48,
+      "avg_step_ms": 9073.45,
+      "verify_pass": 2,
       "verify_fail": 0
     }
   ],
