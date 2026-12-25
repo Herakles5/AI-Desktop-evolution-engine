@@ -50,12 +50,12 @@
   ],
   "state": {
     "mood": "confident",
-    "confidence": 0.98,
-    "uncertainty": 0.02,
-    "last_update": "2026-12-25T19:44:18",
-    "stress": 0.06,
-    "curiosity": 0.101,
-    "satisfaction": 0.95
+    "confidence": 0.99,
+    "uncertainty": 0.01,
+    "last_update": "2026-12-25T19:46:18",
+    "stress": 0.03,
+    "curiosity": 0.341,
+    "satisfaction": 1
   },
   "history": [
     {
@@ -297,6 +297,14 @@
       "score": 1.0,
       "issues": [],
       "action": "adopt_rule:[NOISE_FILTERED Gen 372] Place head counter on producer NUMA, tail on consumer NUMA, pad each to a 64‑byte line, and replicate or prefetch payloa"
+    },
+    {
+      "ts": "2026-12-25T19:46:18",
+      "type": "value_check",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "action": "adopt_rule:Allocate the SPSC audio ring buffer on a pre‑faulted 2 MiB huge page, place head and tail on separate 64‑byte‑aligned cache lines, and run the AudioWorklet thread with real‑time priority and CPU affin"
     }
   ],
   "outcomes": [
@@ -507,6 +515,14 @@
       "actual": "REPEL_HIGH_ENTROPY_NOISE",
       "success": false,
       "lesson": "Prefer verified novel rule; avoid repeated/noisy rule"
+    },
+    {
+      "ts": "2026-12-25T19:46:18",
+      "action": "adopt_rule gen 373",
+      "expected": "useful verified rule",
+      "actual": "SELECTIVE_FOLDING",
+      "success": true,
+      "lesson": ""
     }
   ]
 }

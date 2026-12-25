@@ -1,8 +1,22 @@
 {
-  "generated_at": "2026-12-25 19:44:17",
-  "latest_generation": 372,
+  "generated_at": "2026-12-25 19:46:15",
+  "latest_generation": 373,
   "count": 33,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 372,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical parameters: - Ring buffer size: 2 MiB huge page (≈2,097,152 bytes) → supports up to 2…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +31,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 371,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical parameters: 2 MiB huge‑page allocation, 64‑byte‑aligned head/tail atomics (separate c…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -423,25 +423,10 @@
       "kind": "rule"
     },
     {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 342,
-      "last_generation": 342,
-      "count": 1,
-      "insight": "Allocate each double‑mapped ring buffer on per‑NUMA‑node 2 MiB huge pages, pre‑fault the entire region, and enforce a system‑wide model that limits remote accesses, TLB …",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
       "category": "ERWEITERUNG",
       "priority": "mittel",
-      "generation": 367,
-      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. To facilitate a multi‑agent discourse on optimization hypotheses, the most eff…",
+      "generation": 372,
+      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. To advance the optimization hypotheses, initiate a structured dialogue with ex…",
       "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
       "targets": [
         "aion_agent_network.py",
@@ -476,6 +461,19 @@
       "targets": [
         "aion_episodic_graph.py",
         "topological_memory.py"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "ERWEITERUNG",
+      "priority": "niedrig",
+      "generation": 372,
+      "last_generation": 372,
+      "count": 1,
+      "insight": "[NOISE_FILTERED Gen 372] Place head counter on producer NUMA, tail on consumer NUMA, pad each to a 64‑byte line, and replicate or prefetch payloa",
+      "suggestion": "Regel als neue Anforderung/Feature-Kandidat prüfen und in einer Sandbox (demos/) empirisch testen.",
+      "targets": [
+        "demos/"
       ],
       "kind": "rule"
     },
