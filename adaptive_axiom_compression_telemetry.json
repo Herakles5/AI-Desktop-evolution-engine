@@ -1,20 +1,20 @@
 {
-  "timestamp": "2026-12-25 19:39:56",
+  "timestamp": "2026-12-25 19:41:26",
   "module": "AdaptiveAxiomCompressor_v4875",
   "total_axioms_in_manifold": 32,
   "active_focal_axioms": 18,
   "compression_ratio": 0.4375,
   "compression_pct": 43.8,
   "target_cluster": "COGNITIVE_ENTROPY",
-  "cognitive_load_factor": 0.6347,
+  "cognitive_load_factor": 0.6307,
   "max_clause_chars": 149,
-  "compression_hash": "0xf0076c4ff1c7",
-  "latency_us": 9432.8,
+  "compression_hash": "0x597218f79281",
+  "latency_us": 5534.71,
   "load_breakdown": {
-    "cognitive_load": 0.6347,
+    "cognitive_load": 0.6307,
     "fps_strain": 0.726,
     "entity_strain": 0.45,
-    "cpu_strain": 0.6367
+    "cpu_strain": 0.6167
   },
   "top_weighted_axioms": [
     {
@@ -25,8 +25,8 @@
       "immutable_anchor": true
     },
     {
-      "index": 26,
-      "weight": 0.6154,
+      "index": 25,
+      "weight": 0.605,
       "cluster": "COGNITIVE_ENTROPY",
       "compressed_axiom": "Align head and tail atomics to separate 64‑byte lines, keep each message within a single line, and publish payload with a release store followed b...",
       "immutable_anchor": false
@@ -35,21 +35,21 @@
       "index": 31,
       "weight": 0.397,
       "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Place each SPSC ring‑buffer head and tail on separate 64‑byte‑aligned lines, update with release stores, pin the 2 MiB huge page for GPUDirect RDM...",
+      "compressed_axiom": "Align union‑find buffers to 64‑byte cache lines, batch token updates to perform path‑compression within the same line, prefetch parent pointers, a...",
       "immutable_anchor": false
     },
     {
       "index": 30,
       "weight": 0.3858,
       "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Allocate the SPSC audio ring buffer on 2 MiB huge pages, pin it to the GPU‑accessed NUMA node, pad head and tail atomics to separate 64‑byte cache...",
+      "compressed_axiom": "Place each SPSC ring‑buffer head and tail on separate 64‑byte‑aligned lines, update with release stores, pin the 2 MiB huge page for GPUDirect RDM...",
       "immutable_anchor": false
     },
     {
       "index": 29,
       "weight": 0.3747,
       "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Place each 64‑bit head/tail counter on a distinct 64‑byte‑aligned cache line, pad surrounding memory, and synchronize SPSC hand‑off with release‑s...",
+      "compressed_axiom": "Allocate the SPSC audio ring buffer on 2 MiB huge pages, pin it to the GPU‑accessed NUMA node, pad head and tail atomics to separate 64‑byte cache...",
       "immutable_anchor": false
     }
   ]

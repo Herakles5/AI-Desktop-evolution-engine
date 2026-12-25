@@ -52,7 +52,7 @@
     "mood": "confident",
     "confidence": 0.99,
     "uncertainty": 0.01,
-    "last_update": "2026-12-25T19:40:40",
+    "last_update": "2026-12-25T19:42:16",
     "stress": 0,
     "curiosity": 0.101,
     "satisfaction": 1
@@ -281,6 +281,14 @@
       "score": 1.0,
       "issues": [],
       "action": "adopt_rule:Align union‑find buffers to 64‑byte cache lines, batch token updates to perform path‑compression within the same line, prefetch parent pointers, and update cosine‑threshold only after each 2 MiB SPSC "
+    },
+    {
+      "ts": "2026-12-25T19:42:16",
+      "type": "value_check",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "action": "adopt_rule:Allocate the SPSC ring‑buffer on 2 MiB huge pages, align head/tail atoms to separate 64‑byte cache lines, verify GPU PCIe root shares the CPU NUMA node; otherwise bind buffer to GPU node and ensure of"
     }
   ],
   "outcomes": [
@@ -471,6 +479,14 @@
     {
       "ts": "2026-12-25T19:40:40",
       "action": "adopt_rule gen 370",
+      "expected": "useful verified rule",
+      "actual": "SELECTIVE_FOLDING",
+      "success": true,
+      "lesson": ""
+    },
+    {
+      "ts": "2026-12-25T19:42:16",
+      "action": "adopt_rule gen 371",
       "expected": "useful verified rule",
       "actual": "SELECTIVE_FOLDING",
       "success": true,
