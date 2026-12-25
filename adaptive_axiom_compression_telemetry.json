@@ -1,20 +1,20 @@
 {
-  "timestamp": "2026-12-25 17:23:58",
+  "timestamp": "2026-12-25 17:25:31",
   "module": "AdaptiveAxiomCompressor_v4875",
-  "total_axioms_in_manifold": 57,
+  "total_axioms_in_manifold": 58,
   "active_focal_axioms": 18,
-  "compression_ratio": 0.6842,
-  "compression_pct": 68.4,
+  "compression_ratio": 0.6897,
+  "compression_pct": 69.0,
   "target_cluster": "COGNITIVE_ENTROPY",
-  "cognitive_load_factor": 0.6277,
-  "max_clause_chars": 149,
-  "compression_hash": "0xdcd422bb4090",
-  "latency_us": 10255.17,
+  "cognitive_load_factor": 0.6409,
+  "max_clause_chars": 148,
+  "compression_hash": "0x4faa1657a1e4",
+  "latency_us": 6794.21,
   "load_breakdown": {
-    "cognitive_load": 0.6277,
+    "cognitive_load": 0.6409,
     "fps_strain": 0.726,
     "entity_strain": 0.45,
-    "cpu_strain": 0.6017
+    "cpu_strain": 0.6675
   },
   "top_weighted_axioms": [
     {
@@ -25,31 +25,31 @@
       "immutable_anchor": true
     },
     {
-      "index": 56,
+      "index": 57,
       "weight": 0.397,
       "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Pin producer/consumer threads and their 64‑byte‑aligned lock‑free rings to the same NUMA node, enforce placement with mbind/numactl, and continuou...",
+      "compressed_axiom": "Bind each lock‑free ring buffer, its compression context, and producer/consumer threads to a single NUMA node, align head/tail indices to 64‑byte...",
+      "immutable_anchor": false
+    },
+    {
+      "index": 56,
+      "weight": 0.3909,
+      "cluster": "SYSTEM_GOVERNANCE",
+      "compressed_axiom": "Pin producer/consumer threads and their 64‑byte‑aligned lock‑free rings to the same NUMA node, enforce placement with mbind/numactl, and continuo...",
       "immutable_anchor": false
     },
     {
       "index": 55,
-      "weight": 0.3908,
+      "weight": 0.3848,
       "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Use 64‑byte‑aligned, cache‑line‑padded lock‑free ring buffers bound to a single NUMA node via mbind and thread affinity, and validate latency ≤0.4...",
+      "compressed_axiom": "Use 64‑byte‑aligned, cache‑line‑padded lock‑free ring buffers bound to a single NUMA node via mbind and thread affinity, and validate latency ≤0....",
       "immutable_anchor": false
     },
     {
       "index": 54,
-      "weight": 0.3846,
+      "weight": 0.3788,
       "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Compress each 8K frame to ≤1.5 MiB on‑GPU, transfer via PCIe Gen 4 using a NUMA‑local lock‑free ring buffer (64‑byte aligned, depth ≥ 8) and verif...",
-      "immutable_anchor": false
-    },
-    {
-      "index": 53,
-      "weight": 0.3785,
-      "cluster": "SYSTEM_GOVERNANCE",
-      "compressed_axiom": "Place each GPU’s compression‑context buffer in the nearest CPU NUMA node, expose it via a lock‑free 64‑byte‑aligned memfd ring, and continuously m...",
+      "compressed_axiom": "Compress each 8K frame to ≤1.5 MiB on‑GPU, transfer via PCIe Gen 4 using a NUMA‑local lock‑free ring buffer (64‑byte aligned, depth ≥ 8) and veri...",
       "immutable_anchor": false
     }
   ]
