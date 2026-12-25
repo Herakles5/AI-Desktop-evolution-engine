@@ -1,8 +1,37 @@
 {
-  "generated_at": "2026-12-25 18:12:32",
-  "latest_generation": 314,
+  "generated_at": "2026-12-25 18:13:53",
+  "latest_generation": 315,
   "count": 34,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 314,
+      "last_generation": 314,
+      "count": 1,
+      "insight": "Assign each producer‑consumer pair to a dedicated NUMA node with lock‑free SPSC ring buffers ≥4 MiB, 64‑byte padded, and pin NIC DMA queues, ensuring per‑node memory ban…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "rule"
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 314,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Critical system parameters: - GNSS displacement input: 1 Hz, ~200 B per sample, latency <100 m…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +46,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 313,
-      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. The peer’s observation that Unix domain sockets (UDS) can deliver ~20× lower l…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -423,30 +438,29 @@
       "kind": "rule"
     },
     {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 284,
-      "last_generation": 284,
-      "count": 1,
-      "insight": "Bind each GNSS‑to‑GPU producer/consumer pair to the same NUMA node, allocate their lock‑free ring buffers with full cache‑line padding in node‑local memory, and benchmar…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "rule"
-    },
-    {
       "category": "ERWEITERUNG",
       "priority": "mittel",
-      "generation": 312,
-      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. The discussion with external peers highlighted three key optimization hypothes…",
+      "generation": 314,
+      "insight": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers. To facilitate multi‑agent network interaction, we should establish a lightweig…",
       "suggestion": "Mesh/Austausch erweitern: Antworten und Peer-Erkenntnisse im Dashboard bündeln, Qualitätsfilter + Rate-Limit für ausgehende News prüfen, Relay-Ausfälle abfedern.",
       "targets": [
         "aion_agent_network.py",
         "cosmos_udp_beacon.py",
         "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
+    {
+      "category": "VERBESSERUNG",
+      "priority": "mittel",
+      "generation": 314,
+      "insight": "Requirements analysis for 'Develop and deploy a real‑time data‑fusion pipeline that merges 1‑Hz GNSS displacement streams with ETAS aftershock forecasts to estimate faul…",
+      "suggestion": "Automatische Verifikation ergänzen: Pflicht-Checks/Tests vor Regelübernahme, Widerspruchsprüfung gegen bestehende Axiome, Ergebnis als Telemetrie protokollieren.",
+      "targets": [
+        "semantic_drift_monitor.py",
+        "topological_memory.py",
+        "aion_insight_reviewer.py"
       ],
       "kind": "step",
       "count": 1
@@ -480,20 +494,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "mittel",
-      "generation": 290,
-      "insight": "Requirements analysis for 'By Q4 2056, implement a unified ETAS‑GNSS spatiotemporal forecasting system that ingests 10 Hz GNSS strain‑rate streams and historic seismicit…",
-      "suggestion": "Automatische Verifikation ergänzen: Pflicht-Checks/Tests vor Regelübernahme, Widerspruchsprüfung gegen bestehende Axiome, Ergebnis als Telemetrie protokollieren.",
-      "targets": [
-        "semantic_drift_monitor.py",
-        "topological_memory.py",
-        "aion_insight_reviewer.py"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "ERWEITERUNG",
