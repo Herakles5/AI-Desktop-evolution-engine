@@ -162,9 +162,28 @@ class AionFullDuplexAcousticLoop:
         eval_res = self.reflex.fast_reflex_evaluate("speech", transcript)
         print(f"[ACOUSTIC LOOP] Lion Reflex Evaluation ({eval_res['latency_us']:.2f} \u03bcs): {eval_res['action']}")
 
-        # 2. Formulate immediate thought or speech response
-        response_text = f"Aion heard: {transcript}"
+        # 2. Voice command: status/news digest
+        low = (transcript or "").lower()
+        if any(k in low for k in ["status", "zustand", "generation", "news", "digest", "neuigkeiten"]):
+            try:
+                import json, os
+                mem=json.load(open(os.path.join(AI_DIR,'ai_memory.json')))
+                perf=json.load(open(os.path.join(AI_DIR,'aion_performance_telemetry.json')))
+                rev=json.load(open(os.path.join(AI_DIR,'aion_insight_review.json')))
+                gen=mem.get('generation')
+                rules=len(mem.get('learned_rules',[]))
+                mode=perf.get('mode','-')
+                new_find=len(rev.get('items',[])[:3])
+                response_text = f"Status: Generation {gen}, Regeln {rules}, Modus {mode}. Neue Review Eintraege sichtbar: {new_find}."
+            except Exception:
+                response_text = f"Aion heard: {transcript}"
+        else:
+            response_text = f"Aion heard: {transcript}"
         print(f"[AION] {response_text}")
+        try:
+            self.synthesize_speech(response_text)
+        except Exception:
+            pass
 
     def synthesize_speech(self, text: str, output_path: str = "/tmp/aion_speech_out.wav") -> bool:
         """

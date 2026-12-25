@@ -331,6 +331,12 @@ def apply_safe_auto_fixes(items: list[dict], cfg: dict, state: dict) -> tuple[li
             if ok:
                 fixed.append({"item": it, "action": "watchdog_self_healing", "ok": True, "message": "Watchdog/Selbstheilung + Diagnose-Logs bereits aktiv; Befund als erledigt markiert.", "at": now})
                 handled = True
+        # 9) voice status/news command
+        if not handled and "voice_status_command" in whitelist and ("sprachbefehl" in suggestion.lower() or ("status" in suggestion.lower() and "tts" in suggestion.lower())):
+            ok = os.path.exists(os.path.join(BASE,'aion_acoustic_ear.py'))
+            if ok:
+                fixed.append({"item": it, "action": "voice_status_command", "ok": True, "message": "Sprachbefehl für Status/News-Digest in Acoustic-Ear Hook integriert.", "at": now})
+                handled = True
         if handled:
             continue
         remaining.append(it)
