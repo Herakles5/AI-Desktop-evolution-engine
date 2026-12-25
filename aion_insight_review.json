@@ -1,8 +1,22 @@
 {
-  "generated_at": "2026-12-25 20:09:43",
-  "latest_generation": 388,
+  "generated_at": "2026-12-25 20:11:32",
+  "latest_generation": 389,
   "count": 33,
   "items": [
+    {
+      "category": "VERBESSERUNG",
+      "priority": "hoch",
+      "generation": 388,
+      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Key system parameters: 10,000‑node prompt graph, average degree ~8‑12, node feature dimensiona…",
+      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "targets": [
+        "evolution_engine.py",
+        "empirical_evaluator.py",
+        "aion-watch"
+      ],
+      "kind": "step",
+      "count": 1
+    },
     {
       "category": "VERBESSERUNG",
       "priority": "hoch",
@@ -17,20 +31,6 @@
         "aion-watch"
       ],
       "kind": "rule"
-    },
-    {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 387,
-      "insight": "Synthesize critical system parameters and identify structural bottlenecks. Key system parameters: 64 compute nodes (each with 2‑socket, 32‑core CPUs, AVX2/AVX‑512), 256 …",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
-      "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
-      ],
-      "kind": "step",
-      "count": 1
     },
     {
       "category": "VERBESSERUNG",
@@ -408,17 +408,16 @@
       "kind": "rule"
     },
     {
-      "category": "VERBESSERUNG",
-      "priority": "hoch",
-      "generation": 358,
-      "last_generation": 358,
+      "category": "ERWEITERUNG",
+      "priority": "mittel",
+      "generation": 388,
+      "last_generation": 388,
       "count": 1,
-      "insight": "Allocate lock‑free SPSC ring buffers on 2 MiB huge pages, pad head/tail to cache lines, and NUMA‑pin them to the consuming GPU, but verify traversal latency against actu…",
-      "suggestion": "Performance-Experiment bauen: Engpass messen (Latenz/Durchsatz/Speicher), Budget/Timeout setzen, Vorher-Nachher-Telemetrie in aion-watch sichtbar machen.",
+      "insight": "Place each prompt‑graph partition on a NUMA node with a lock‑free, cache‑line‑aligned CSR adjacency buffer, but split vertices whose degree exceeds the local L3 capacity…",
+      "suggestion": "Wissensgraph nutzbar machen: Graph-Export/Visualisierung, Suche über Episoden, automatische Cluster-Zusammenfassungen im Dashboard anzeigen.",
       "targets": [
-        "evolution_engine.py",
-        "empirical_evaluator.py",
-        "aion-watch"
+        "aion_episodic_graph.py",
+        "topological_memory.py"
       ],
       "kind": "rule"
     },
