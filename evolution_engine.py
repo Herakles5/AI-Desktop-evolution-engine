@@ -375,6 +375,29 @@ class AutonomousEvolutionEngine:
                 self.llm_provider = "openai-compatible"
             else:
                 self.llm_provider = "openai-compatible"
+        # Zusätzliche kostenlose/schnelle Fallback-Provider (Dual-Boxing/Resilienz)
+        self.llm_fallbacks = []
+        def _add_fb(base, key, model, name):
+            if key and base and model:
+                self.llm_fallbacks.append({"api_base": base, "api_key": key, "model": model, "name": name})
+        # expliziter Fallback 2
+        _add_fb(os.getenv("AION_LLM_FALLBACK_API_BASE"), os.getenv("AION_LLM_FALLBACK_API_KEY"), os.getenv("AION_LLM_FALLBACK_MODEL"), "fallback")
+        # OpenRouter (oft kostenlose :free Modelle)
+        _add_fb("https://openrouter.ai/api/v1", os.getenv("OPENROUTER_API_KEY"), os.getenv("OPENROUTER_MODEL", "meta-llama/llama-3.1-8b-instruct:free"), "openrouter")
+        # Google Gemini OpenAI-kompatibler Endpunkt (wenn Key vorhanden)
+        _add_fb("https://generativelanguage.googleapis.com/v1beta/openai", os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY"), os.getenv("GEMINI_MODEL", "gemini-2.0-flash"), "gemini")
+        # Groq als Fallback wenn primär was anderes ist
+        if os.getenv("GROQ_API_KEY") and "groq.com" not in (self.api_base or ""):
+            _add_fb("https://api.groq.com/openai/v1", os.getenv("GROQ_API_KEY"), os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"), "groq")
+        # OpenAI als Fallback wenn vorhanden und primär anders
+        if os.getenv("OPENAI_API_KEY") and "openai.com" not in (self.api_base or ""):
+            _add_fb("https://api.openai.com/v1", os.getenv("OPENAI_API_KEY"), os.getenv("OPENAI_MODEL", "gpt-4o-mini"), "openai")
+        if not self.api_key and self.llm_fallbacks:
+            fb=self.llm_fallbacks.pop(0)
+            self.api_base, self.api_key, self.model, self.llm_provider = fb["api_base"], fb["api_key"], fb["model"], fb["name"]
+        if self.api_key:
+            names = [self.llm_provider] + [f["name"] for f in self.llm_fallbacks]
+            print(f"[LLM] Provider-Kette aktiv: {' -> '.join(names)} (Modell: {self.model})")
         if not self.api_key:
             print("[LLM] Kein API-Key/Ollama gefunden -> Heuristik-Modus. (Setze GROQ_API_KEY/OPENAI_API_KEY oder AION_LLM_API_BASE+AION_LLM_MODEL)")
         self.max_steps_per_cycle = max_steps_per_cycle
@@ -644,28 +667,15 @@ class AutonomousEvolutionEngine:
             self.tts.speak(text)
 
     def _call_llm(self, system_prompt: str, user_prompt: str, temperature: float = 0.6) -> Optional[str]:
-        """Executes API request to LLM (OpenAI/Groq compatible)."""
-        if not self.api_key:
+        """Executes API request to LLM (OpenAI/Groq compatible) with provider fallback."""
+        providers = []
+        if self.api_key:
+            providers.append({"api_base": self.api_base, "api_key": self.api_key, "model": self.model, "name": getattr(self, "llm_provider", "primary")})
+        for fb in getattr(self, "llm_fallbacks", []) or []:
+            if fb.get("api_key") and fb.get("api_base"):
+                providers.append(fb)
+        if not providers:
             return None
-
-        url = f"{self.api_base.rstrip('/')}/chat/completions"
-        headers = {
-            "Authorization": f"Bearer {self.api_key}",
-            "Content-Type": "application/json"
-        }
-        payload = {
-            "model": self.model,
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt}
-            ],
-            "temperature": temperature,
-            "max_tokens": 1024
-        }
-        candidate_models = []
-        for m in (self.model, "openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"):
-            if m and m not in candidate_models:
-                candidate_models.append(m)
 
         req_timeout = 20
         if getattr(self, "perf_guard", None):
@@ -674,26 +684,49 @@ class AutonomousEvolutionEngine:
             except Exception:
                 pass
         req_timeout = float(os.getenv("AION_LLM_TIMEOUT", str(req_timeout)))
-        for mod in candidate_models:
-            payload["model"] = mod
-            try:
-                res = self.http_session.post(url, json=payload, headers=headers, timeout=req_timeout)
-                if res.status_code == 200:
-                    data = res.json()
-                    msg = data["choices"][0]["message"]
-                    content = msg.get("content", "")
-                    if not content and "reasoning" in msg:
-                        content = msg.get("reasoning", "")
-                    if content:
-                        return content.strip()
-                elif res.status_code == 429:
-                    print(f"[LLM RATE LIMIT] Model {mod} hit 429. Attempting fallback...")
-                    time.sleep(0.8)
-                    continue
-                else:
-                    print(f"[LLM ERROR] HTTP {res.status_code} ({mod}): {res.text[:120]}")
-            except Exception as ex:
-                print(f"[LLM EXCEPTION] ({mod}): {ex}")
+
+        for prov in providers:
+            url = f"{str(prov['api_base']).rstrip('/')}/chat/completions"
+            headers = {
+                "Authorization": f"Bearer {prov['api_key']}",
+                "Content-Type": "application/json"
+            }
+            payload = {
+                "model": prov.get("model") or self.model,
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt}
+                ],
+                "temperature": temperature,
+                "max_tokens": 1024
+            }
+            candidate_models = []
+            for m in (payload["model"], self.model, "openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"):
+                if m and m not in candidate_models:
+                    candidate_models.append(m)
+            for mod in candidate_models:
+                payload["model"] = mod
+                try:
+                    res = self.http_session.post(url, json=payload, headers=headers, timeout=req_timeout)
+                    if res.status_code == 200:
+                        data = res.json()
+                        msg = data["choices"][0]["message"]
+                        content = msg.get("content", "")
+                        if not content and "reasoning" in msg:
+                            content = msg.get("reasoning", "")
+                        if content:
+                            if prov.get("name") != getattr(self, "llm_provider", "primary"):
+                                print(f"[LLM FALLBACK] Antwort von {prov.get('name')} / {mod}")
+                            return content.strip()
+                    elif res.status_code == 429:
+                        print(f"[LLM RATE LIMIT] {prov.get('name')} / {mod} hit 429. Trying next...")
+                        time.sleep(0.5)
+                        continue
+                    else:
+                        print(f"[LLM ERROR] HTTP {res.status_code} ({prov.get('name')} {mod}): {res.text[:120]}")
+                except Exception as ex:
+                    print(f"[LLM EXCEPTION] ({prov.get('name')} {mod}): {ex}")
+            print(f"[LLM FALLBACK] Provider {prov.get('name')} fehlgeschlagen, nächster...")
         return None
 
     def initialize_task_queue(self):
