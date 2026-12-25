@@ -52,9 +52,9 @@
     "mood": "confident",
     "confidence": 0.99,
     "uncertainty": 0.01,
-    "last_update": "2026-12-25T19:24:38",
+    "last_update": "2026-12-25T19:25:51",
     "stress": 0,
-    "curiosity": 0.341,
+    "curiosity": 0.245,
     "satisfaction": 1
   },
   "history": [
@@ -201,6 +201,14 @@
       "score": 1.0,
       "issues": [],
       "action": "adopt_rule:Align head and tail atomics to separate 64‑byte lines, keep each message within a single line, and publish payload with a release store followed by an atomic release counter update; avoid relaxed orde"
+    },
+    {
+      "ts": "2026-12-25T19:25:51",
+      "type": "value_check",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "action": "adopt_rule:Place each SPSC ring‑buffer on a 2 MiB huge page, align head and tail to distinct 64‑byte cache lines, pin to the GPU‑accessible NUMA node, and batch‑write RMS envelopes via a DMA‑mapped shared buffer"
     }
   ],
   "outcomes": [
@@ -311,6 +319,14 @@
     {
       "ts": "2026-12-25T19:24:38",
       "action": "adopt_rule gen 360",
+      "expected": "useful verified rule",
+      "actual": "SELECTIVE_FOLDING",
+      "success": true,
+      "lesson": ""
+    },
+    {
+      "ts": "2026-12-25T19:25:51",
+      "action": "adopt_rule gen 361",
       "expected": "useful verified rule",
       "actual": "SELECTIVE_FOLDING",
       "success": true,
