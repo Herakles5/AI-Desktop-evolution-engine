@@ -1,15 +1,15 @@
 {
-  "timestamp": "2026-12-25 21:39:26",
-  "status": "OK",
+  "timestamp": "2026-12-25 21:40:50",
+  "status": "WARN",
   "metrics": {
     "cpu_count": 8,
     "load": [
-      6.7,
-      7.12,
-      7.39
+      7.17,
+      7.16,
+      7.38
     ],
-    "load_per_cpu": 0.84,
-    "cpu_temp_c": 78.0,
+    "load_per_cpu": 0.9,
+    "cpu_temp_c": 82.0,
     "temps": [
       {
         "source": "acpitz",
@@ -29,7 +29,7 @@
       {
         "source": "coretemp",
         "label": "Package id 0",
-        "celsius": 78.0
+        "celsius": 82.0
       },
       {
         "source": "coretemp",
@@ -44,24 +44,24 @@
       {
         "source": "coretemp",
         "label": "Core 2",
-        "celsius": 78.0
+        "celsius": 79.0
       },
       {
         "source": "coretemp",
         "label": "Core 3",
-        "celsius": 78.0
+        "celsius": 80.0
       }
     ],
     "fans": [
       {
         "source": "nouveau",
         "label": "fan1",
-        "rpm": 1529
+        "rpm": 1708
       }
     ],
     "mem_total_mb": 15860.5,
-    "mem_available_mb": 10024.0,
-    "mem_available_pct": 63.2,
+    "mem_available_mb": 10035.9,
+    "mem_available_pct": 63.3,
     "disk": {
       "mount": "/media/root/0EA84985A8496BF1",
       "used_pct": 84.6,
@@ -71,8 +71,8 @@
     "seismic": {
       "available": true,
       "source": "USGS M2.5+ 24h",
-      "fetched_epoch": 1798234538.9721606,
-      "updated": "2026-12-25 21:35:38",
+      "fetched_epoch": 1798234848.9309464,
+      "updated": "2026-12-25 21:40:48",
       "count": 48,
       "max_magnitude": 5.1,
       "latest": {
@@ -93,5 +93,13 @@
     "hdd_used_alarm_pct": 94.0,
     "seismic_warn_mag": 6.0
   },
-  "alarms": []
+  "alarms": [
+    {
+      "level": "WARN",
+      "metric": "cpu_temp",
+      "value": 82.0,
+      "threshold": 80.0,
+      "message": "CPU-Temperatur 82°C (Warnung ab 80°C)"
+    }
+  ]
 }
