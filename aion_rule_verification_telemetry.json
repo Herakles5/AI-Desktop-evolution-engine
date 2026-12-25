@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25 17:21:43",
+  "updated_at": "2026-12-25 17:23:17",
   "last": {
-    "timestamp": "2026-12-25 17:21:43",
+    "timestamp": "2026-12-25 17:23:17",
     "passed": true,
     "checks": {
       "non_empty": true,
@@ -14,11 +14,11 @@
       "axiom0_protection": true
     },
     "failed": [],
-    "grounding": 0.921,
-    "drift": 0.1191,
-    "novelty": 0.865,
-    "candidate_preview": "Bind each GNSS‑to‑GPU producer/consumer pair to the same NUMA node, allocate their lock‑free ring buffers with full cache‑line padding in node‑local memory, and benchmark remote‑me",
-    "generation": 284,
+    "grounding": 0.919,
+    "drift": 0.1154,
+    "novelty": 0.857,
+    "candidate_preview": "Pin producer/consumer threads and their 64‑byte‑aligned lock‑free rings to the same NUMA node, enforce placement with mbind/numactl, and continuously verify page locality, re‑bindi",
+    "generation": 285,
     "action": "accepted"
   },
   "history": [
@@ -1848,11 +1848,32 @@
       "candidate_preview": "Bind each GNSS‑to‑GPU producer/consumer pair to the same NUMA node, allocate their lock‑free ring buffers with full cache‑line padding in node‑local memory, and benchmark remote‑me",
       "generation": 284,
       "action": "accepted"
+    },
+    {
+      "timestamp": "2026-12-25 17:23:17",
+      "passed": true,
+      "checks": {
+        "non_empty": true,
+        "english_or_neutral": true,
+        "not_contradiction": true,
+        "not_duplicate_exact": true,
+        "grounding_ok": true,
+        "drift_ok": true,
+        "novelty_ok": true,
+        "axiom0_protection": true
+      },
+      "failed": [],
+      "grounding": 0.919,
+      "drift": 0.1154,
+      "novelty": 0.857,
+      "candidate_preview": "Pin producer/consumer threads and their 64‑byte‑aligned lock‑free rings to the same NUMA node, enforce placement with mbind/numactl, and continuously verify page locality, re‑bindi",
+      "generation": 285,
+      "action": "accepted"
     }
   ],
   "counts": {
-    "total": 87,
-    "passed": 87,
+    "total": 88,
+    "passed": 88,
     "failed": 0
   }
 }
