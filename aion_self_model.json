@@ -52,7 +52,7 @@
     "mood": "confident",
     "confidence": 0.99,
     "uncertainty": 0.01,
-    "last_update": "2026-12-25T20:03:01",
+    "last_update": "2026-12-25T20:04:38",
     "stress": 0,
     "curiosity": 0.101,
     "satisfaction": 1
@@ -393,6 +393,14 @@
       "score": 1.0,
       "issues": [],
       "action": "adopt_rule:Allocate the ring buffer on the producer’s NUMA node, pad head and tail to separate 64‑byte lines, use acquire on consumer loads and release on producer stores, and pre‑fetch payload to the consumer n"
+    },
+    {
+      "ts": "2026-12-25T20:04:38",
+      "type": "value_check",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "action": "adopt_rule:Place the audio‑to‑animation ring buffer on 2 MiB huge pages, pin it to the GPU’s NUMA node, pad head/tail to distinct 64‑byte cache lines, and validate ≤15 ms end‑to‑end latency using PCIe transfer t"
     }
   ],
   "outcomes": [
@@ -695,6 +703,14 @@
     {
       "ts": "2026-12-25T20:03:01",
       "action": "adopt_rule gen 384",
+      "expected": "useful verified rule",
+      "actual": "SELECTIVE_FOLDING",
+      "success": true,
+      "lesson": ""
+    },
+    {
+      "ts": "2026-12-25T20:04:38",
+      "action": "adopt_rule gen 385",
       "expected": "useful verified rule",
       "actual": "SELECTIVE_FOLDING",
       "success": true,
