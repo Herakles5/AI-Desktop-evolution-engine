@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25 17:45:10",
+  "updated_at": "2026-12-25 17:47:44",
   "last": {
-    "timestamp": "2026-12-25 17:45:10",
+    "timestamp": "2026-12-25 17:47:44",
     "passed": true,
     "checks": {
       "non_empty": true,
@@ -16,54 +16,12 @@
     "failed": [],
     "grounding": 0.859,
     "drift": 0.1397,
-    "novelty": 0.844,
-    "candidate_preview": "Pre‑allocate a pool of 2 MiB huge pages, lock them, bind to the target NUMA node, align buffers to 64 B, and use lock‑free shared‑memory ring buffers (e.g., mmap‑based SPSC) instea",
-    "generation": 298,
+    "novelty": 0.815,
+    "candidate_preview": "Bind each SPSC ring‑buffer’s producer and consumer to the same NUMA node, pad head/tail indices to separate 64‑byte cache lines, and batch packets into ≤16 KiB chunks only when a l",
+    "generation": 299,
     "action": "accepted"
   },
   "history": [
-    {
-      "timestamp": "2026-12-25 15:13:01",
-      "passed": true,
-      "checks": {
-        "non_empty": true,
-        "english_or_neutral": true,
-        "not_contradiction": true,
-        "not_duplicate_exact": true,
-        "grounding_ok": true,
-        "drift_ok": true,
-        "novelty_ok": true,
-        "axiom0_protection": true
-      },
-      "failed": [],
-      "grounding": 0.848,
-      "drift": 0.1174,
-      "novelty": 0.92,
-      "candidate_preview": "Decouple microarchitectural cache optimizations like 64-byte-aligned NUMA shards from distributed fault-tolerance logic, as eliminating false sharing reduces latency variance but d",
-      "generation": 197,
-      "action": "accepted"
-    },
-    {
-      "timestamp": "2026-12-25 15:14:20",
-      "passed": true,
-      "checks": {
-        "non_empty": true,
-        "english_or_neutral": true,
-        "not_contradiction": true,
-        "not_duplicate_exact": true,
-        "grounding_ok": true,
-        "drift_ok": true,
-        "novelty_ok": true,
-        "axiom0_protection": true
-      },
-      "failed": [],
-      "grounding": 0.928,
-      "drift": 0.1261,
-      "novelty": 0.909,
-      "candidate_preview": "Align head and tail indices on separate 64‑byte cache lines, update each with std::atomic<uint64_t> using memory_order_release/acquire per push, and publish a per‑slot flag atomica",
-      "generation": 198,
-      "action": "accepted"
-    },
     {
       "timestamp": "2026-12-25 15:15:37",
       "passed": true,
@@ -2120,6 +2078,48 @@
       "novelty": 0.844,
       "candidate_preview": "Pre‑allocate a pool of 2 MiB huge pages, lock them, bind to the target NUMA node, align buffers to 64 B, and use lock‑free shared‑memory ring buffers (e.g., mmap‑based SPSC) instea",
       "generation": 298,
+      "action": "accepted"
+    },
+    {
+      "timestamp": "2026-12-25 17:47:10",
+      "passed": true,
+      "checks": {
+        "non_empty": true,
+        "english_or_neutral": true,
+        "not_contradiction": true,
+        "not_duplicate_exact": true,
+        "grounding_ok": true,
+        "drift_ok": true,
+        "novelty_ok": true,
+        "axiom0_protection": true
+      },
+      "failed": [],
+      "grounding": 0.837,
+      "drift": 0.1397,
+      "novelty": 0.808,
+      "candidate_preview": "Allocate each SPSC ring and GPU staging buffer from a per‑NUMA‑node 2 MiB huge‑page pool, pad head/tail to separate 64‑byte cache lines, pin producer/consumer to dedicated real‑tim",
+      "generation": 299,
+      "action": "accepted"
+    },
+    {
+      "timestamp": "2026-12-25 17:47:44",
+      "passed": true,
+      "checks": {
+        "non_empty": true,
+        "english_or_neutral": true,
+        "not_contradiction": true,
+        "not_duplicate_exact": true,
+        "grounding_ok": true,
+        "drift_ok": true,
+        "novelty_ok": true,
+        "axiom0_protection": true
+      },
+      "failed": [],
+      "grounding": 0.859,
+      "drift": 0.1397,
+      "novelty": 0.815,
+      "candidate_preview": "Bind each SPSC ring‑buffer’s producer and consumer to the same NUMA node, pad head/tail indices to separate 64‑byte cache lines, and batch packets into ≤16 KiB chunks only when a l",
+      "generation": 299,
       "action": "accepted"
     }
   ],

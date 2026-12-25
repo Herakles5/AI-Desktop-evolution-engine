@@ -1272,6 +1272,17 @@ class AutonomousEvolutionEngine:
             except Exception:
                 pass
 
+        # Knowledge Exchange (Desktop <-> Android <-> Agents)
+        try:
+            from aion_knowledge_exchange import export_packets, import_packets
+            export_packets(limit=25)
+            if self.knowledge_base.get("generation", 0) % 2 == 0:
+                imp = import_packets()
+                if imp.get("imported"):
+                    print(f"[KNOWLEDGE EXCHANGE] Imported {imp['imported']} peer rule(s) from hub.")
+        except Exception as e:
+            print(f"[KNOWLEDGE EXCHANGE WARN] {e}")
+
         # Autonomous GitHub Push for evolution (Herakles5/AI-Desktop-evolution-engine)
         try:
             from aion_evolution_git_pusher import sync_and_push_async
