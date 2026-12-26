@@ -97,9 +97,10 @@ const baseDoors=[
  {id:5,name:'Boss Rune',desc:'Boss: solve rune math quickly.'}
 ];
 const biomes=[
- {name:'Moon Forest',bg:'radial-gradient(circle at 20% 15%,#6a39a8 0%,transparent 28%),radial-gradient(circle at 80% 20%,#1f8a9a 0%,transparent 22%),linear-gradient(180deg,#120826,#24103f 55%,#12081f)'},
- {name:'Neon City',bg:'radial-gradient(circle at 20% 15%,#ff3fb4 0%,transparent 20%),radial-gradient(circle at 80% 20%,#00d4ff 0%,transparent 22%),linear-gradient(180deg,#090014,#1a0030 55%,#001a2a)'},
- {name:'Cloud Temple',bg:'radial-gradient(circle at 20% 15%,#ffe6a8 0%,transparent 25%),radial-gradient(circle at 80% 20%,#9ad7ff 0%,transparent 25%),linear-gradient(180deg,#1a2340,#445b8a 55%,#2a3355)'}
+ {name:'Moon Forest',bg:'radial-gradient(circle at 20% 15%,#7a4ad8 0%,transparent 28%),radial-gradient(circle at 80% 20%,#2fd3a6 0%,transparent 22%),linear-gradient(180deg,#120826,#24103f 55%,#12081f)', door1:'#b8ffcf', door2:'#6b39aa', accent:'#b7ffd8', panel:'#1a1230cc'},
+ {name:'Neon City',bg:'radial-gradient(circle at 20% 15%,#ff3fb4 0%,transparent 20%),radial-gradient(circle at 80% 20%,#00d4ff 0%,transparent 22%),linear-gradient(180deg,#090014,#1a0030 55%,#001a2a)', door1:'#ff9de2', door2:'#3a1a7a', accent:'#00e5ff', panel:'#160b2bcc'},
+ {name:'Cloud Temple',bg:'radial-gradient(circle at 20% 15%,#ffe6a8 0%,transparent 25%),radial-gradient(circle at 80% 20%,#9ad7ff 0%,transparent 25%),linear-gradient(180deg,#1a2340,#445b8a 55%,#2a3355)', door1:'#ffe7b0', door2:'#6b8fd6', accent:'#ffe08a', panel:'#1a254acc'},
+ {name:'Sakura Dream',bg:'radial-gradient(circle at 20% 15%,#ffb7d5 0%,transparent 28%),radial-gradient(circle at 80% 20%,#ffd6e8 0%,transparent 22%),linear-gradient(180deg,#2a1030,#5a1f4a 55%,#2a1028)', door1:'#ffd0e6', door2:'#b85a8a', accent:'#ffb7d5', panel:'#2a102acc'}
 ];
 let state={level:1,xp:0,unlocked:1,current:1,cycle:1,attempts:0,inventory:[],quest:{id:'q1',text:'Clear 2 doors without giving up.',target:2,progress:0,done:false},log:[]};
 const levelEl=document.getElementById('level'),xpEl=document.getElementById('xp'),activeEl=document.getElementById('active'),statusEl=document.getElementById('status'),biomeEl=document.getElementById('biome');
@@ -124,7 +125,12 @@ function useItem(idx){
   else { state.xp+=25; addLog('Used artifact: +25 points.'); msg.textContent='Artifact used: +25 points.'; }
   hud('Item used'); renderSide(); save();
 }
-function hud(status){levelEl.textContent=state.level;xpEl.textContent=state.xp;activeEl.textContent=state.current;statusEl.textContent=status; biomeEl.textContent=biomes[(state.cycle-1)%biomes.length].name; document.documentElement.style.setProperty('--bg',biomes[(state.cycle-1)%biomes.length].bg);} 
+function hud(status){levelEl.textContent=state.level;xpEl.textContent=state.xp;activeEl.textContent=state.current;statusEl.textContent=status; const b=biomes[(state.cycle-1)%biomes.length]; biomeEl.textContent=b.name; document.documentElement.style.setProperty('--bg',b.bg);
+ document.querySelectorAll('.card').forEach(c=>c.style.background=b.panel);
+ document.querySelector('.door-glow').style.background=`radial-gradient(circle at 50% 30%,#fff,${b.door1} 25%,${b.door2} 60%,#2a1248 100%)`;
+ document.querySelector('.door').style.background=`linear-gradient(180deg,${b.door1},${b.door2} 45%,#2a1248)`;
+ document.querySelectorAll('.pill').forEach(p=>p.style.borderColor=b.accent+'55');
+} 
 function currentDoors(){const cycle=state.cycle; const list=baseDoors.map(d=>({...d,id:d.id+(cycle-1)*5,base:d.id})); return list;}
 function renderList(){const list=document.getElementById('doorList');list.innerHTML='';currentDoors().forEach(d=>{const b=document.createElement('button');b.textContent='Door '+d.id+(d.base===5?' 👑':'');b.className='door-btn'+(d.id>state.unlocked?' locked':'');b.onclick=()=>{if(d.id<=state.unlocked) loadDoor(d.id);};list.appendChild(b);});}
 function setDoorView(){const d=currentDoors().find(x=>x.id===state.current)||currentDoors()[0];document.getElementById('doorTitle').textContent='Door '+d.id;document.getElementById('doorSub').textContent=d.name;document.getElementById('taskTitle').textContent='Door '+d.id+': '+d.name+(d.base===5?' (Boss)':'');document.getElementById('desc').textContent=d.desc + (state.cycle>1?` (harder, Dream Cycle ${state.cycle})`:'');document.getElementById('door3d').classList.remove('open');}
