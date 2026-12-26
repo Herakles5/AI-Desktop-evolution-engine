@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dreamworld Doors</title>
+<style>
+*{box-sizing:border-box} html,body{height:100%;margin:0;overflow:hidden;font-family:Georgia,serif;color:#f7efff;background:#140a24}
+body{background:var(--bg);transition:background .6s ease}
+:root{--bg:radial-gradient(circle at 20% 15%,#6a39a8 0%,transparent 28%),radial-gradient(circle at 80% 20%,#1f8a9a 0%,transparent 22%),radial-gradient(circle at 50% 80%,#ff8bd455 0%,transparent 30%),linear-gradient(180deg,#120826,#24103f 55%,#12081f);}
+#stars span{position:absolute;border-radius:50%;background:#fff;opacity:.7;animation:drift linear infinite}
+@keyframes drift{from{transform:translateY(10vh)}to{transform:translateY(-110vh)}}
+.app{position:relative;z-index:2;height:100%;display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;padding:10px;max-width:1400px;margin:0 auto}
+h1{margin:0;text-align:center;font-size:clamp(26px,3.5vw,44px);text-shadow:0 0 24px #d8a8ff66}
+.sub{text-align:center;opacity:.9;font-size:13px}
+.hud{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.pill{padding:7px 12px;border:1px solid #ffffff2e;border-radius:999px;background:#ffffff10;backdrop-filter:blur(6px);font-size:13px}
+.main{min-height:0;display:grid;grid-template-columns:1fr .95fr .8fr;gap:10px}
+.card{background:#120a22cc;border:1px solid #ffffff22;border-radius:18px;box-shadow:0 10px 40px #00000055;min-height:0;overflow:hidden}
+.scene{position:relative;display:flex;align-items:flex-end;justify-content:center;perspective:900px;min-height:260px}
+.room{position:absolute;inset:0;background:linear-gradient(180deg,#2b1457 0%,#1a0d34 55%,#120922 100%)}
+.floor{position:absolute;left:-10%;right:-10%;bottom:-5%;height:42%;background:linear-gradient(180deg,#3a1c5f,#1a0e2e);transform:rotateX(70deg);transform-origin:bottom}
+.hall{position:absolute;left:20%;right:20%;top:10%;bottom:18%;border:1px solid #ffffff10;background:linear-gradient(180deg,#00000022,#00000066);box-shadow:0 0 80px #b07cff22 inset}
+.door-wrap{position:relative;width:min(250px,50vw);height:min(380px,52vh);margin-bottom:4vh;transform-style:preserve-3d}
+.door-frame{position:absolute;inset:0;border-radius:140px 140px 10px 10px;border:10px solid #5a347f;background:#0a0414;box-shadow:0 0 40px #ffb3f055}
+.door-glow{position:absolute;inset:18px;border-radius:120px 120px 8px 8px;background:radial-gradient(circle at 50% 30%,#ffe6ff,#ff9ad5 25%,#6b39aa 60%,#2a1248 100%)}
+.door{position:absolute;inset:18px;border-radius:120px 120px 8px 8px;transform-origin:left center;background:linear-gradient(180deg,#ffb0df,#8a4fc2 45%,#4a2374);border:2px solid #ffe6ff66;transition:transform 1s ease}
+.door.open{transform:perspective(900px) rotateY(-62deg)}
+.knob{position:absolute;right:18%;top:54%;width:16px;height:16px;border-radius:50%;background:#ffe7a8;box-shadow:0 0 12px #ffe7a8}
+.door-label{position:absolute;top:10%;left:0;right:0;text-align:center;font-size:clamp(16px,2vw,26px);text-shadow:0 0 10px #000}
+.door-sub{position:absolute;bottom:12%;left:10%;right:10%;text-align:center;font-size:12px;color:#ffeefc}
+.side{padding:12px;display:flex;flex-direction:column;min-height:0}
+.side h2{margin:0 0 6px;font-size:18px}
+#desc{font-size:13px;opacity:.95;line-height:1.4;margin-bottom:8px}
+#game{flex:1;min-height:0;overflow:auto;padding-right:4px}
+#msg{margin-top:8px;min-height:20px;color:#ffe8a8;font-size:13px}
+button{padding:8px 12px;border-radius:10px;border:1px solid #ffffff33;background:#6f42b8;color:white;cursor:pointer;font-size:13px}
+button:hover{background:#8a58d8}
+.door-list{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.door-btn.locked{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(4,58px);gap:8px;justify-content:center;margin-top:10px}
+.cell{width:58px;height:58px;border-radius:12px;background:#ffffff18;border:1px solid #ffffff33;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer}
+#arena{position:relative;width:100%;max-width:420px;height:200px;margin:10px auto;border-radius:14px;background:#00000025;border:1px solid #ffffff22;overflow:hidden}
+.orb{position:absolute;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#8df 30%,#34a 70%);box-shadow:0 0 18px #8df;cursor:pointer}
+.small{font-size:12px;opacity:.85}
+.log{font-size:12px;line-height:1.4;max-height:100%;overflow:auto}
+.inv{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.item{padding:6px 8px;border-radius:8px;background:#ffffff12;border:1px solid #ffffff22;font-size:12px}
+.quest{padding:8px;border-radius:10px;background:#ffffff0d;border:1px solid #ffffff1a;margin-top:8px}
+@media(max-width:1100px){.main{grid-template-columns:1fr;grid-template-rows:minmax(240px,35vh) minmax(0,1fr) minmax(0,1fr)} body{overflow:auto}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div class="app">
+  <div><h1>Dreamworld Doors</h1><div class="sub">Anime dream realm: clear mini-games, unlock doors, collect artifacts, complete quests.</div></div>
+  <div class="hud">
+    <div class="pill">Level: <b id="level">1</b></div>
+    <div class="pill">Points: <b id="xp">0</b></div>
+    <div class="pill">Active Door: <b id="active">1</b></div>
+    <div class="pill">Biome: <b id="biome">Moon Forest</b></div>
+    <div class="pill">Status: <b id="status">Ready</b></div>
+    <div class="pill"><button id="muteBtn" style="padding:5px 10px">🔊 Sound: ON</button></div>
+    <div class="pill"><button id="saveBtn" style="padding:5px 10px">Save</button></div>
+    <div class="pill"><button id="resetBtn" style="padding:5px 10px">Reset</button></div>
+  </div>
+  <div class="main">
+    <div class="card scene">
+      <div class="room"></div><div class="hall"></div><div class="floor"></div>
+      <div class="door-wrap">
+        <div class="door-frame"></div><div class="door-glow"></div>
+        <div class="door" id="door3d"><div class="door-label" id="doorTitle">Door 1</div><div class="door-sub" id="doorSub">Memory</div><div class="knob"></div></div>
+      </div>
+    </div>
+    <div class="card side">
+      <h2 id="taskTitle">Door 1: Memory</h2>
+      <div id="desc"></div>
+      <div id="game"></div>
+      <div id="msg"></div>
+      <div class="door-list" id="doorList"></div>
+    </div>
+    <div class="card side">
+      <h2>Story / Quests / Inventory</h2>
+      <div class="quest"><b>NPC:</b> <span id="npcName">Lumi</span><div id="story" class="small" style="margin-top:4px"></div></div>
+      <div class="quest"><b>Active Quest</b><div id="quest" class="small" style="margin-top:4px"></div></div>
+      <div class="quest"><b>Inventory</b><div id="inv" class="inv"></div></div>
+      <div class="quest" style="flex:1;min-height:0"><b>Log</b><div id="log" class="log" style="margin-top:4px"></div></div>
+    </div>
+  </div>
+  <div class="small" style="text-align:center;opacity:.8">Progress saves locally. Boss door appears every 5th level.</div>
+</div>
+<script>
+const baseDoors=[
+ {id:1,name:'Memory',desc:'Find all pairs.'},
+ {id:2,name:'Reaction',desc:'Click the light orbs in time.'},
+ {id:3,name:'Pattern',desc:'Remember and repeat the sequence.'},
+ {id:4,name:'Focus',desc:'Choose the real gate among illusions.'},
+ {id:5,name:'Boss Rune',desc:'Boss: solve rune math quickly.'}
+];
+const biomes=[
+ {name:'Moon Forest',bg:'radial-gradient(circle at 20% 15%,#6a39a8 0%,transparent 28%),radial-gradient(circle at 80% 20%,#1f8a9a 0%,transparent 22%),linear-gradient(180deg,#120826,#24103f 55%,#12081f)'},
+ {name:'Neon City',bg:'radial-gradient(circle at 20% 15%,#ff3fb4 0%,transparent 20%),radial-gradient(circle at 80% 20%,#00d4ff 0%,transparent 22%),linear-gradient(180deg,#090014,#1a0030 55%,#001a2a)'},
+ {name:'Cloud Temple',bg:'radial-gradient(circle at 20% 15%,#ffe6a8 0%,transparent 25%),radial-gradient(circle at 80% 20%,#9ad7ff 0%,transparent 25%),linear-gradient(180deg,#1a2340,#445b8a 55%,#2a3355)'}
+];
+let state={level:1,xp:0,unlocked:1,current:1,cycle:1,attempts:0,inventory:[],quest:{id:'q1',text:'Clear 2 doors without giving up.',target:2,progress:0,done:false},log:[]};
+const levelEl=document.getElementById('level'),xpEl=document.getElementById('xp'),activeEl=document.getElementById('active'),statusEl=document.getElementById('status'),biomeEl=document.getElementById('biome');
+const game=document.getElementById('game'),msg=document.getElementById('msg');
+function save(){localStorage.setItem('dreamworld_save',JSON.stringify(state)); addLog('Game saved.');}
+function load(){try{const s=JSON.parse(localStorage.getItem('dreamworld_save')||'null'); if(s) state=Object.assign(state,s);}catch(e){}}
+function resetGame(){localStorage.removeItem('dreamworld_save'); location.reload();}
+function addLog(t){state.log.unshift(`[${new Date().toLocaleTimeString()}] ${t}`); state.log=state.log.slice(0,30); renderSide();}
+function useItem(idx){
+  const it=state.inventory[idx]; if(!it) return;
+  // consume item
+  state.inventory.splice(idx,1);
+  if(it.includes('Time Sand')){ state.bonusTime=(state.bonusTime||0)+10; addLog('Used Time Sand: +10s for next timed challenge.'); msg.textContent='Time Sand used: +10 seconds on next timed door.'; }
+  else if(it.includes('Dream Shield')){ state.shield=(state.shield||0)+1; addLog('Used Dream Shield: next miss has no penalty.'); msg.textContent='Dream Shield active for next miss.'; }
+  else if(it.includes('Moon Key')){ state.xp+=75; addLog('Used Moon Key: +75 points.'); msg.textContent='Moon Key used: +75 points.'; }
+  else if(it.includes('Star Fragment')){ state.xp+=40; addLog('Used Star Fragment: +40 points.'); msg.textContent='Star Fragment used: +40 points.'; }
+  else if(it.includes('Rune Crystal')){ // auto-solve boss if in boss, else bonus
+    if((((state.current-1)%5)+1)===5){ addLog('Used Rune Crystal: boss auto-solved.'); win('Rune Crystal shattered and opened the boss door.'); renderSide(); save(); return; }
+    state.xp+=60; addLog('Used Rune Crystal: +60 points.'); msg.textContent='Rune Crystal used: +60 points.';
+  }
+  else if(it.includes('Phoenix Feather')){ state.attempts=Math.max(0,state.attempts-1); addLog('Used Phoenix Feather: removed one miss.'); msg.textContent='Phoenix Feather used: one miss removed.'; }
+  else { state.xp+=25; addLog('Used artifact: +25 points.'); msg.textContent='Artifact used: +25 points.'; }
+  hud('Item used'); renderSide(); save();
+}
+function hud(status){levelEl.textContent=state.level;xpEl.textContent=state.xp;activeEl.textContent=state.current;statusEl.textContent=status; biomeEl.textContent=biomes[(state.cycle-1)%biomes.length].name; document.documentElement.style.setProperty('--bg',biomes[(state.cycle-1)%biomes.length].bg);} 
+function currentDoors(){const cycle=state.cycle; const list=baseDoors.map(d=>({...d,id:d.id+(cycle-1)*5,base:d.id})); return list;}
+function renderList(){const list=document.getElementById('doorList');list.innerHTML='';currentDoors().forEach(d=>{const b=document.createElement('button');b.textContent='Door '+d.id+(d.base===5?' 👑':'');b.className='door-btn'+(d.id>state.unlocked?' locked':'');b.onclick=()=>{if(d.id<=state.unlocked) loadDoor(d.id);};list.appendChild(b);});}
+function setDoorView(){const d=currentDoors().find(x=>x.id===state.current)||currentDoors()[0];document.getElementById('doorTitle').textContent='Door '+d.id;document.getElementById('doorSub').textContent=d.name;document.getElementById('taskTitle').textContent='Door '+d.id+': '+d.name+(d.base===5?' (Boss)':'');document.getElementById('desc').textContent=d.desc + (state.cycle>1?` (harder, Dream Cycle ${state.cycle})`:'');document.getElementById('door3d').classList.remove('open');}
+function renderSide(){document.getElementById('story').textContent = state.level<5 ? 'Lumi: "Welcome, dreamwalker. Open the doors and collect fragments of light."' : state.level<10 ? 'Lumi: "The dream deepens. Stay calm. Every mistake costs points, but every win makes you stronger."' : 'Lumi: "You are far inside the dream now. Boss doors guard the rare artifacts."';
+ const q=state.quest; document.getElementById('quest').textContent = q.done ? `Completed: ${q.text}` : `${q.text} (${q.progress}/${q.target})`;
+ const inv=document.getElementById('inv'); inv.innerHTML = state.inventory.length? state.inventory.map((it,idx)=>`<button class="item" onclick="useItem(${idx})" title="Click to use">${it}</button>`).join('') : '<span class="small">No artifacts yet.</span>';
+ document.getElementById('log').innerHTML = state.log.map(x=>`<div>${x}</div>`).join('') || '<div class="small">No log yet.</div>';
+}
+function giveReward(){const pool=['Moon Key','Time Sand','Star Fragment','Dream Shield','Rune Crystal','Phoenix Feather']; const item=pool[Math.floor(Math.random()*pool.length)] + ` #${state.level}`; state.inventory.unshift(item); state.inventory=state.inventory.slice(0,12); addLog(`Artifact gained: ${item}`);} 
+function updateQuest(){const q=state.quest; if(!q.done){ q.progress++; if(q.progress>=q.target){ q.done=true; state.xp+=100; addLog('Quest completed! +100 bonus points.'); state.quest={id:'q'+(Date.now()), text:`Clear ${2+Math.floor(state.level/5)} doors in this cycle.`, target:2+Math.floor(state.level/5), progress:0, done:false}; } }}
+function win(text){const base=60 + state.current*12 + (state.cycle-1)*25 + ( ((state.current-1)%5+1)===5 ? 80:0); const penalty=Math.min(base-10,state.attempts*12); const gained=Math.max(15, base-penalty); state.xp+=gained; if(state.current===state.unlocked){state.unlocked++; state.level=state.unlocked;} giveReward(); updateQuest(); hud('Level complete'); msg.textContent=`${text} +${gained} points (Base ${base}, Misses ${state.attempts}, Penalty ${penalty}).`; document.getElementById('door3d').classList.add('open'); renderList(); renderSide(); save(); setTimeout(()=>{ const maxId=state.cycle*5; if(state.current < maxId){ loadDoor(state.current+1); } else { msg.textContent += ' Dream cycle complete! Next dream unlocked.'; state.cycle++; state.unlocked=(state.cycle-1)*5+1; addLog(`Entered new biome: ${biomes[(state.cycle-1)%biomes.length].name}`); renderList(); renderSide(); save(); loadDoor(state.unlocked);} },900);} 
+function fail(text){ if((state.shield||0)>0){ state.shield--; addLog('Dream Shield absorbed a miss.'); msg.textContent=`${text} (Shield absorbed the miss!)`; hud('Shield used'); renderSide(); save(); return; } state.attempts++; hud('Try again'); msg.textContent=`${text} (Miss ${state.attempts}, next reward smaller)`; renderSide();}
+function loadDoor(id){state.current=id; state.attempts=0; msg.textContent=''; hud('Ready'); setDoorView(); renderList(); renderSide(); const g=game; g.innerHTML=''; const base=((id-1)%5)+1; if(base===1) memory(g); if(base===2) reaction(g); if(base===3) pattern(g); if(base===4) focus(g); if(base===5) boss(g); save();}
+function memory(g){const base=['☾','✦','☁','◈','✧','☀','☂','♫','⚝','❖']; const pairs=Math.min(8,4+Math.floor(state.cycle/2)); const pick=base.slice(0,pairs); const symbols=[...pick,...pick].sort(()=>Math.random()-0.5); let open=[],done=0; g.innerHTML=`<div class="small">Find all pairs (${pairs} pairs).</div><div class="grid" id="mem" style="grid-template-columns:repeat(4,58px)"></div>`;const m=document.getElementById('mem');symbols.forEach(sym=>{const c=document.createElement('div');c.className='cell';c.dataset.sym=sym;c.onclick=()=>{if(c.classList.contains('open')||open.length===2) return;c.classList.add('open');c.textContent=sym;open.push(c);if(open.length===2){setTimeout(()=>{if(open[0].dataset.sym===open[1].dataset.sym){done+=2;open.forEach(x=>{x.style.visibility='hidden';});open=[];if(done===symbols.length) win('Memory mastered.');}else{open.forEach(x=>{x.classList.remove('open');x.textContent='';});open=[];fail('Wrong. Try again.');}},Math.max(260,450-state.cycle*15));}};m.appendChild(c);});}
+function reaction(g){const need=5+Math.min(6,state.cycle+1); let score=0,time=Math.max(12,18-Math.floor(state.cycle/2)) + (state.bonusTime||0); state.bonusTime=0; g.innerHTML=`<div class="small">Click ${need} light orbs in ${time} seconds.</div><div id="arena"></div><div class="small">Hits: <span id="sc">0</span>/${need} | Time: <span id="tm">${time}</span></div>`;const arena=document.getElementById('arena');const sc=document.getElementById('sc');const tm=document.getElementById('tm');function spawn(){arena.innerHTML='';const o=document.createElement('div');o.className='orb';const size=Math.max(24,36-Math.min(10,state.cycle));o.style.width=size+'px';o.style.height=size+'px';o.style.left=Math.random()*(arena.clientWidth-size)+'px';o.style.top=Math.random()*(arena.clientHeight-size)+'px';o.onclick=()=>{score++;sc.textContent=score;if(score>=need){clearInterval(t);arena.innerHTML='';win('Reflexes sharp.');} else spawn();};arena.appendChild(o);}spawn();const t=setInterval(()=>{time--;tm.textContent=time;if(time<=0){clearInterval(t);if(score<need){arena.innerHTML='';fail('Time is up. Try again.');}}},1000);} 
+function pattern(g){const seqLen=Math.min(7,3+state.cycle); const seq=Array.from({length:seqLen},()=>Math.floor(Math.random()*4)); let input=[];const colors=['#ff8ad8','#8ad7ff','#ffe28a','#9dffb0'];g.innerHTML=`<div class="small">Remember the sequence (${seqLen} steps) and repeat it.</div><div id="pat" style="display:flex;gap:10px;justify-content:center;margin:12px 0;flex-wrap:wrap"></div><button id="show">Show sequence</button>`;const pat=document.getElementById('pat');colors.forEach((c,i)=>{const b=document.createElement('div');b.style.width='60px';b.style.height='60px';b.style.borderRadius='14px';b.style.background=c;b.style.cursor='pointer';b.style.boxShadow='0 0 10px '+c;b.onclick=()=>{input.push(i);b.style.transform='scale(1.08)';setTimeout(()=>b.style.transform='scale(1)',120);if(input.length===seq.length){if(JSON.stringify(input)===JSON.stringify(seq)) win('Pattern recognized.'); else {input=[]; fail('Wrong order.');}}};pat.appendChild(b);});document.getElementById('show').onclick=async()=>{input=[];for(const i of seq){const el=pat.children[i];el.style.outline='4px solid white';await new Promise(r=>setTimeout(r,Math.max(220,420-state.cycle*15)));el.style.outline='none';await new Promise(r=>setTimeout(r,140));}};}
+function focus(g){const count=Math.min(14,6+state.cycle); const real=Math.floor(Math.random()*count);g.innerHTML=`<div class="small">One gate is real. The others are illusions (${count} gates).</div><div id="pick" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px"></div>`;const p=document.getElementById('pick');for(let i=0;i<count;i++){const b=document.createElement('button');b.textContent='Gate '+(i+1);b.onclick=()=>{if(i===real) win('Real gate found. Dream mastered!'); else fail('Illusion. Try again.');};p.appendChild(b);} }
+function boss(g){const a=2+state.cycle; const b=3+state.cycle*2; const c=1+state.cycle; const ans=a*b-c; let time=Math.max(12,20-state.cycle) + (state.bonusTime||0); state.bonusTime=0; g.innerHTML=`<div class="small">Boss Rune: Solve ${a} × ${b} − ${c} = ? (in ${time}s)</div><div style="display:flex;gap:8px;justify-content:center;margin-top:12px"><input id="ans" style="max-width:140px;padding:10px;border-radius:10px;border:1px solid #fff3;background:#0003;color:#fff" placeholder="answer"><button id="ok">Unlock</button></div><div class="small" id="bt">Time: ${time}</div>`; const tm=document.getElementById('bt'); const t=setInterval(()=>{time--; tm.textContent='Time: '+time; if(time<=0){clearInterval(t); fail('Boss door stayed closed.');}},1000); document.getElementById('ok').onclick=()=>{const v=Number(document.getElementById('ans').value); if(v===ans){clearInterval(t); win('Boss rune solved.');} else {fail('Wrong rune answer.');}};}
+
+// audio
+let audioCtx=null, master=null, musicOn=true, musicStarted=false, seqTimer=null;
+function startMusic(){ if(musicStarted) return; musicStarted=true; const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return; audioCtx=new AC(); master=audioCtx.createGain(); master.gain.value=0.18; master.connect(audioCtx.destination); const delay=audioCtx.createDelay(1.0); delay.delayTime.value=0.28; const fb=audioCtx.createGain(); fb.gain.value=0.35; delay.connect(fb); fb.connect(delay); const filter=audioCtx.createBiquadFilter(); filter.type='lowpass'; filter.frequency.value=1800; master.connect(filter); filter.connect(audioCtx.destination); filter.connect(delay); delay.connect(audioCtx.destination); const notes=[196,220,261.63,293.66,329.63,392,440,392,329.63,293.66]; let step=0; function pluck(freq, when, dur=0.5, vol=0.12){const o=audioCtx.createOscillator(); const g=audioCtx.createGain(); o.type='sine'; o.frequency.setValueAtTime(freq, when); g.gain.setValueAtTime(0.0001, when); g.gain.exponentialRampToValueAtTime(vol, when+0.02); g.gain.exponentialRampToValueAtTime(0.0001, when+dur); o.connect(g); g.connect(master); o.start(when); o.stop(when+dur+0.05); const o2=audioCtx.createOscillator(); const g2=audioCtx.createGain(); o2.type='triangle'; o2.frequency.setValueAtTime(freq*2, when); g2.gain.setValueAtTime(0.0001, when); g2.gain.exponentialRampToValueAtTime(vol*0.25, when+0.02); g2.gain.exponentialRampToValueAtTime(0.0001, when+dur*0.7); o2.connect(g2); g2.connect(master); o2.start(when); o2.stop(when+dur);} function drum(when){const o=audioCtx.createOscillator(); const g=audioCtx.createGain(); o.type='sine'; o.frequency.setValueAtTime(90, when); o.frequency.exponentialRampToValueAtTime(40, when+0.25); g.gain.setValueAtTime(0.0001, when); g.gain.exponentialRampToValueAtTime(0.25, when+0.01); g.gain.exponentialRampToValueAtTime(0.0001, when+0.35); o.connect(g); g.connect(master); o.start(when); o.stop(when+0.4);} function tick(){if(!audioCtx) return; const now=audioCtx.currentTime; const n=notes[step % notes.length]; pluck(n, now, 0.7, 0.10); if(step%4===0) pluck(n/2, now, 1.2, 0.08); if(step%2===0) drum(now); if(step%8===4) pluck(notes[(step+3)%notes.length]*1.5, now+0.1, 0.5, 0.04); step++; } tick(); seqTimer=setInterval(tick,650); }
+function toggleMusic(){ if(!musicStarted) startMusic(); musicOn=!musicOn; if(master) master.gain.value = musicOn ? 0.18 : 0.0001; document.getElementById('muteBtn').textContent = musicOn ? '🔊 Sound: ON' : '🔇 Sound: OFF'; if(audioCtx && audioCtx.state==='suspended' && musicOn) audioCtx.resume(); }
+['click','touchstart','keydown'].forEach(ev=>window.addEventListener(ev, ()=>{ if(!musicStarted) startMusic(); else if(audioCtx && audioCtx.state==='suspended') audioCtx.resume(); }, {once:false}));
+
+document.getElementById('muteBtn').onclick=toggleMusic;
+document.getElementById('saveBtn').onclick=save;
+document.getElementById('resetBtn').onclick=()=>{if(confirm('Reset all progress?')) resetGame();};
+for(let i=0;i<80;i++){const s=document.createElement('span');const size=1+Math.random()*3;s.style.width=size+'px';s.style.height=size+'px';s.style.left=Math.random()*100+'vw';s.style.top=(Math.random()*100)+'vh';s.style.animationDuration=(8+Math.random()*18)+'s';s.style.opacity=0.2+Math.random()*0.8;stars.appendChild(s);} 
+load(); hud('Ready'); renderList(); renderSide(); loadDoor(state.current||1); addLog('Welcome to Dreamworld.');
+</script>
+</body>
+</html>
