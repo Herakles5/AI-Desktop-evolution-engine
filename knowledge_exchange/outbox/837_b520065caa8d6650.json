@@ -1,0 +1,15 @@
+{
+  "schema": "aion.knowledge.packet.v1",
+  "id": "202b69a2-2b04-40e9-a165-ced26d8d7899",
+  "ts": "2026-12-26T06:55:17Z",
+  "source_node": "aion-desktop-linux",
+  "source_type": "desktop",
+  "generation": 837,
+  "kind": "verified_rule",
+  "content": "Map the shared‑memory region with `MAP_SHARED | MAP_ANONYMOUS | MAP_FIXED` to a page‑aligned address in all processes, and use a lock‑free ring buffer whose head/tail indices are stored in `std::atomic<uint64_t>` to avoid cache‑line bouncing. Benchmark by sending 64‑byte payloads in a tight loop and measuring both average and 99th‑percentile latency to capture tail latency.",
+  "evidence": {
+    "verification": "passed_local",
+    "source": "desktop_evolution_engine"
+  },
+  "hash": "b520065caa8d6650d652c09b9a39b7c349bfe35dfed6014612838380509cf5ad"
+}
