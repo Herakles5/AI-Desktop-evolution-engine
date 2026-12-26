@@ -1,15 +1,15 @@
 {
-  "timestamp": "2026-12-26 16:07:24",
-  "status": "OK",
+  "timestamp": "2026-12-26 16:08:49",
+  "status": "WARN",
   "metrics": {
     "cpu_count": 8,
     "load": [
-      7.51,
-      7.82,
-      7.79
+      8.07,
+      7.9,
+      7.82
     ],
-    "load_per_cpu": 0.94,
-    "cpu_temp_c": 78.0,
+    "load_per_cpu": 1.01,
+    "cpu_temp_c": 81.0,
     "temps": [
       {
         "source": "acpitz",
@@ -29,39 +29,39 @@
       {
         "source": "coretemp",
         "label": "Package id 0",
-        "celsius": 78.0
+        "celsius": 80.0
       },
       {
         "source": "coretemp",
         "label": "Core 0",
-        "celsius": 78.0
+        "celsius": 81.0
       },
       {
         "source": "coretemp",
         "label": "Core 1",
-        "celsius": 78.0
+        "celsius": 77.0
       },
       {
         "source": "coretemp",
         "label": "Core 2",
-        "celsius": 78.0
+        "celsius": 76.0
       },
       {
         "source": "coretemp",
         "label": "Core 3",
-        "celsius": 77.0
+        "celsius": 79.0
       }
     ],
     "fans": [
       {
         "source": "nouveau",
         "label": "fan1",
-        "rpm": 1714
+        "rpm": 1477
       }
     ],
     "mem_total_mb": 15860.5,
-    "mem_available_mb": 9390.0,
-    "mem_available_pct": 59.2,
+    "mem_available_mb": 9180.1,
+    "mem_available_pct": 57.9,
     "disk": {
       "mount": "/media/root/0EA84985A8496BF1",
       "used_pct": 84.7,
@@ -71,9 +71,9 @@
     "seismic": {
       "available": true,
       "source": "USGS M2.5+ 24h",
-      "fetched_epoch": 1798301019.9896314,
-      "updated": "2026-12-26 16:03:39",
-      "count": 42,
+      "fetched_epoch": 1798301324.5695548,
+      "updated": "2026-12-26 16:08:44",
+      "count": 41,
       "max_magnitude": 5.5,
       "latest": {
         "magnitude": 3.1,
@@ -93,5 +93,13 @@
     "hdd_used_alarm_pct": 94.0,
     "seismic_warn_mag": 6.0
   },
-  "alarms": []
+  "alarms": [
+    {
+      "level": "WARN",
+      "metric": "cpu_temp",
+      "value": 81.0,
+      "threshold": 80.0,
+      "message": "CPU-Temperatur 81°C (Warnung ab 80°C)"
+    }
+  ]
 }
