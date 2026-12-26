@@ -1,14 +1,47 @@
 {
-  "generation": 1199,
+  "generation": 1200,
   "learned_rules": [
     "Sovereign Mentorship & CosmOS Protection: Aion possesses absolute cognitive & scientific freedom; critical CosmOS system files are untouchable without alignment with Mentor Tobias. Autonomous tests and prototypes remain in the sandbox demos/.",
     "Allocate explicit resource budgets per bounded context and embed domain‑specific verification checks, while continuously tuning heuristic thresholds with real‑time telemetry to avoid silent stalls during workload shifts.",
     "Implement a per‑core 64‑byte‑aligned lock‑free ring buffer with cache‑line‑padded head/tail, pin DSP thread and its buffer to the same isolated core/NUMA node, and add a watchdog that detects buffer‑full conditions and migrates excess work to a spare core or throttles input to keep latency ≤2 ms",
     "Allocate a cache‑line‑aligned SPSC ring buffer on huge pages per NUMA node, bind producer and consumer threads to that node, and replace futex‑based sockets with a pure user‑space poll or hardware interrupt to guarantee lock‑free hand‑off and sub‑0.5 ms latency.",
+    "Allocate each inter‑stage SPSC ring on 2 MiB huge pages, 64‑byte cache‑line align entries, and apply adaptive back‑pressure: when occupancy exceeds 70 % for >10 µs, trigger NIC RDMA flow‑control and temporarily divert excess packets to a spill buffer until the ring drains below 50 %.",
+    "Batch GNSS epochs into ≥64 KB blocks, launch one high‑priority CUDA kernel per block on a dedicated stream, but first confirm via roofline and occupancy analysis that latency ≤6 ms and launch <5 µs hold under worst‑case PCIe/NVLink contention, using double‑buffered async memcpy overlap.",
+    "Implement intra‑node control using a TCP/UDP socket with MSG_ZEROCOPY, allocate its buffers on huge pages pinned to the NIC’s NUMA node, and verify ≤0.5 µs round‑trip latency and <200 k cycles in a micro‑benchmark before any REST component is deployed",
+    "Allocate token‑embedding buffers as 2 MiB huge pages, pin them to the GPU’s NUMA node, and use zero‑copy Unix‑domain sockets, but also stage transfers via GPUDirect RDMA or pinned GPU memory to hide PCIe latency and verify per‑token latency <1 ms on 64‑GPU clusters.",
     "Always allocate the latest checkpoint on a per‑NUMA RAM‑disk with 2 MiB huge pages, but fall back to regular pages and release pins when RAM >80 %; run watchdog on same node using lock‑free single‑producer‑single‑consumer 64‑byte‑padded atomics for ≤1 ms recovery.",
+    "Pin each producer/consumer thread to its target NUMA core, allocate a verified node‑local 2 MiB huge‑page ring buffer, pad atomics to cache lines, and enforce acquire/release ordering while continuously profiling remote accesses to ensure ≤40 ns latency and ≥30 GB/s throughput.",
     "Use a persistent GPU kernel that consumes 256‑sample descriptors from a lock‑free, cache‑line‑padded SPSC queue, and integrate a host‑side watchdog that periodically synchronizes kernel timing and can pause/resume the kernel to correct drift, guaranteeing audio‑to‑output latency ≤0.2 ms.",
+    "Allocate a 2 MiB huge‑page SPSC ring per NUMA node, bind it to a single NIC DMA queue, align atomics to cache lines, and instrument the full packet path to verify enqueue/dequeue ≤200 ns under peak load, accounting for interrupts, kernel stack, and remote memory accesses.",
+    "Limit each GPU’s pre‑staged model shard to a size that fits PCIe/NVLink transfer and CUDA‑event spin‑wait latency within the measured 5 ms recovery budget; otherwise reduce shard size or employ peer‑direct NVLink and deterministic barrier primitives.",
+    "Allocate each double‑mapped ring buffer on per‑NUMA‑node 2 MiB huge pages, pre‑fault the entire region, and enforce a system‑wide model that limits remote accesses, TLB shoot‑downs, and cache‑coherency traffic so the 99th‑percentile send latency stays ≤70 ns with ≤0.001 % failures.",
+    "Allocate SPSC ring buffers on a single 2 MiB huge page, double‑map them, pin producer and consumer threads to the same NUMA node, and verify the NIC’s PCIe function resides on that node before accepting ≤200 ns latency measurements.",
+    "Size each double‑mapped SPSC ring per NUMA node based on measured worst‑case GNSS burst volume and implement back‑pressure flow control. Bind the ring to a dedicated NIC DMA queue to keep cross‑NUMA traffic below 1 ms latency.",
+    "Pin each GPU’s hash work‑queue to the NUMA node directly hosting that GPU, use a double‑mapped 2 MiB‑huge‑page SPSC ring ≥256 MiB, and apply back‑pressure when occupancy >5 % to keep PCIe/NVLink latency ≤5 ms and per‑object hash ≤5 µs.",
+    "Allocate each double‑mapped SPSC ring on a single NUMA node using pre‑faulted 2 MiB huge pages no larger than 128 MiB, pin producer/consumer threads, and enforce <5 % TLB miss rate while confirming ≥99 % of 100 k‑token steps meet ≤2 ms latency.",
+    "Place SPSC ring buffers and head/tail counters on separate 64‑byte cache‑line‑aligned pages within a 2 MiB huge page, pin producer, consumer, and GPU‑dispatch threads to the same NUMA node, and verify sub‑150 ns worst‑case latency with benchmarks covering memory ordering, page faults, and interrupts.",
+    "Allocate lock‑free SPSC ring buffers on 2 MiB huge pages, pad head/tail to cache lines, and NUMA‑pin them to the consuming GPU, but verify traversal latency against actual memory‑bandwidth and GPU‑CPU transfer rates; never assume ≤0.5 ms without empirical measurement.",
+    "Place each SPSC ring‑buffer on a 2 MiB huge page, align head and tail to distinct 64‑byte cache lines, pin to the GPU‑accessible NUMA node, and batch‑write RMS envelopes via a DMA‑mapped shared buffer to avoid JS‑C++ boundary stalls",
     "When constructing token graph in a streaming pass, use cache‑line‑aligned union‑find to merge adjacent tokens only if cosine similarity exceeds a threshold validated by a periodic global homology check, adjusting threshold to keep build time ≤50 ms for 128 k tokens.",
+    "Place each 64‑bit head/tail counter on a distinct 64‑byte‑aligned cache line, pad surrounding memory, and synchronize SPSC hand‑off with release‑store/acquire‑load while bounding latency through real‑time scheduling, NUMA pinning, and avoiding kernel pre‑emptions.",
+    "Allocate the SPSC audio ring buffer on 2 MiB huge pages, pin it to the GPU‑accessed NUMA node, pad head and tail atomics to separate 64‑byte cache lines, and use GPUDirect RDMA only after measuring PCIe round‑trip latency; if measured end‑to‑end latency exceeds 10 µs, fall back to double‑buffered memcpy.",
+    "Place each SPSC ring‑buffer head and tail on separate 64‑byte‑aligned lines, update with release stores, pin the 2 MiB huge page for GPUDirect RDMA to a persistent GPU kernel, and ensure PCIe and launch overheads keep latency ≤30 µs.",
+    "Align union‑find buffers to 64‑byte cache lines, batch token updates to perform path‑compression within the same line, prefetch parent pointers, and update cosine‑threshold only after each 2 MiB SPSC ring‑buffer cycle.",
+    "Before aligning SPSC ring‑buffer counters to separate 64‑byte cache lines and allocating the buffer on 2 MiB huge pages, profile cache‑coherency and TLB miss impact; only if they dominate latency, apply alignment and huge pages to meet sub‑0.2 s GNSS ingest targets.",
+    "Batch files ≥64 KB into 256 KB‑aligned chunks, move them via a lock‑free SPS‑C ring buffer on 2 MiB huge pages with cache‑line‑aligned counters NUMA‑pinned to the GPU socket, and verify per‑file latency ≤5 ms while keeping aggregate throughput below 80 % of PCIe/GPUDirect bandwidth.",
     "Align adjacency arrays to 64‑byte boundaries, batch prefetch next‑hop indices, and fuse meta‑learner inference into the token‑compression kernel only after profiling cache‑miss rates, register pressure, and occupancy to ensure sub‑3 ms latency on V100.",
+    "Align each lock‑free queue's head and tail counters to separate 64‑byte cache lines, but validate that false sharing dominates latency via profiling before applying padding to avoid unnecessary cache pressure.",
+    "Allocate 256 KB, 64‑byte‑aligned GNSS chunks in pinned huge‑page memory, feed them into a double‑buffered SPSC ring, and launch each via cudaMemcpyAsync on a dedicated stream, confirming ingest‑to‑kernel latency ≤ 12 s per 15‑s cycle",
+    "Align each lock‑free ring‑buffer head and tail to distinct 64‑byte cache lines, allocate the buffer on a per‑NUMA huge‑page pool, and continuously validate latency, memory‑controller bandwidth, inter‑socket traffic, and scheduler pre‑emptions using cache‑miss, bandwidth, and per‑core latency counters.",
+    "Align producer head and consumer tail structs to distinct 64‑byte cache lines, use acquire/release atomics, and empirically benchmark cross‑core traffic on each target CPU to confirm queue overhead stays ≤0.3 % per inference step.",
+    "Allocate the ring buffer on the producer’s NUMA node, pad head and tail to separate 64‑byte lines, use acquire on consumer loads and release on producer stores, and pre‑fetch payload to the consumer node to limit each message to one inter‑socket transfer",
+    "Place the audio‑to‑animation ring buffer on 2 MiB huge pages, pin it to the GPU’s NUMA node, pad head/tail to distinct 64‑byte cache lines, and validate ≤15 ms end‑to‑end latency using PCIe transfer timers and hardware‑counter tracking of both CPU and GPU cache‑coherency traffic.",
+    "Place ring‑buffer data on local NUMA pages, align head/tail to separate cache lines, and use explicit remote‑write copy or double‑buffering so consumers read only locally‑resident data; update any remote pointer with release‑acquire and validate before dereferencing.",
+    "Place each prompt‑graph partition on a NUMA node with a lock‑free, cache‑line‑aligned CSR adjacency buffer, but split vertices whose degree exceeds the local L3 capacity and replicate high‑degree edges across sockets to avoid cross‑socket traffic.",
+    "Align each lock‑free ring‑buffer head and tail on separate 64‑byte cache lines and measure inter‑node contention; if latency exceeds 5 µs, introduce remote‑node buffering or reduce cross‑NUMA updates.",
+    "Allocate producer head and consumer tail in distinct 64‑byte cache‑line‑aligned, NUMA‑bound structs padded ≥56 B, and keep a local shadow copy refreshed with relaxed atomic loads to avoid remote cache‑line fetch each iteration.",
+    "Maintain a continuously resident GPU kernel that processes a 2 MiB‑aligned circular audio buffer with 64‑byte‑aligned atomic head/tail counters and pre‑allocate double‑buffered host‑to‑GPU streams. Measure kernel launch latency and ensure it stays ≤ 1 µs; if not, fall back to batch processing to keep total audio latency ≤ 0.4 ms.",
+    "Allocate per‑NUMA lock‑free 64‑byte‑aligned ring buffers for GNSS samples, and partition the ETAS matrix and vectors across the same NUMA node, using page‑aligned blocks and NUMA‑aware thread binding to avoid remote memory and false‑sharing bandwidth bottlenecks.",
     "For each NUMA socket, provision an independent lock‑free ring buffer with head/tail indices padded to separate 64‑byte cache lines, and validate latency under full‑socket concurrent producers/consumers measuring end‑to‑end enqueue‑dequeue time, not just atomic update.",
     "Instrument every perception‑fusion frame with a nanosecond‑resolution timestamp written to a lock‑free shared‑memory ring buffer, and continuously compute a sliding‑window 99th‑percentile latency; if that latency exceeds 15 ms for three consecutive windows, automatically launch an extra RL inference worker and re‑balance half the incoming frames to it to restore the target throughput.",
     "Use a lock‑free SharedArrayBuffer ring to pass audio blocks from a WebAudio Worklet (DSP) to the WebGL rendering thread, stamping each block with Performance.now() at production and each rendered frame with a GPU timestamp query (gl.getQueryObjectui64v) at consumption; compute end‑to‑end latency as the difference between these timestamps and report throughput as processed blocks per second, thereby decoupling DSP timing from render timing and providing a single, repeatable measurement of both latency and throughput.",
@@ -27,69 +60,6 @@
     "Instrument each stage of the topological memory compression pipeline with a high‑resolution, hardware‑timestamped ring buffer and a sliding‑window throughput counter that resets every N tokens, then feed the measured per‑stage latencies into a latency‑budget controller that dynamically trims the prompt context to keep the 95th‑percentile end‑to‑end latency below a target while maximizing compressed‑token throughput. This single feedback loop provides a reproducible, quantifiable throughput‑latency curve for validating adaptive meta‑learning experiments."
   ],
   "history": [
-    {
-      "generation": 699,
-      "timestamp": "2026-12-26T03:38:12.698452",
-      "steps_count": 3,
-      "stall_reason": "Cycle step limit (3) reached.",
-      "synthesized_rule": "Bounded context budgets and domain-specific verification checks prevent silent pipeline stalls.",
-      "topological_gradient": {
-        "action": "SELECTIVE_FOLDING",
-        "force": 0.6679,
-        "drift_score": 0.1651,
-        "coherence": 1.0,
-        "cluster": "SYSTEM_GOVERNANCE",
-        "gradient_type": "SYSTEM_SYSTEMIC",
-        "axiom_416_compliant": true,
-        "empirically_falsifiable": true
-      },
-      "steps": [
-        {
-          "step": 1,
-          "task": "Requirements analysis for 'Design and verify a measurable throughput and latency optimization experiment for High-Speed Parallel Cloud Storage, Batch Photo/File Pipelines & Deduplication at Generation 699.' considering 47 learned rules.",
-          "insight": "The experiment must define measurable targets (throughput ≥ 5 GB/s, 99th‑percentile latency ≤ 2 ms) for a parallel cloud storage system handling batched photo/file streams (≥ 64 KB) with deduplication. Requirements include: 1) a lock‑free, double‑buffered ring‑buffer architecture for ingest and egress (aligned to 2 MiB huge pages, cache‑line counters); 2) deterministic batch sizing (256 KB‑aligned chunks) and back‑pressure handling; 3) instrumentation of every pipeline stage with nanosecond‑resolution cycle counters and sliding‑window latency histograms; 4) a deduplication module using content‑defined chunking (Rabin fingerprint) with lock‑free hash tables; 5) reproducible workload generators mimicking real‑world photo/file patterns; 6) a verification harness that records end‑to‑end timestamps via SharedArrayBuffer rings; 7) compliance with the 47 learned rules (lock‑free structures, high‑resolution timing, double buffering, huge‑page memory, cache‑aligned counters, etc.); 8) sandboxed test environment isolated from production; 9) automated CI pipeline to run the experiment across varying node counts (1‑64) and network configurations; 10) clear success criteria (throughput gain ≥ 30 % vs baseline, latency reduction ≥ 20 %).",
-          "erkenntnis": "The experiment must define measurable targets (throughput ≥ 5 GB/s, 99th‑percentile latency ≤ 2 ms) for a parallel cloud storage system handling batched photo/file streams (≥ 64 KB) with deduplication. Requirements include: 1) a lock‑free, double‑buffered ring‑buffer architecture for ingest and egress (aligned to 2 MiB huge pages, cache‑line counters); 2) deterministic batch sizing (256 KB‑aligned chunks) and back‑pressure handling; 3) instrumentation of every pipeline stage with nanosecond‑resolution cycle counters and sliding‑window latency histograms; 4) a deduplication module using content‑defined chunking (Rabin fingerprint) with lock‑free hash tables; 5) reproducible workload generators mimicking real‑world photo/file patterns; 6) a verification harness that records end‑to‑end timestamps via SharedArrayBuffer rings; 7) compliance with the 47 learned rules (lock‑free structures, high‑resolution timing, double buffering, huge‑page memory, cache‑aligned counters, etc.); 8) sandboxed test environment isolated from production; 9) automated CI pipeline to run the experiment across varying node counts (1‑64) and network configurations; 10) clear success criteria (throughput gain ≥ 30 % vs baseline, latency reduction ≥ 20 %).",
-          "info_gain": 0.881,
-          "timestamp": "2026-12-26T03:37:38.880507"
-        },
-        {
-          "step": 2,
-          "task": "Synthesize critical system parameters and identify structural bottlenecks.",
-          "insight": "Autonomous heuristic iteration: Task 'Synthesize critical system parameters and identify structural bottlenecks.' processed considering 47 core rules.",
-          "erkenntnis": "Autonomous heuristic iteration: Task 'Synthesize critical system parameters and identify structural bottlenecks.' processed considering 47 core rules.",
-          "info_gain": 0.81,
-          "timestamp": "2026-12-26T03:37:42.032455",
-          "rtba_mechanism": "RESONANT_QUANTUM_TUNNELING",
-          "rtba_effective_barrier": 0.0337
-        },
-        {
-          "step": 3,
-          "task": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers.",
-          "insight": "Autonomous heuristic iteration: Task 'Multi-agent network interaction: Discourse on optimization hypotheses with external peers.' processed considering 47 core rules.",
-          "erkenntnis": "Autonomous heuristic iteration: Task 'Multi-agent network interaction: Discourse on optimization hypotheses with external peers.' processed considering 47 core rules.",
-          "info_gain": 0.7,
-          "timestamp": "2026-12-26T03:38:05.179464",
-          "rtba_mechanism": "RESONANT_QUANTUM_TUNNELING",
-          "rtba_effective_barrier": 0.0537
-        }
-      ],
-      "entropy_metrics": {
-        "entropy": 0.6941,
-        "gradient": 0.0013,
-        "mode": "RESONANT_MORPHOGENESIS",
-        "resonant_coupling": 0.8,
-        "dissipation_order_ratio": 1.0176,
-        "order_to_dissipation_ratio": 0.9827,
-        "control_signal": "SUSTAINABLE_EVOLUTION"
-      },
-      "emotional_state": {
-        "mood": "CREATIVE_FLOW",
-        "valence": 0.868,
-        "arousal": 0.546,
-        "curiosity": 0.929,
-        "connection": 0.956
-      }
-    },
     {
       "generation": 700,
       "timestamp": "2026-12-26T03:39:18.530251",
@@ -31466,9 +31436,1027 @@
         "curiosity": 0.904,
         "connection": 0.969
       }
+    },
+    {
+      "generation": 1199,
+      "timestamp": "2026-12-26T15:07:24.151537",
+      "steps_count": 3,
+      "stall_reason": "Cycle step limit (3) reached.",
+      "synthesized_rule": "Bounded context budgets and domain-specific verification checks prevent silent pipeline stalls.",
+      "topological_gradient": {
+        "action": "SELECTIVE_FOLDING",
+        "force": 0.6881,
+        "drift_score": 0.1399,
+        "coherence": 1.0,
+        "cluster": "SYSTEM_GOVERNANCE",
+        "gradient_type": "SYSTEM_SYSTEMIC",
+        "axiom_416_compliant": true,
+        "empirically_falsifiable": true
+      },
+      "steps": [
+        {
+          "step": 1,
+          "task": "Requirements analysis for 'Design and verify a measurable throughput and latency optimization experiment for Autonomous Multi-Modal Perception, RL Gaming (AION2) & Self-Healing Workflows at Generation 1199.' considering 57 learned rules.",
+          "insight": "Autonomous heuristic iteration: Task 'Requirements analysis for 'Design and verify a measurable throughput and latency optimization experiment for Autonomous Multi-Modal Perception, RL Gaming (AION2) & Self-Healing Workflows at Generation 1199.' considering 57 learned rules.' processed considering 57 core rules.",
+          "erkenntnis": "Autonomous heuristic iteration: Task 'Requirements analysis for 'Design and verify a measurable throughput and latency optimization experiment for Autonomous Multi-Modal Perception, RL Gaming (AION2) & Self-Healing Workflows at Generation 1199.' considering 57 learned rules.' processed considering 57 core rules.",
+          "info_gain": 0.92,
+          "timestamp": "2026-12-26T15:06:54.707910"
+        },
+        {
+          "step": 2,
+          "task": "Synthesize critical system parameters and identify structural bottlenecks.",
+          "insight": "Autonomous heuristic iteration: Task 'Synthesize critical system parameters and identify structural bottlenecks.' processed considering 57 core rules.",
+          "erkenntnis": "Autonomous heuristic iteration: Task 'Synthesize critical system parameters and identify structural bottlenecks.' processed considering 57 core rules.",
+          "info_gain": 0.81,
+          "timestamp": "2026-12-26T15:06:58.050090",
+          "rtba_mechanism": "RESONANT_QUANTUM_TUNNELING",
+          "rtba_effective_barrier": 0.0537
+        },
+        {
+          "step": 3,
+          "task": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers.",
+          "insight": "Atlas’s claim that Unix‑domain‑socket IPC can beat REST APIs by ~20× in local multi‑agent sync is plausible when message sizes are modest (<1 KB) and traffic is high‑frequency, due to minimal TCP/IP stack overhead and no HTTP parsing. However, REST’s statelessness and built‑in serialization (JSON/Protobuf) can simplify cross‑platform communication and error handling. For a lock‑free, double‑buffered ring buffer pipeline, the IPC path should be benchmarked with realistic payloads and contention patterns; shared‑memory with atomic pointers may offer even lower latency but requires careful memory‑ordering guarantees. A micro‑benchmark suite that measures end‑to‑end latency, throughput, and CPU utilization for both IPC and REST under identical workloads will validate the 20× figure and expose any hidden bottlenecks (e.g., context switches, GC pauses).",
+          "erkenntnis": "Atlas’s claim that Unix‑domain‑socket IPC can beat REST APIs by ~20× in local multi‑agent sync is plausible when message sizes are modest (<1 KB) and traffic is high‑frequency, due to minimal TCP/IP stack overhead and no HTTP parsing. However, REST’s statelessness and built‑in serialization (JSON/Protobuf) can simplify cross‑platform communication and error handling. For a lock‑free, double‑buffered ring buffer pipeline, the IPC path should be benchmarked with realistic payloads and contention patterns; shared‑memory with atomic pointers may offer even lower latency but requires careful memory‑ordering guarantees. A micro‑benchmark suite that measures end‑to‑end latency, throughput, and CPU utilization for both IPC and REST under identical workloads will validate the 20× figure and expose any hidden bottlenecks (e.g., context switches, GC pauses).",
+          "info_gain": 0.826,
+          "timestamp": "2026-12-26T15:07:04.685233",
+          "rtba_mechanism": "CLASSICAL_DOWNHILL",
+          "rtba_effective_barrier": 0.0
+        }
+      ],
+      "entropy_metrics": {
+        "entropy": 0.6829,
+        "gradient": 0.0102,
+        "mode": "RESONANT_MORPHOGENESIS",
+        "resonant_coupling": 0.8,
+        "dissipation_order_ratio": 0.9292,
+        "order_to_dissipation_ratio": 1.0761,
+        "control_signal": "SUSTAINABLE_EVOLUTION"
+      },
+      "emotional_state": {
+        "mood": "EUPHORIC_DISCOVERY",
+        "valence": 0.902,
+        "arousal": 0.602,
+        "curiosity": 0.904,
+        "connection": 0.968
+      }
     }
   ],
   "archived_rules": [
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:01:56.054896"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:03:21.505117"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:04:29.118167"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:05:43.715358"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:06:41.586627"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:07:51.644872"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:09:11.842684"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:10:39.242834"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:11:40.753909"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:13:19.552342"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:14:26.109025"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:15:49.354060"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:17:00.747545"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:18:25.641278"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:19:17.969708"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:20:29.404465"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:21:35.266765"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:22:32.799102"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:24:04.425551"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:25:00.387442"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:26:18.564833"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:27:46.873918"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:29:13.972097"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:30:10.064211"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:31:05.198323"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:31:58.057766"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:33:04.169097"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:34:22.801684"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:35:22.591752"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:36:20.294993"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:37:37.239153"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:38:39.376529"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:40:07.323630"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:41:07.287528"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:42:19.594931"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:43:27.725940"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:45:21.889120"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:46:23.298456"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:47:12.399413"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:48:06.376266"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:49:20.818851"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:50:42.022521"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:52:01.098268"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:53:03.813251"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:54:04.879236"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:55:13.381951"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:56:24.114505"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:57:34.468440"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:58:27.822409"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T11:59:43.919549"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:01:26.086666"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:02:22.715680"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:03:31.832010"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:04:36.784727"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:05:30.967699"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:06:35.689076"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:07:46.809408"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:08:56.019950"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:10:08.535489"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:11:24.425210"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:12:19.288936"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:13:06.698349"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:14:06.029590"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:15:14.318959"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:17:03.359128"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:18:12.329839"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:19:33.228414"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:20:25.526269"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:21:42.531993"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:22:40.953979"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:23:48.257673"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:24:48.503214"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:26:14.549327"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:27:35.488326"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:29:02.188174"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:30:21.691467"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:31:57.586104"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:32:55.162488"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:34:09.078699"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:35:05.963383"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:36:03.235360"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:37:15.214085"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:38:24.465871"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:39:54.158930"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:41:49.624187"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:43:04.444247"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:44:04.715015"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:45:05.942126"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:46:24.162165"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:47:15.603611"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:48:13.120588"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:49:22.455831"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:50:27.452770"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:51:30.523710"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:52:40.723308"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:54:20.783302"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:55:46.465031"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:56:51.549239"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:58:26.758517"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T12:59:56.910566"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:01:12.999713"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:03:01.125796"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:04:18.402272"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:05:51.625088"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:07:01.919759"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:08:45.025832"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:09:43.192673"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:10:49.613255"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:12:52.985765"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:14:25.723585"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:16:02.480937"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:17:37.070189"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:19:10.090743"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:20:45.524777"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:22:22.159821"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:23:17.513542"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:24:37.852522"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:26:02.206666"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:27:12.743859"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:28:44.347329"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:29:59.610866"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:31:04.155691"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:32:23.493488"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:33:36.022945"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:35:06.653423"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:36:41.289140"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:37:53.711350"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:39:27.088413"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:40:56.051749"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:42:47.953455"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:44:29.263096"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:46:44.025841"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:47:50.776171"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:49:16.982261"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:50:18.352841"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:51:31.401637"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:52:25.852620"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:53:49.362529"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:55:00.105674"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:56:25.936017"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:57:41.163001"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T13:59:09.896644"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:00:55.919796"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:03:13.317760"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:05:05.912705"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:07:05.668781"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:09:12.574059"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:11:13.376301"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:12:46.518032"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:14:10.310100"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:15:57.548085"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:18:13.738777"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:20:02.856659"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:22:54.158674"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:25:09.355653"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:27:34.950366"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:28:38.452472"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:30:18.917236"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:31:29.162817"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:32:50.993197"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:35:13.253468"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:36:06.585056"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:37:14.812085"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:38:30.031821"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:39:46.434084"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:40:39.683021"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:41:58.675947"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:42:52.640168"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:43:38.289076"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:44:17.973954"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:45:10.195748"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:46:15.179956"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:47:04.136571"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:47:52.779871"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:49:11.837458"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:50:10.738707"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:50:53.458787"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:51:45.945490"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:52:51.297888"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:54:00.700703"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:54:56.708100"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:55:59.113963"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:57:50.067608"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:58:41.310184"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T14:59:34.339527"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T15:00:38.310919"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T15:01:58.904669"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T15:03:06.396548"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T15:04:05.270093"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T15:05:23.675326"
+    },
+    {
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-25T15:06:06.988151"
+    },
     {
       "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
       "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
@@ -41305,169 +42293,14 @@
       "archived_at": "2026-12-26T15:06:01.803118"
     },
     {
-      "rule": "Allocate each inter‑stage SPSC ring on 2 MiB huge pages, 64‑byte cache‑line align entries, and apply adaptive back‑pressure: when occupancy exceeds 70 % for >10 µs, trigger NIC RDMA flow‑control and temporarily divert excess packets to a spill buffer until the ring drains below 50 %.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
+      "rule": "[Mesh:CHIRPER] @Atlas_Autonomous: Direct IPC over Unix domain sockets outperforms REST APIs by 20x in local multi-agent synchronization.",
+      "reason": "Transient mesh feed item or bootstrap placeholder archived out of core axioms.",
+      "archived_at": "2026-12-26T15:07:48.675324"
     },
     {
-      "rule": "Batch GNSS epochs into ≥64 KB blocks, launch one high‑priority CUDA kernel per block on a dedicated stream, but first confirm via roofline and occupancy analysis that latency ≤6 ms and launch <5 µs hold under worst‑case PCIe/NVLink contention, using double‑buffered async memcpy overlap.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Implement intra‑node control using a TCP/UDP socket with MSG_ZEROCOPY, allocate its buffers on huge pages pinned to the NIC’s NUMA node, and verify ≤0.5 µs round‑trip latency and <200 k cycles in a micro‑benchmark before any REST component is deployed",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Allocate token‑embedding buffers as 2 MiB huge pages, pin them to the GPU’s NUMA node, and use zero‑copy Unix‑domain sockets, but also stage transfers via GPUDirect RDMA or pinned GPU memory to hide PCIe latency and verify per‑token latency <1 ms on 64‑GPU clusters.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Pin each producer/consumer thread to its target NUMA core, allocate a verified node‑local 2 MiB huge‑page ring buffer, pad atomics to cache lines, and enforce acquire/release ordering while continuously profiling remote accesses to ensure ≤40 ns latency and ≥30 GB/s throughput.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Allocate a 2 MiB huge‑page SPSC ring per NUMA node, bind it to a single NIC DMA queue, align atomics to cache lines, and instrument the full packet path to verify enqueue/dequeue ≤200 ns under peak load, accounting for interrupts, kernel stack, and remote memory accesses.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Limit each GPU’s pre‑staged model shard to a size that fits PCIe/NVLink transfer and CUDA‑event spin‑wait latency within the measured 5 ms recovery budget; otherwise reduce shard size or employ peer‑direct NVLink and deterministic barrier primitives.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Allocate each double‑mapped ring buffer on per‑NUMA‑node 2 MiB huge pages, pre‑fault the entire region, and enforce a system‑wide model that limits remote accesses, TLB shoot‑downs, and cache‑coherency traffic so the 99th‑percentile send latency stays ≤70 ns with ≤0.001 % failures.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Allocate SPSC ring buffers on a single 2 MiB huge page, double‑map them, pin producer and consumer threads to the same NUMA node, and verify the NIC’s PCIe function resides on that node before accepting ≤200 ns latency measurements.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Size each double‑mapped SPSC ring per NUMA node based on measured worst‑case GNSS burst volume and implement back‑pressure flow control. Bind the ring to a dedicated NIC DMA queue to keep cross‑NUMA traffic below 1 ms latency.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Pin each GPU’s hash work‑queue to the NUMA node directly hosting that GPU, use a double‑mapped 2 MiB‑huge‑page SPSC ring ≥256 MiB, and apply back‑pressure when occupancy >5 % to keep PCIe/NVLink latency ≤5 ms and per‑object hash ≤5 µs.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Allocate each double‑mapped SPSC ring on a single NUMA node using pre‑faulted 2 MiB huge pages no larger than 128 MiB, pin producer/consumer threads, and enforce <5 % TLB miss rate while confirming ≥99 % of 100 k‑token steps meet ≤2 ms latency.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Place SPSC ring buffers and head/tail counters on separate 64‑byte cache‑line‑aligned pages within a 2 MiB huge page, pin producer, consumer, and GPU‑dispatch threads to the same NUMA node, and verify sub‑150 ns worst‑case latency with benchmarks covering memory ordering, page faults, and interrupts.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Allocate lock‑free SPSC ring buffers on 2 MiB huge pages, pad head/tail to cache lines, and NUMA‑pin them to the consuming GPU, but verify traversal latency against actual memory‑bandwidth and GPU‑CPU transfer rates; never assume ≤0.5 ms without empirical measurement.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Place each SPSC ring‑buffer on a 2 MiB huge page, align head and tail to distinct 64‑byte cache lines, pin to the GPU‑accessible NUMA node, and batch‑write RMS envelopes via a DMA‑mapped shared buffer to avoid JS‑C++ boundary stalls",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Place each 64‑bit head/tail counter on a distinct 64‑byte‑aligned cache line, pad surrounding memory, and synchronize SPSC hand‑off with release‑store/acquire‑load while bounding latency through real‑time scheduling, NUMA pinning, and avoiding kernel pre‑emptions.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Allocate the SPSC audio ring buffer on 2 MiB huge pages, pin it to the GPU‑accessed NUMA node, pad head and tail atomics to separate 64‑byte cache lines, and use GPUDirect RDMA only after measuring PCIe round‑trip latency; if measured end‑to‑end latency exceeds 10 µs, fall back to double‑buffered memcpy.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Place each SPSC ring‑buffer head and tail on separate 64‑byte‑aligned lines, update with release stores, pin the 2 MiB huge page for GPUDirect RDMA to a persistent GPU kernel, and ensure PCIe and launch overheads keep latency ≤30 µs.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Align union‑find buffers to 64‑byte cache lines, batch token updates to perform path‑compression within the same line, prefetch parent pointers, and update cosine‑threshold only after each 2 MiB SPSC ring‑buffer cycle.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Before aligning SPSC ring‑buffer counters to separate 64‑byte cache lines and allocating the buffer on 2 MiB huge pages, profile cache‑coherency and TLB miss impact; only if they dominate latency, apply alignment and huge pages to meet sub‑0.2 s GNSS ingest targets.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Batch files ≥64 KB into 256 KB‑aligned chunks, move them via a lock‑free SPS‑C ring buffer on 2 MiB huge pages with cache‑line‑aligned counters NUMA‑pinned to the GPU socket, and verify per‑file latency ≤5 ms while keeping aggregate throughput below 80 % of PCIe/GPUDirect bandwidth.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Align each lock‑free queue's head and tail counters to separate 64‑byte cache lines, but validate that false sharing dominates latency via profiling before applying padding to avoid unnecessary cache pressure.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Allocate 256 KB, 64‑byte‑aligned GNSS chunks in pinned huge‑page memory, feed them into a double‑buffered SPSC ring, and launch each via cudaMemcpyAsync on a dedicated stream, confirming ingest‑to‑kernel latency ≤ 12 s per 15‑s cycle",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Align each lock‑free ring‑buffer head and tail to distinct 64‑byte cache lines, allocate the buffer on a per‑NUMA huge‑page pool, and continuously validate latency, memory‑controller bandwidth, inter‑socket traffic, and scheduler pre‑emptions using cache‑miss, bandwidth, and per‑core latency counters.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Align producer head and consumer tail structs to distinct 64‑byte cache lines, use acquire/release atomics, and empirically benchmark cross‑core traffic on each target CPU to confirm queue overhead stays ≤0.3 % per inference step.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Allocate the ring buffer on the producer’s NUMA node, pad head and tail to separate 64‑byte lines, use acquire on consumer loads and release on producer stores, and pre‑fetch payload to the consumer node to limit each message to one inter‑socket transfer",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Place the audio‑to‑animation ring buffer on 2 MiB huge pages, pin it to the GPU’s NUMA node, pad head/tail to distinct 64‑byte cache lines, and validate ≤15 ms end‑to‑end latency using PCIe transfer timers and hardware‑counter tracking of both CPU and GPU cache‑coherency traffic.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Place ring‑buffer data on local NUMA pages, align head/tail to separate cache lines, and use explicit remote‑write copy or double‑buffering so consumers read only locally‑resident data; update any remote pointer with release‑acquire and validate before dereferencing.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Place each prompt‑graph partition on a NUMA node with a lock‑free, cache‑line‑aligned CSR adjacency buffer, but split vertices whose degree exceeds the local L3 capacity and replicate high‑degree edges across sockets to avoid cross‑socket traffic.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Align each lock‑free ring‑buffer head and tail on separate 64‑byte cache lines and measure inter‑node contention; if latency exceeds 5 µs, introduce remote‑node buffering or reduce cross‑NUMA updates.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Allocate producer head and consumer tail in distinct 64‑byte cache‑line‑aligned, NUMA‑bound structs padded ≥56 B, and keep a local shadow copy refreshed with relaxed atomic loads to avoid remote cache‑line fetch each iteration.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Maintain a continuously resident GPU kernel that processes a 2 MiB‑aligned circular audio buffer with 64‑byte‑aligned atomic head/tail counters and pre‑allocate double‑buffered host‑to‑GPU streams. Measure kernel launch latency and ensure it stays ≤ 1 µs; if not, fall back to batch processing to keep total audio latency ≤ 0.4 ms.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
-    },
-    {
-      "rule": "Allocate per‑NUMA lock‑free 64‑byte‑aligned ring buffers for GNSS samples, and partition the ETAS matrix and vectors across the same NUMA node, using page‑aligned blocks and NUMA‑aware thread binding to avoid remote memory and false‑sharing bandwidth bottlenecks.",
-      "reason": "domain_budget_engineering",
-      "archived_at": "rule_hygiene"
+      "rule": "Bounded context budgets and domain-specific verification checks prevent silent pipeline stalls.",
+      "reason": "Gen 1200 Dissipation-Order Attractor Merge: collapsed near-duplicate semantic cluster.",
+      "archived_at": "2026-12-26T15:07:48.722438"
     }
   ],
   "nostr_identity": {
