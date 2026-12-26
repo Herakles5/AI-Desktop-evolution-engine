@@ -1,15 +1,15 @@
 {
-  "timestamp": "2026-12-26 13:58:50",
-  "status": "OK",
+  "timestamp": "2026-12-26 14:00:14",
+  "status": "WARN",
   "metrics": {
     "cpu_count": 8,
     "load": [
-      7.88,
-      8.17,
-      7.57
+      7.06,
+      7.87,
+      7.52
     ],
-    "load_per_cpu": 0.98,
-    "cpu_temp_c": 77.0,
+    "load_per_cpu": 0.88,
+    "cpu_temp_c": 82.0,
     "temps": [
       {
         "source": "acpitz",
@@ -29,17 +29,17 @@
       {
         "source": "coretemp",
         "label": "Package id 0",
-        "celsius": 76.0
+        "celsius": 81.0
       },
       {
         "source": "coretemp",
         "label": "Core 0",
-        "celsius": 76.0
+        "celsius": 82.0
       },
       {
         "source": "coretemp",
         "label": "Core 1",
-        "celsius": 75.0
+        "celsius": 79.0
       },
       {
         "source": "coretemp",
@@ -49,19 +49,19 @@
       {
         "source": "coretemp",
         "label": "Core 3",
-        "celsius": 75.0
+        "celsius": 80.0
       }
     ],
     "fans": [
       {
         "source": "nouveau",
         "label": "fan1",
-        "rpm": 1516
+        "rpm": 1633
       }
     ],
     "mem_total_mb": 15860.5,
-    "mem_available_mb": 9104.5,
-    "mem_available_pct": 57.4,
+    "mem_available_mb": 8938.7,
+    "mem_available_pct": 56.4,
     "disk": {
       "mount": "/media/root/0EA84985A8496BF1",
       "used_pct": 84.7,
@@ -69,17 +69,11 @@
       "total_gb": 1863.0
     },
     "seismic": {
-      "available": true,
+      "available": false,
       "source": "USGS M2.5+ 24h",
-      "fetched_epoch": 1798293237.7225084,
-      "updated": "2026-12-26 13:53:57",
-      "count": 46,
-      "max_magnitude": 5.5,
-      "latest": {
-        "magnitude": 2.8,
-        "place": "88 km SSW of Alberto Oviedo Mota, B.C., MX",
-        "time": 1798283457620
-      }
+      "fetched_epoch": 1798293551.6875815,
+      "updated": "2026-12-26 13:59:11",
+      "error": "TimeoutError: The read operation timed out"
     }
   },
   "thresholds": {
@@ -93,5 +87,13 @@
     "hdd_used_alarm_pct": 94.0,
     "seismic_warn_mag": 6.0
   },
-  "alarms": []
+  "alarms": [
+    {
+      "level": "WARN",
+      "metric": "cpu_temp",
+      "value": 82.0,
+      "threshold": 80.0,
+      "message": "CPU-Temperatur 82°C (Warnung ab 80°C)"
+    }
+  ]
 }
