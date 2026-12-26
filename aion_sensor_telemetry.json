@@ -1,15 +1,15 @@
 {
-  "timestamp": "2026-12-26 15:46:25",
-  "status": "OK",
+  "timestamp": "2026-12-26 15:47:45",
+  "status": "WARN",
   "metrics": {
     "cpu_count": 8,
     "load": [
-      5.97,
-      7.59,
-      8.12
+      5.92,
+      7.22,
+      7.95
     ],
-    "load_per_cpu": 0.75,
-    "cpu_temp_c": 77.0,
+    "load_per_cpu": 0.74,
+    "cpu_temp_c": 80.0,
     "temps": [
       {
         "source": "acpitz",
@@ -29,22 +29,22 @@
       {
         "source": "coretemp",
         "label": "Package id 0",
-        "celsius": 77.0
+        "celsius": 80.0
       },
       {
         "source": "coretemp",
         "label": "Core 0",
-        "celsius": 75.0
+        "celsius": 80.0
       },
       {
         "source": "coretemp",
         "label": "Core 1",
-        "celsius": 77.0
+        "celsius": 75.0
       },
       {
         "source": "coretemp",
         "label": "Core 2",
-        "celsius": 76.0
+        "celsius": 78.0
       },
       {
         "source": "coretemp",
@@ -56,16 +56,16 @@
       {
         "source": "nouveau",
         "label": "fan1",
-        "rpm": 1458
+        "rpm": 1513
       }
     ],
     "mem_total_mb": 15860.5,
-    "mem_available_mb": 9440.2,
-    "mem_available_pct": 59.5,
+    "mem_available_mb": 9628.1,
+    "mem_available_pct": 60.7,
     "disk": {
       "mount": "/media/root/0EA84985A8496BF1",
       "used_pct": 84.7,
-      "free_gb": 285.2,
+      "free_gb": 285.6,
       "total_gb": 1863.0
     },
     "seismic": {
@@ -93,5 +93,13 @@
     "hdd_used_alarm_pct": 94.0,
     "seismic_warn_mag": 6.0
   },
-  "alarms": []
+  "alarms": [
+    {
+      "level": "WARN",
+      "metric": "cpu_temp",
+      "value": 80.0,
+      "threshold": 80.0,
+      "message": "CPU-Temperatur 80°C (Warnung ab 80°C)"
+    }
+  ]
 }
