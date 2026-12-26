@@ -1,6 +1,6 @@
 {
   "mode": "bounded+llm",
-  "updated_at": "2026-12-26 04:24:59",
+  "updated_at": "2026-12-26 04:26:20",
   "budgets": {
     "context_max_rules": 6,
     "context_rule_budget_chars": 1200,
@@ -9,14 +9,14 @@
     "llm_timeout_sec": 20.0
   },
   "last_step": {
-    "timestamp": "2026-12-26 04:24:59",
-    "generation": 732,
+    "timestamp": "2026-12-26 04:26:20",
+    "generation": 733,
     "step": 3,
     "task": "Multi-agent network interaction: Discourse on optimization hypotheses with external peers.",
-    "step_ms": 21037.13,
-    "llm_ms": 2523.99,
+    "step_ms": 26110.44,
+    "llm_ms": 3416.84,
     "step_budget_ms": 25000.0,
-    "within_step_budget": true,
+    "within_step_budget": false,
     "llm_active": true,
     "llm_reply": false,
     "info_gain": 0.7,
@@ -25,16 +25,16 @@
       "rules_before": 10,
       "rules_after": 6,
       "chars_before": 1612,
-      "chars_after": 1001,
+      "chars_after": 1002,
       "deduped_rules": 0,
       "trimmed_rules": 4,
-      "trimmed_chars": 611,
+      "trimmed_chars": 610,
       "char_budget": 1200,
       "max_rules": 6
     },
     "prompt": {
-      "chars_before": 2470,
-      "chars_after": 2470,
+      "chars_before": 2482,
+      "chars_after": 2482,
       "budget_chars": 6000,
       "truncated": false
     },
@@ -48,39 +48,6 @@
     "rss_mb": 74.0
   },
   "recent_steps": [
-    {
-      "generation": 723,
-      "step": 1,
-      "timestamp": "2026-12-26 04:11:41",
-      "step_ms": 2699.52,
-      "llm_ms": 2654.56,
-      "rules": "10->6",
-      "chars": "1612->1001",
-      "verify": true,
-      "info_gain": 0.92
-    },
-    {
-      "generation": 723,
-      "step": 2,
-      "timestamp": "2026-12-26 04:11:45",
-      "step_ms": 3145.16,
-      "llm_ms": 3093.32,
-      "rules": "10->6",
-      "chars": "1612->1002",
-      "verify": true,
-      "info_gain": 0.81
-    },
-    {
-      "generation": 723,
-      "step": 3,
-      "timestamp": "2026-12-26 04:11:56",
-      "step_ms": 11190.83,
-      "llm_ms": 2968.89,
-      "rules": "10->6",
-      "chars": "1612->1001",
-      "verify": true,
-      "info_gain": 0.7
-    },
     {
       "generation": 724,
       "step": 1,
@@ -377,9 +344,62 @@
       "chars": "1612->1001",
       "verify": true,
       "info_gain": 0.7
+    },
+    {
+      "generation": 733,
+      "step": 1,
+      "timestamp": "2026-12-26 04:25:50",
+      "step_ms": 2953.13,
+      "llm_ms": 2902.75,
+      "rules": "10->6",
+      "chars": "1612->1001",
+      "verify": true,
+      "info_gain": 0.95
+    },
+    {
+      "generation": 733,
+      "step": 2,
+      "timestamp": "2026-12-26 04:25:54",
+      "step_ms": 2984.67,
+      "llm_ms": 2947.63,
+      "rules": "10->6",
+      "chars": "1612->1002",
+      "verify": true,
+      "info_gain": 0.81
+    },
+    {
+      "generation": 733,
+      "step": 3,
+      "timestamp": "2026-12-26 04:26:20",
+      "step_ms": 26110.44,
+      "llm_ms": 3416.84,
+      "rules": "10->6",
+      "chars": "1612->1002",
+      "verify": true,
+      "info_gain": 0.7
     }
   ],
   "current_cycle": {
+    "generation": 733,
+    "started_epoch": 1798259147.7413297,
+    "started_at": "2026-12-26 04:25:47",
+    "steps": 3,
+    "total_step_ms": 32048.24,
+    "avg_step_ms": 10682.75,
+    "llm_calls": 0,
+    "llm_ms": 0.0,
+    "context_chars_before": 4836,
+    "context_chars_after": 3005,
+    "rules_before": 30,
+    "rules_after": 18,
+    "prompt_chars_before": 6956,
+    "prompt_chars_after": 6956,
+    "verification_pass": 3,
+    "verification_fail": 0,
+    "repairs": 0,
+    "step_budget_exceeded": 1
+  },
+  "last_cycle": {
     "generation": 732,
     "started_epoch": 1798259071.1930351,
     "started_at": "2026-12-26 04:24:31",
@@ -397,44 +417,15 @@
     "verification_pass": 3,
     "verification_fail": 0,
     "repairs": 0,
-    "step_budget_exceeded": 0
-  },
-  "last_cycle": {
-    "generation": 731,
-    "started_epoch": 1798258970.5998192,
-    "started_at": "2026-12-26 04:22:50",
-    "steps": 3,
-    "total_step_ms": 13250.89,
-    "avg_step_ms": 4416.96,
-    "llm_calls": 0,
-    "llm_ms": 0.0,
-    "context_chars_before": 4836,
-    "context_chars_after": 3004,
-    "rules_before": 30,
-    "rules_after": 18,
-    "prompt_chars_before": 6967,
-    "prompt_chars_after": 6967,
-    "verification_pass": 3,
-    "verification_fail": 0,
-    "repairs": 0,
     "step_budget_exceeded": 0,
-    "cycle_ms": 70576.92,
-    "throughput_steps_per_sec": 0.043,
-    "finished_at": "2026-12-26 04:24:01",
+    "cycle_ms": 46531.17,
+    "throughput_steps_per_sec": 0.064,
+    "finished_at": "2026-12-26 04:25:17",
     "reason": "Cycle step limit (3) reached.",
     "rss_mb": 74.0,
     "completed": true
   },
   "recent_cycles": [
-    {
-      "generation": 712,
-      "finished_at": "2026-12-26 03:56:23",
-      "steps": 3,
-      "cycle_ms": 38455.79,
-      "avg_step_ms": 7282.42,
-      "verify_pass": 3,
-      "verify_fail": 0
-    },
     {
       "generation": 713,
       "finished_at": "2026-12-26 03:57:57",
@@ -603,6 +594,15 @@
       "steps": 3,
       "cycle_ms": 70576.92,
       "avg_step_ms": 4416.96,
+      "verify_pass": 3,
+      "verify_fail": 0
+    },
+    {
+      "generation": 732,
+      "finished_at": "2026-12-26 04:25:17",
+      "steps": 3,
+      "cycle_ms": 46531.17,
+      "avg_step_ms": 9073.95,
       "verify_pass": 3,
       "verify_fail": 0
     }
