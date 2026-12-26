@@ -1,39 +1,36 @@
 {
-  "ts": "2026-12-26T15:34:43",
+  "ts": "2026-12-26T15:35:44",
   "total": 2,
   "ok": 2,
   "failed": 0,
-  "promotion_candidates": [
-    "demos/phase_accumulator_sandbox.py",
-    "demos/rgb_depth_lidar_fusion_sandbox.py"
-  ],
+  "promotion_candidates": [],
   "results": [
     {
       "demo": "demos/phase_accumulator_sandbox.py",
       "ok": true,
       "returncode": 0,
-      "ms": 312,
-      "stdout_tail": "{'N': 200000, 't32_s': 0.0565, 't64_s': 0.1115, 'delta': 5.302425165609748e-13, 'ratio64_32': 1.974}\n",
+      "ms": 241,
+      "stdout_tail": "{'N': 200000, 't32_s': 0.0449, 't64_s': 0.0968, 'delta': 5.302425165609748e-13, 'ratio64_32': 2.155}\n",
       "stderr_tail": "",
       "promotion": {
         "eligible": true,
-        "whitelisted": false,
+        "whitelisted": true,
         "status": "ready_for_whitelist",
-        "note": "No whitelist integration rule; manual/explicit decision required."
+        "note": "Sandbox benchmark passed; no production integration target. Keep as reference/demo."
       }
     },
     {
       "demo": "demos/rgb_depth_lidar_fusion_sandbox.py",
       "ok": true,
       "returncode": 0,
-      "ms": 338,
-      "stdout_tail": "sses\": [\"clear\", \"obstacle\", \"person\"], \"test_samples\": 400, \"dropout_prob\": 0.2, \"fused\": {\"accuracy\": 1.0, \"latency_ms_avg\": 0.0314, \"latency_ms_p95\": 0.0729}, \"baseline_rgb_only\": {\"accuracy\": 0.2975, \"latency_ms_avg\": 0.0027, \"latency_ms_p95\": 0.0064}, \"accuracy_improvement\": 0.7025, \"criteria\": {\"fused_accuracy>=0.80\": true, \"improvement_vs_baseline>=0.20\": true, \"latency_ms_p95<2.0\": true}}\n",
+      "ms": 333,
+      "stdout_tail": "asses\": [\"clear\", \"obstacle\", \"person\"], \"test_samples\": 400, \"dropout_prob\": 0.2, \"fused\": {\"accuracy\": 1.0, \"latency_ms_avg\": 0.0336, \"latency_ms_p95\": 0.082}, \"baseline_rgb_only\": {\"accuracy\": 0.2975, \"latency_ms_avg\": 0.0043, \"latency_ms_p95\": 0.0089}, \"accuracy_improvement\": 0.7025, \"criteria\": {\"fused_accuracy>=0.80\": true, \"improvement_vs_baseline>=0.20\": true, \"latency_ms_p95<2.0\": true}}\n",
       "stderr_tail": "",
       "promotion": {
         "eligible": true,
-        "whitelisted": false,
+        "whitelisted": true,
         "status": "ready_for_whitelist",
-        "note": "No whitelist integration rule; manual/explicit decision required."
+        "note": "Synthetic but proper fusion experiment (baseline+dropout+metrics). No real sensor hardware integration."
       }
     }
   ]
