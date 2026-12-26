@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dreamworld Doors</title>
+<style>
+:root{--bg1:#120826;--bg2:#2a124a;--glow:#caa8ff;--soft:#f6ecff;--door:#7b4bb7;--door2:#ff9ad5}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;overflow:hidden;font-family:Georgia,serif;color:var(--soft);
+background:radial-gradient(circle at 20% 20%,#5a2d91 0%,transparent 25%),radial-gradient(circle at 80% 30%,#1d7a8c 0%,transparent 22%),linear-gradient(135deg,var(--bg1),#1a1038 40%,#3a1455 100%);}
+#stars span{position:absolute;border-radius:50%;background:white;opacity:.7;animation:float linear infinite}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-120vh)}}
+.wrap{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:24px;text-align:center}
+h1{margin:10px 0 6px;font-size:48px;letter-spacing:2px;text-shadow:0 0 20px #ffb7ff55,0 0 40px #9f7bff66}
+.sub{opacity:.9;margin-bottom:18px}
+.hud{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:10px 0 20px}
+.pill{padding:10px 16px;border:1px solid #ffffff33;border-radius:999px;background:#ffffff10;backdrop-filter:blur(6px)}
+.scene{position:relative;min-height:520px;border:1px solid #ffffff22;border-radius:24px;background:linear-gradient(180deg,#ffffff08,#ffffff03);box-shadow:0 20px 80px #00000055 inset,0 0 60px #a46bff22;overflow:hidden}
+.ground{position:absolute;left:-10%;right:-10%;bottom:-40px;height:180px;background:radial-gradient(ellipse at center,#ffd0f033,transparent 60%),linear-gradient(180deg,transparent,#2d1248 60%);filter:blur(2px)}
+.doors{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;padding:60px 20px 30px}
+.door{width:150px;height:260px;border-radius:70px 70px 10px 10px;background:linear-gradient(180deg,var(--door2),var(--door));border:3px solid #ffe6ff55;box-shadow:0 0 25px #ff9ad555,0 10px 30px #0008;cursor:pointer;position:relative;transition:.25s transform,.25s box-shadow}
+.door:hover{transform:translateY(-8px) scale(1.03);box-shadow:0 0 40px #ffd0ff99,0 10px 30px #0008}
+.door.locked{filter:grayscale(.8) brightness(.6);cursor:not-allowed}
+.door .knob{position:absolute;right:22px;top:130px;width:14px;height:14px;border-radius:50%;background:#ffe7a8;box-shadow:0 0 10px #ffe7a8}
+.door .num{position:absolute;top:18px;left:0;right:0;font-size:22px}
+.door .label{position:absolute;bottom:18px;left:0;right:0;font-size:14px;padding:0 8px}
+#panel{margin-top:18px;min-height:120px;padding:18px;border-radius:18px;background:#0d0820aa;border:1px solid #ffffff1f}
+button{padding:10px 16px;border-radius:10px;border:1px solid #ffffff33;background:#6f42b8;color:white;cursor:pointer;font-size:15px}
+button:hover{background:#8a58d8}
+#game{margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(4,70px);gap:10px;justify-content:center}
+.card{width:70px;height:70px;border-radius:12px;background:#ffffff18;border:1px solid #ffffff33;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer}
+.card.open{background:#8a58d855}
+#arena{position:relative;width:min(520px,90vw);height:260px;margin:0 auto;border-radius:14px;background:#00000025;border:1px solid #ffffff22;overflow:hidden}
+.orb{position:absolute;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#8df 30%,#34a 70%);box-shadow:0 0 18px #8df;cursor:pointer}
+#msg{margin-top:10px;min-height:24px;color:#ffe8a8}
+.small{font-size:13px;opacity:.85}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div class="wrap">
+  <h1>Dreamworld Doors</h1>
+  <div class="sub">Jede Tür öffnet ein Mini-Spiel. Bestehe es und steige ein Level auf.</div>
+  <div class="hud">
+    <div class="pill">Level: <b id="level">1</b></div>
+    <div class="pill">Traumenergie: <b id="xp">0</b></div>
+    <div class="pill">Status: <b id="status">Wähle eine Tür</b></div>
+  </div>
+  <div class="scene">
+    <div class="doors" id="doors"></div>
+    <div class="ground"></div>
+  </div>
+  <div id="panel">
+    <div id="desc">Die Traumwelt flüstert... Hinter jeder Tür wartet eine kleine Prüfung.</div>
+    <div id="game"></div>
+    <div id="msg"></div>
+  </div>
+</div>
+<script>
+const doorsData=[
+ {id:1,name:'Memory',label:'Erinnere die Symbole'},
+ {id:2,name:'Reaktion',label:'Fange die Lichtkugel'},
+ {id:3,name:'Muster',label:'Wiederhole die Reihenfolge'},
+ {id:4,name:'Fokus',label:'Finde das echte Tor'}
+];
+let level=1, xp=0, unlocked=1;
+const stars=document.getElementById('stars');
+for(let i=0;i<80;i++){const s=document.createElement('span');const size=1+Math.random()*3;s.style.width=size+'px';s.style.height=size+'px';s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';s.style.animationDuration=(8+Math.random()*18)+'s';s.style.opacity=0.2+Math.random()*0.8;stars.appendChild(s);} 
+function renderDoors(){const d=document.getElementById('doors');d.innerHTML='';doorsData.forEach(x=>{const el=document.createElement('div');el.className='door'+(x.id>unlocked?' locked':'');el.innerHTML=`<div class="num">Tür ${x.id}</div><div class="knob"></div><div class="label">${x.label}</div>`;el.onclick=()=>openDoor(x);d.appendChild(el);});}
+function setHud(msg){document.getElementById('level').textContent=level;document.getElementById('xp').textContent=xp;document.getElementById('status').textContent=msg;}
+function win(msg){xp+=10;level=Math.max(level, unlocked+1);unlocked=Math.min(4,unlocked+1);setHud('Level aufgestiegen!');document.getElementById('msg').textContent=msg+' +10 Traumenergie. Nächste Tür offen.';renderDoors();}
+function fail(msg){setHud('Versuch nochmal');document.getElementById('msg').textContent=msg;}
+function openDoor(x){if(x.id>unlocked){document.getElementById('msg').textContent='Diese Tür ist noch verschlossen.';return;}setHud('In Tür '+x.id);document.getElementById('msg').textContent='';const g=document.getElementById('game');document.getElementById('desc').textContent=`Tür ${x.id}: ${x.label}`;if(x.id===1) gameMemory(g); if(x.id===2) gameReaction(g); if(x.id===3) gamePattern(g); if(x.id===4) gameFocus(g);}
+function gameMemory(g){const symbols=['☾','✦','☁','◈','☾','✦','☁','◈'].sort(()=>Math.random()-0.5);let open=[],done=0;g.innerHTML='<div class="small">Finde alle Paare.</div><div class="grid" id="mem"></div>';const m=document.getElementById('mem');symbols.forEach((sym,i)=>{const c=document.createElement('div');c.className='card';c.dataset.sym=sym;c.dataset.i=i;c.onclick=()=>{if(c.classList.contains('open')||open.length===2) return;c.classList.add('open');c.textContent=sym;open.push(c);if(open.length===2){setTimeout(()=>{if(open[0].dataset.sym===open[1].dataset.sym){done+=2;open.forEach(x=>x.style.visibility='hidden');open=[];if(done===symbols.length) win('Gedächtnis gemeistert.');}else{open.forEach(x=>{x.classList.remove('open');x.textContent='';});open=[];fail('Falsch. Versuch nochmal.');}},500);}};m.appendChild(c);});}
+function gameReaction(g){let score=0,time=15;g.innerHTML=`<div class="small">Klicke 6 Lichtkugeln in 15 Sekunden.</div><div id="arena"></div><div class="small">Treffer: <span id="sc">0</span> / 6 | Zeit: <span id="tm">15</span></div>`;const arena=document.getElementById('arena');const sc=document.getElementById('sc');const tm=document.getElementById('tm');function spawn(){arena.innerHTML='';const o=document.createElement('div');o.className='orb';o.style.left=Math.random()*(arena.clientWidth-40)+'px';o.style.top=Math.random()*(arena.clientHeight-40)+'px';o.onclick=()=>{score++;sc.textContent=score; if(score>=6){clearInterval(t);arena.innerHTML='';win('Deine Reflexe sind wach.');} else spawn();};arena.appendChild(o);}spawn();const t=setInterval(()=>{time--;tm.textContent=time;if(time<=0){clearInterval(t);if(score<6){arena.innerHTML='';fail('Die Zeit ist im Traum zerronnen.');}}},1000);} 
+function gamePattern(g){const seq=[0,1,2,3].sort(()=>Math.random()-0.5).slice(0,3);let input=[];const colors=['#ff8ad8','#8ad7ff','#ffe28a','#9dffb0'];g.innerHTML=`<div class="small">Merke die Reihenfolge und klicke sie nach.</div><div id="pat" style="display:flex;gap:12px;justify-content:center;margin:15px 0"></div><button id="show">Sequenz zeigen</button>`;const pat=document.getElementById('pat');colors.forEach((c,i)=>{const b=document.createElement('div');b.style.width='70px';b.style.height='70px';b.style.borderRadius='14px';b.style.background=c;b.style.cursor='pointer';b.style.boxShadow='0 0 10px '+c;b.onclick=()=>{input.push(i);b.style.transform='scale(1.1)';setTimeout(()=>b.style.transform='scale(1)',150);if(input.length===seq.length){if(JSON.stringify(input)===JSON.stringify(seq)) win('Muster erkannt.'); else {input=[]; fail('Falsche Reihenfolge.');}}};pat.appendChild(b);});document.getElementById('show').onclick=async()=>{input=[];for(const i of seq){const el=pat.children[i];el.style.outline='4px solid white';await new Promise(r=>setTimeout(r,450));el.style.outline='none';await new Promise(r=>setTimeout(r,180));}};}
+function gameFocus(g){const real=Math.floor(Math.random()*6);g.innerHTML=`<div class="small">Eine Tür ist echt. Die anderen sind Illusionen. Wähle richtig.</div><div id="pick" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:15px"></div>`;const p=document.getElementById('pick');for(let i=0;i<6;i++){const b=document.createElement('button');b.textContent='Tor '+(i+1);b.onclick=()=>{if(i===real) win('Du hast das echte Tor gefunden. Traum gemeistert!'); else fail('Illusion. Probier nochmal.');};p.appendChild(b);} }
+renderDoors(); setHud('Wähle eine Tür');
+</script>
+</body>
+</html>
