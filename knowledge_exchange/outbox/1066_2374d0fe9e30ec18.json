@@ -1,0 +1,15 @@
+{
+  "schema": "aion.knowledge.packet.v1",
+  "id": "e2416b0c-9747-45de-be25-0e0d5686ea27",
+  "ts": "2026-12-26T12:12:49Z",
+  "source_node": "aion-desktop-linux",
+  "source_type": "desktop",
+  "generation": 1066,
+  "kind": "verified_rule",
+  "content": "Use a two‑stage deduplication pipeline: first, apply SIMD‑accelerated rolling‑hash chunking (≈8 KB average chunk size) to split incoming files, then hash each chunk with an AVX‑512‑optimized SHA‑256 implementation before indexing; feed the chunks through a bounded lock‑free ring buffer sized to twice the network RTT to provide back‑pressure. Verify that this design keeps end‑to‑end latency below 15 ms and raises aggregate throughput by at least 1.5× compared with the baseline pipeline.",
+  "evidence": {
+    "verification": "passed_local",
+    "source": "desktop_evolution_engine"
+  },
+  "hash": "2374d0fe9e30ec18e73b268411b26eb3beaf6be6f3b5e80c48c422f83614503a"
+}
