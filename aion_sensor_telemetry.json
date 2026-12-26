@@ -1,15 +1,15 @@
 {
-  "timestamp": "2026-12-26 03:35:13",
-  "status": "OK",
+  "timestamp": "2026-12-26 03:36:58",
+  "status": "WARN",
   "metrics": {
     "cpu_count": 8,
     "load": [
-      8.09,
-      7.4,
-      7.25
+      7.22,
+      7.21,
+      7.19
     ],
-    "load_per_cpu": 1.01,
-    "cpu_temp_c": 78.0,
+    "load_per_cpu": 0.9,
+    "cpu_temp_c": 80.0,
     "temps": [
       {
         "source": "acpitz",
@@ -29,7 +29,7 @@
       {
         "source": "coretemp",
         "label": "Package id 0",
-        "celsius": 78.0
+        "celsius": 80.0
       },
       {
         "source": "coretemp",
@@ -39,7 +39,7 @@
       {
         "source": "coretemp",
         "label": "Core 1",
-        "celsius": 75.0
+        "celsius": 77.0
       },
       {
         "source": "coretemp",
@@ -49,36 +49,36 @@
       {
         "source": "coretemp",
         "label": "Core 3",
-        "celsius": 78.0
+        "celsius": 80.0
       }
     ],
     "fans": [
       {
         "source": "nouveau",
         "label": "fan1",
-        "rpm": 1806
+        "rpm": 1527
       }
     ],
     "mem_total_mb": 15860.5,
-    "mem_available_mb": 9485.7,
+    "mem_available_mb": 9490.0,
     "mem_available_pct": 59.8,
     "disk": {
       "mount": "/media/root/0EA84985A8496BF1",
       "used_pct": 84.6,
-      "free_gb": 286.7,
+      "free_gb": 286.6,
       "total_gb": 1863.0
     },
     "seismic": {
       "available": true,
       "source": "USGS M2.5+ 24h",
-      "fetched_epoch": 1798255821.012683,
-      "updated": "2026-12-26 03:30:21",
-      "count": 50,
+      "fetched_epoch": 1798256134.0941129,
+      "updated": "2026-12-26 03:35:34",
+      "count": 51,
       "max_magnitude": 5.5,
       "latest": {
-        "magnitude": 2.7,
-        "place": "11 km W of Stanton, Texas",
-        "time": 1798252990692
+        "magnitude": 4.1,
+        "place": "127 km NNE of Lospalos, Timor Leste",
+        "time": 1798253231850
       }
     }
   },
@@ -93,5 +93,13 @@
     "hdd_used_alarm_pct": 94.0,
     "seismic_warn_mag": 6.0
   },
-  "alarms": []
+  "alarms": [
+    {
+      "level": "WARN",
+      "metric": "cpu_temp",
+      "value": 80.0,
+      "threshold": 80.0,
+      "message": "CPU-Temperatur 80°C (Warnung ab 80°C)"
+    }
+  ]
 }
