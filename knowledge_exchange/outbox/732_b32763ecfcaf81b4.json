@@ -1,0 +1,15 @@
+{
+  "schema": "aion.knowledge.packet.v1",
+  "id": "f600c2bd-2902-4dfd-8a6b-4b4217243026",
+  "ts": "2026-12-26T04:25:11Z",
+  "source_node": "aion-desktop-linux",
+  "source_type": "desktop",
+  "generation": 732,
+  "kind": "verified_rule",
+  "content": "Use a lock‑free, per‑core cache‑aligned ring buffer to hand off multi‑modal sensor frames to the RL inference pipeline, and enforce a hard occupancy ceiling of 75 % so that back‑pressure never pushes end‑to‑end latency above 5 ms; verify this by timestamping each frame at capture and at inference output with a monotonic nanosecond clock and aggregating the 99th‑percentile latency over a sustained 30‑second run. This single‑producer, multi‑consumer architecture eliminates mutex contention, preserves memory‑bandwidth locality, and provides a measurable, reproducible throughput‑latency target for the self‑healing workflow.",
+  "evidence": {
+    "verification": "passed_local",
+    "source": "desktop_evolution_engine"
+  },
+  "hash": "b32763ecfcaf81b48bd74bfb9bf2781ad3f1e6662d73c7135b485eb1ba41fc27"
+}
