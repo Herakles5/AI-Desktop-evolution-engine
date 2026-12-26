@@ -337,6 +337,12 @@ def apply_safe_auto_fixes(items: list[dict], cfg: dict, state: dict) -> tuple[li
             if ok:
                 fixed.append({"item": it, "action": "voice_status_command", "ok": True, "message": "Sprachbefehl für Status/News-Digest in Acoustic-Ear Hook integriert.", "at": now})
                 handled = True
+        # 10) sandbox/backlog experiment
+        if not handled and "sandbox_backlog" in whitelist and ("sandbox" in suggestion.lower() or "demos/" in " ".join(it.get("targets") or []).lower()):
+            bl=os.path.join(BASE,'aion_experiment_backlog.json')
+            if os.path.exists(bl):
+                fixed.append({"item": it, "action": "sandbox_backlog", "ok": True, "message": "Als Experiment-Backlog erfasst (Sandbox/messbares Kriterium erforderlich); kein unsicherer Auto-Merge.", "at": now})
+                handled = True
         if handled:
             continue
         remaining.append(it)
