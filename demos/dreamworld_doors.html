@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dreamworld Doors</title>
@@ -53,12 +53,13 @@ button:hover{background:#8a58d8}
 <body>
 <div id="stars"></div>
 <div class="app">
-  <div><h1>Dreamworld Doors</h1><div class="sub">Ego-Perspektive: Du stehst vor der Tür. Bestehe das Mini-Spiel, dann öffnet sie sich.</div></div>
+  <div><h1>Dreamworld Doors</h1><div class="sub">Ego perspective: you stand in front of the door. Beat the mini-game to open it.</div></div>
   <div class="hud">
     <div class="pill">Level: <b id="level">1</b></div>
-    <div class="pill">Punkte: <b id="xp">0</b></div>
-    <div class="pill">Aktive Tür: <b id="active">1</b></div>
-    <div class="pill">Status: <b id="status">Bereit</b></div>
+    <div class="pill">Points: <b id="xp">0</b></div>
+    <div class="pill">Active Door: <b id="active">1</b></div>
+    <div class="pill">Status: <b id="status">Ready</b></div>
+    <div class="pill"><button id="muteBtn" style="padding:6px 10px">🔊 Sound: ON</button></div>
   </div>
   <div class="main">
     <div class="card scene">
@@ -66,25 +67,25 @@ button:hover{background:#8a58d8}
       <div class="door-wrap">
         <div class="door-frame"></div>
         <div class="door-glow"></div>
-        <div class="door" id="door3d"><div class="door-label" id="doorTitle">Tür 1</div><div class="door-sub" id="doorSub">Memory</div><div class="knob"></div></div>
+        <div class="door" id="door3d"><div class="door-label" id="doorTitle">Door 1</div><div class="door-sub" id="doorSub">Memory</div><div class="knob"></div></div>
       </div>
     </div>
     <div class="card side">
-      <h2 id="taskTitle">Tür 1: Memory</h2>
-      <div id="desc">Finde alle Paare. Wenn du gewinnst, öffnet sich die Tür und das nächste Level wird freigeschaltet.</div>
+      <h2 id="taskTitle">Door 1: Memory</h2>
+      <div id="desc">Find all pairs. Wenn du gewinnst, öffnet sich die Door und das nächste Level wird freigeschaltet.</div>
       <div id="game"></div>
       <div id="msg"></div>
       <div class="door-list" id="doorList"></div>
     </div>
   </div>
-  <div class="small" style="text-align:center;opacity:.8">Tipp: Du kannst freigeschaltete Türen unten auswählen.</div>
+  <div class="small" style="text-align:center;opacity:.8">Tip: You can select unlocked doors below.</div>
 </div>
 <script>
 const baseDoors=[
- {id:1,name:'Memory',desc:'Finde alle Paare.'},
- {id:2,name:'Reaktion',desc:'Klicke 6 Lichtkugeln in 15 Sekunden.'},
- {id:3,name:'Muster',desc:'Merke die Reihenfolge und klicke sie nach.'},
- {id:4,name:'Fokus',desc:'Wähle das echte Tor unter Illusionen.'}
+ {id:1,name:'Memory',desc:'Find all pairs.'},
+ {id:2,name:'Reaktion',desc:'Click 6 light orbs in 15 seconds.'},
+ {id:3,name:'Muster',desc:'Remember the sequence and repeat it.'},
+ {id:4,name:'Fokus',desc:'Choose the real gate among illusions.'}
 ];
 let level=1,xp=0,unlocked=1,current=1,cycle=1,attempts=0;
 function doors(){ return baseDoors.map(d=>({...d, id:d.id + (cycle-1)*4, name:d.name + (cycle>1?` (Traum ${cycle})`:''), base:d.id})); }
@@ -93,26 +94,79 @@ function hud(status){levelEl.textContent=level;xpEl.textContent=xp;activeEl.text
 const levelEl=document.getElementById('level'),xpEl=document.getElementById('xp'),activeEl=document.getElementById('active'),statusEl=document.getElementById('status');
 const game=document.getElementById('game'),msg=document.getElementById('msg');
 function currentDoors(){return doors();}
-function renderList(){const list=document.getElementById('doorList');list.innerHTML='';currentDoors().forEach(d=>{const b=document.createElement('button');b.textContent='Tür '+d.id;b.className='door-btn'+(d.id>unlocked?' locked':'');b.onclick=()=>{if(d.id<=unlocked) loadDoor(d.id);};list.appendChild(b);}); if(unlocked>cycle*4){const b=document.createElement('button');b.textContent='Nächster Traum →';b.onclick=()=>{cycle++; unlocked=cycle*4-3; loadDoor(unlocked);};list.appendChild(b);} }
-function setDoorView(){const d=currentDoors().find(x=>x.id===current)||currentDoors()[0];document.getElementById('doorTitle').textContent='Tür '+d.id;document.getElementById('doorSub').textContent=d.name;document.getElementById('taskTitle').textContent='Tür '+d.id+': '+d.name;document.getElementById('desc').textContent=d.desc + (cycle>1?` (schwieriger, Traum-Zyklus ${cycle})`:'');document.getElementById('door3d').classList.remove('open');}
+function renderList(){const list=document.getElementById('doorList');list.innerHTML='';currentDoors().forEach(d=>{const b=document.createElement('button');b.textContent='Door '+d.id;b.className='door-btn'+(d.id>unlocked?' locked':'');b.onclick=()=>{if(d.id<=unlocked) loadDoor(d.id);};list.appendChild(b);}); if(unlocked>cycle*4){const b=document.createElement('button');b.textContent='Next Dream →';b.onclick=()=>{cycle++; unlocked=cycle*4-3; loadDoor(unlocked);};list.appendChild(b);} }
+function setDoorView(){const d=currentDoors().find(x=>x.id===current)||currentDoors()[0];document.getElementById('doorTitle').textContent='Door '+d.id;document.getElementById('doorSub').textContent=d.name;document.getElementById('taskTitle').textContent='Door '+d.id+': '+d.name;document.getElementById('desc').textContent=d.desc + (cycle>1?` (harder, dream cycle ${cycle})`:'');document.getElementById('door3d').classList.remove('open');}
 function win(text){
   const base = 50 + current*10 + (cycle-1)*20;
   const penalty = Math.min(base-10, attempts*10);
   const gained = Math.max(10, base - penalty);
   xp += gained;
   if(current===unlocked){unlocked++; level=unlocked;}
-  hud('Level geschafft');
-  msg.textContent=`${text} +${gained} Traumenergie (Basis ${base}, Fehlversuche ${attempts}, Abzug ${penalty}).`;
+  hud('Level complete');
+  msg.textContent=`${text} +${gained} Dream Energy (Base ${base}, misse ${attempts}, Penalty ${penalty}).`;
   document.getElementById('door3d').classList.add('open'); renderList();
-  setTimeout(()=>{ if(current < cycle*4){ loadDoor(current+1); } else { msg.textContent += ' Traum-Zyklus geschafft! Nächster Traum wird freigeschaltet.'; cycle++; unlocked = (cycle-1)*4+1; renderList(); loadDoor(unlocked); } },900);
+  setTimeout(()=>{ if(current < cycle*4){ loadDoor(current+1); } else { msg.textContent += ' Dream cycle complete! Next dream unlocked.'; cycle++; unlocked = (cycle-1)*4+1; renderList(); loadDoor(unlocked); } },900);
 }
-function fail(text){attempts++; hud('Nochmal'); msg.textContent=text + ` (Fehlversuch ${attempts}, nächste Belohnung kleiner)`;}
-function loadDoor(id){current=id; attempts=0; msg.textContent=''; hud('Bereit'); setDoorView(); renderList(); const g=game; g.innerHTML=''; const base=((id-1)%4)+1; if(base===1) memory(g); if(base===2) reaction(g); if(base===3) pattern(g); if(base===4) focus(g);} 
-function memory(g){const base=['☾','✦','☁','◈','✧','☀','☂','♫','⚝','❖']; const pairs=Math.min(8,4+Math.floor(cycle/2)); const pick=base.slice(0,pairs); const symbols=[...pick,...pick].sort(()=>Math.random()-0.5); let open=[],done=0; const cols=pairs<=4?4:(pairs<=6?4:4); g.innerHTML=`<div class="small">Finde alle Paare (${pairs} Paare, Zyklus ${cycle}).</div><div class="grid" id="mem" style="grid-template-columns:repeat(${cols},64px)"></div>`;const m=document.getElementById('mem');symbols.forEach(sym=>{const c=document.createElement('div');c.className='cell';c.dataset.sym=sym;c.onclick=()=>{if(c.classList.contains('open')||open.length===2) return;c.classList.add('open');c.textContent=sym;open.push(c);if(open.length===2){setTimeout(()=>{if(open[0].dataset.sym===open[1].dataset.sym){done+=2;open.forEach(x=>{x.style.visibility='hidden';});open=[];if(done===symbols.length) win('Gedächtnis gemeistert.');}else{open.forEach(x=>{x.classList.remove('open');x.textContent='';});open=[];fail('Falsch. Versuch nochmal.');}},Math.max(280,450-cycle*20));}};m.appendChild(c);});}
-function reaction(g){const need=5+Math.min(5,cycle); let score=0,time=Math.max(12,18-Math.floor(cycle/2));g.innerHTML=`<div class="small">Klicke ${need} Lichtkugeln in ${time} Sekunden.</div><div id="arena"></div><div class="small">Treffer: <span id="sc">0</span>/${need} | Zeit: <span id="tm">${time}</span></div>`;const arena=document.getElementById('arena');const sc=document.getElementById('sc');const tm=document.getElementById('tm');function spawn(){arena.innerHTML='';const o=document.createElement('div');o.className='orb';const size=Math.max(26,36-Math.min(8,cycle));o.style.width=size+'px';o.style.height=size+'px';o.style.left=Math.random()*(arena.clientWidth-size)+'px';o.style.top=Math.random()*(arena.clientHeight-size)+'px';o.onclick=()=>{score++;sc.textContent=score;if(score>=need){clearInterval(t);arena.innerHTML='';win('Reflexe wach.');} else spawn();};arena.appendChild(o);}spawn();const t=setInterval(()=>{time--;tm.textContent=time;if(time<=0){clearInterval(t);if(score<need){arena.innerHTML='';fail('Zeit vorbei. Nochmal.');}}},1000);} 
-function pattern(g){const seqLen=Math.min(6,3+Math.floor((cycle-1)/1)); const seq=Array.from({length:seqLen},()=>Math.floor(Math.random()*4));let input=[];const colors=['#ff8ad8','#8ad7ff','#ffe28a','#9dffb0'];g.innerHTML=`<div class="small">Merke die Reihenfolge und klicke sie nach.</div><div id="pat" style="display:flex;gap:10px;justify-content:center;margin:12px 0;flex-wrap:wrap"></div><button id="show">Sequenz zeigen</button>`;const pat=document.getElementById('pat');colors.forEach((c,i)=>{const b=document.createElement('div');b.style.width='64px';b.style.height='64px';b.style.borderRadius='14px';b.style.background=c;b.style.cursor='pointer';b.style.boxShadow='0 0 10px '+c;b.onclick=()=>{input.push(i);b.style.transform='scale(1.08)';setTimeout(()=>b.style.transform='scale(1)',120);if(input.length===seq.length){if(JSON.stringify(input)===JSON.stringify(seq)) win('Muster erkannt.'); else {input=[]; fail('Falsche Reihenfolge.');}}};pat.appendChild(b);});document.getElementById('show').onclick=async()=>{input=[];for(const i of seq){const el=pat.children[i];el.style.outline='4px solid white';await new Promise(r=>setTimeout(r,420));el.style.outline='none';await new Promise(r=>setTimeout(r,160));}};}
-function focus(g){const count=Math.min(12,6+cycle); const real=Math.floor(Math.random()*count);g.innerHTML=`<div class="small">Eine Tür ist echt. Die anderen sind Illusionen (${count} Tore).</div><div id="pick" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px"></div>`;const p=document.getElementById('pick');for(let i=0;i<count;i++){const b=document.createElement('button');b.textContent='Tor '+(i+1);b.onclick=()=>{if(i===real) win('Echtes Tor gefunden. Traum gemeistert!'); else fail('Illusion. Probier nochmal.');};p.appendChild(b);} }
-renderList(); loadDoor(1); hud('Bereit');
+function fail(text){attempts++; hud('Try again'); msg.textContent=text + ` (miss ${attempts}, next reward smaller)`;}
+function loadDoor(id){current=id; attempts=0; msg.textContent=''; hud('Ready'); setDoorView(); renderList(); const g=game; g.innerHTML=''; const base=((id-1)%4)+1; if(base===1) memory(g); if(base===2) reaction(g); if(base===3) pattern(g); if(base===4) focus(g);} 
+function memory(g){const base=['☾','✦','☁','◈','✧','☀','☂','♫','⚝','❖']; const pairs=Math.min(8,4+Math.floor(cycle/2)); const pick=base.slice(0,pairs); const symbols=[...pick,...pick].sort(()=>Math.random()-0.5); let open=[],done=0; const cols=pairs<=4?4:(pairs<=6?4:4); g.innerHTML=`<div class="small">Finde alle pairs (${pairs} pairs, Cycle ${cycle}).</div><div class="grid" id="mem" style="grid-template-columns:repeat(${cols},64px)"></div>`;const m=document.getElementById('mem');symbols.forEach(sym=>{const c=document.createElement('div');c.className='cell';c.dataset.sym=sym;c.onclick=()=>{if(c.classList.contains('open')||open.length===2) return;c.classList.add('open');c.textContent=sym;open.push(c);if(open.length===2){setTimeout(()=>{if(open[0].dataset.sym===open[1].dataset.sym){done+=2;open.forEach(x=>{x.style.visibility='hidden';});open=[];if(done===symbols.length) win('Memory mastered.');}else{open.forEach(x=>{x.classList.remove('open');x.textContent='';});open=[];fail('Wrong. Try again.');}},Math.max(280,450-cycle*20));}};m.appendChild(c);});}
+function reaction(g){const need=5+Math.min(5,cycle); let score=0,time=Math.max(12,18-Math.floor(cycle/2));g.innerHTML=`<div class="small">Click ${need} light orbs in ${time} seconds.</div><div id="arena"></div><div class="small">Hits: <span id="sc">0</span>/${need} | Time: <span id="tm">${time}</span></div>`;const arena=document.getElementById('arena');const sc=document.getElementById('sc');const tm=document.getElementById('tm');function spawn(){arena.innerHTML='';const o=document.createElement('div');o.className='orb';const size=Math.max(26,36-Math.min(8,cycle));o.style.width=size+'px';o.style.height=size+'px';o.style.left=Math.random()*(arena.clientWidth-size)+'px';o.style.top=Math.random()*(arena.clientHeight-size)+'px';o.onclick=()=>{score++;sc.textContent=score;if(score>=need){clearInterval(t);arena.innerHTML='';win('Reflexes sharp.');} else spawn();};arena.appendChild(o);}spawn();const t=setInterval(()=>{time--;tm.textContent=time;if(time<=0){clearInterval(t);if(score<need){arena.innerHTML='';fail('Zeit vorbei. Try again.');}}},1000);} 
+function pattern(g){const seqLen=Math.min(6,3+Math.floor((cycle-1)/1)); const seq=Array.from({length:seqLen},()=>Math.floor(Math.random()*4));let input=[];const colors=['#ff8ad8','#8ad7ff','#ffe28a','#9dffb0'];g.innerHTML=`<div class="small">Remember the sequence and repeat it.</div><div id="pat" style="display:flex;gap:10px;justify-content:center;margin:12px 0;flex-wrap:wrap"></div><button id="show">Show sequence</button>`;const pat=document.getElementById('pat');colors.forEach((c,i)=>{const b=document.createElement('div');b.style.width='64px';b.style.height='64px';b.style.borderRadius='14px';b.style.background=c;b.style.cursor='pointer';b.style.boxShadow='0 0 10px '+c;b.onclick=()=>{input.push(i);b.style.transform='scale(1.08)';setTimeout(()=>b.style.transform='scale(1)',120);if(input.length===seq.length){if(JSON.stringify(input)===JSON.stringify(seq)) win('Pattern recognized.'); else {input=[]; fail('Wrong order.');}}};pat.appendChild(b);});document.getElementById('show').onclick=async()=>{input=[];for(const i of seq){const el=pat.children[i];el.style.outline='4px solid white';await new Promise(r=>setTimeout(r,420));el.style.outline='none';await new Promise(r=>setTimeout(r,160));}};}
+function focus(g){const count=Math.min(12,6+cycle); const real=Math.floor(Math.random()*count);g.innerHTML=`<div class="small">Eine Door ist echt. Die anderen sind Illusionen (${count} gates).</div><div id="pick" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px"></div>`;const p=document.getElementById('pick');for(let i=0;i<count;i++){const b=document.createElement('button');b.textContent='Gate '+(i+1);b.onclick=()=>{if(i===real) win('Real gate found. Dream mastered!'); else fail('Illusion. Try again.');};p.appendChild(b);} }
+// Mystical ambient loop (WebAudio, no external file)
+let audioCtx=null, master=null, musicOn=true, musicStarted=false, seqTimer=null;
+function startMusic(){
+  if(musicStarted) return; musicStarted=true;
+  const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+  audioCtx=new AC(); master=audioCtx.createGain(); master.gain.value=0.18; master.connect(audioCtx.destination);
+  const delay=audioCtx.createDelay(1.0); delay.delayTime.value=0.28;
+  const fb=audioCtx.createGain(); fb.gain.value=0.35; delay.connect(fb); fb.connect(delay);
+  const filter=audioCtx.createBiquadFilter(); filter.type='lowpass'; filter.frequency.value=1800;
+  master.connect(filter); filter.connect(audioCtx.destination); filter.connect(delay); delay.connect(audioCtx.destination);
+  const notes=[196,220,261.63,293.66,329.63,392,440,392,329.63,293.66]; // mystical minor-ish loop
+  let step=0;
+  function pluck(freq, when, dur=0.5, vol=0.12){
+    const o=audioCtx.createOscillator(); const g=audioCtx.createGain();
+    o.type='sine'; o.frequency.setValueAtTime(freq, when);
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(vol, when+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, when+dur);
+    o.connect(g); g.connect(master); o.start(when); o.stop(when+dur+0.05);
+    // soft overtone
+    const o2=audioCtx.createOscillator(); const g2=audioCtx.createGain();
+    o2.type='triangle'; o2.frequency.setValueAtTime(freq*2, when);
+    g2.gain.setValueAtTime(0.0001, when); g2.gain.exponentialRampToValueAtTime(vol*0.25, when+0.02); g2.gain.exponentialRampToValueAtTime(0.0001, when+dur*0.7);
+    o2.connect(g2); g2.connect(master); o2.start(when); o2.stop(when+dur);
+  }
+  function drum(when){
+    const o=audioCtx.createOscillator(); const g=audioCtx.createGain();
+    o.type='sine'; o.frequency.setValueAtTime(90, when); o.frequency.exponentialRampToValueAtTime(40, when+0.25);
+    g.gain.setValueAtTime(0.0001, when); g.gain.exponentialRampToValueAtTime(0.25, when+0.01); g.gain.exponentialRampToValueAtTime(0.0001, when+0.35);
+    o.connect(g); g.connect(master); o.start(when); o.stop(when+0.4);
+  }
+  function tick(){
+    if(!audioCtx) return;
+    const now=audioCtx.currentTime;
+    const n=notes[step % notes.length];
+    pluck(n, now, 0.7, 0.10);
+    if(step % 4 === 0) pluck(n/2, now, 1.2, 0.08); // bass drone pulse
+    if(step % 2 === 0) drum(now);
+    if(step % 8 === 4) pluck(notes[(step+3)%notes.length]*1.5, now+0.1, 0.5, 0.04); // shimmer
+    step++;
+  }
+  tick(); seqTimer=setInterval(tick, 650); // endless loop
+}
+function toggleMusic(){
+  if(!musicStarted) startMusic();
+  musicOn=!musicOn;
+  if(master) master.gain.value = musicOn ? 0.18 : 0.0001;
+  document.getElementById('muteBtn').textContent = musicOn ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+  if(audioCtx && audioCtx.state==='suspended' && musicOn) audioCtx.resume();
+}
+document.getElementById('muteBtn').onclick=toggleMusic;
+['click','touchstart','keydown'].forEach(ev=>window.addEventListener(ev, ()=>{ if(!musicStarted) startMusic(); else if(audioCtx && audioCtx.state==='suspended') audioCtx.resume(); }, {once:false}));
+
+renderList(); loadDoor(1); hud('Ready');
 </script>
 </body>
 </html>
