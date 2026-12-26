@@ -80,13 +80,14 @@ button:hover{background:#8a58d8}
   <div class="small" style="text-align:center;opacity:.8">Tipp: Du kannst freigeschaltete Türen unten auswählen.</div>
 </div>
 <script>
-const doors=[
+const baseDoors=[
  {id:1,name:'Memory',desc:'Finde alle Paare.'},
  {id:2,name:'Reaktion',desc:'Klicke 6 Lichtkugeln in 15 Sekunden.'},
  {id:3,name:'Muster',desc:'Merke die Reihenfolge und klicke sie nach.'},
  {id:4,name:'Fokus',desc:'Wähle das echte Tor unter Illusionen.'}
 ];
-let level=1,xp=0,unlocked=1,current=1;
+let level=1,xp=0,unlocked=1,current=1,cycle=1;
+function doors(){ return baseDoors.map(d=>({...d, id:d.id + (cycle-1)*4, name:d.name + (cycle>1?` (Traum ${cycle})`:''), base:d.id})); }
 for(let i=0;i<80;i++){const s=document.createElement('span');const size=1+Math.random()*3;s.style.width=size+'px';s.style.height=size+'px';s.style.left=Math.random()*100+'vw';s.style.top=(Math.random()*100)+'vh';s.style.animationDuration=(8+Math.random()*18)+'s';s.style.opacity=0.2+Math.random()*0.8;stars.appendChild(s);}
 function hud(status){levelEl.textContent=level;xpEl.textContent=xp;activeEl.textContent=current;statusEl.textContent=status;}
 const levelEl=document.getElementById('level'),xpEl=document.getElementById('xp'),activeEl=document.getElementById('active'),statusEl=document.getElementById('status');
