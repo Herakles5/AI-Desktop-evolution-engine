@@ -1,15 +1,15 @@
 {
-  "timestamp": "2026-12-26 08:54:08",
-  "status": "OK",
+  "timestamp": "2026-12-26 08:56:12",
+  "status": "WARN",
   "metrics": {
     "cpu_count": 8,
     "load": [
-      7.22,
-      7.16,
-      7.09
+      7.82,
+      7.35,
+      7.17
     ],
-    "load_per_cpu": 0.9,
-    "cpu_temp_c": 78.0,
+    "load_per_cpu": 0.98,
+    "cpu_temp_c": 80.0,
     "temps": [
       {
         "source": "acpitz",
@@ -29,17 +29,17 @@
       {
         "source": "coretemp",
         "label": "Package id 0",
-        "celsius": 78.0
+        "celsius": 80.0
       },
       {
         "source": "coretemp",
         "label": "Core 0",
-        "celsius": 78.0
+        "celsius": 76.0
       },
       {
         "source": "coretemp",
         "label": "Core 1",
-        "celsius": 78.0
+        "celsius": 77.0
       },
       {
         "source": "coretemp",
@@ -49,19 +49,19 @@
       {
         "source": "coretemp",
         "label": "Core 3",
-        "celsius": 78.0
+        "celsius": 80.0
       }
     ],
     "fans": [
       {
         "source": "nouveau",
         "label": "fan1",
-        "rpm": 1582
+        "rpm": 1625
       }
     ],
     "mem_total_mb": 15860.5,
-    "mem_available_mb": 9507.7,
-    "mem_available_pct": 59.9,
+    "mem_available_mb": 9491.6,
+    "mem_available_pct": 59.8,
     "disk": {
       "mount": "/media/root/0EA84985A8496BF1",
       "used_pct": 84.6,
@@ -69,17 +69,11 @@
       "total_gb": 1863.0
     },
     "seismic": {
-      "available": true,
+      "available": false,
       "source": "USGS M2.5+ 24h",
-      "fetched_epoch": 1798274997.3359964,
-      "updated": "2026-12-26 08:49:57",
-      "count": 47,
-      "max_magnitude": 5.5,
-      "latest": {
-        "magnitude": 4.9,
-        "place": "Mid-Indian Ridge",
-        "time": 1798270899381
-      }
+      "fetched_epoch": 1798275309.6839094,
+      "updated": "2026-12-26 08:55:09",
+      "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>"
     }
   },
   "thresholds": {
@@ -93,5 +87,13 @@
     "hdd_used_alarm_pct": 94.0,
     "seismic_warn_mag": 6.0
   },
-  "alarms": []
+  "alarms": [
+    {
+      "level": "WARN",
+      "metric": "cpu_temp",
+      "value": 80.0,
+      "threshold": 80.0,
+      "message": "CPU-Temperatur 80°C (Warnung ab 80°C)"
+    }
+  ]
 }
