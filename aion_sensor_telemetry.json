@@ -1,15 +1,15 @@
 {
-  "timestamp": "2026-12-26 04:58:46",
-  "status": "OK",
+  "timestamp": "2026-12-26 05:00:10",
+  "status": "WARN",
   "metrics": {
     "cpu_count": 8,
     "load": [
       6.83,
-      7.14,
+      7.17,
       7.27
     ],
     "load_per_cpu": 0.85,
-    "cpu_temp_c": 79.0,
+    "cpu_temp_c": 81.0,
     "temps": [
       {
         "source": "acpitz",
@@ -29,12 +29,12 @@
       {
         "source": "coretemp",
         "label": "Package id 0",
-        "celsius": 79.0
+        "celsius": 80.0
       },
       {
         "source": "coretemp",
         "label": "Core 0",
-        "celsius": 79.0
+        "celsius": 77.0
       },
       {
         "source": "coretemp",
@@ -44,23 +44,23 @@
       {
         "source": "coretemp",
         "label": "Core 2",
-        "celsius": 78.0
+        "celsius": 79.0
       },
       {
         "source": "coretemp",
         "label": "Core 3",
-        "celsius": 79.0
+        "celsius": 81.0
       }
     ],
     "fans": [
       {
         "source": "nouveau",
         "label": "fan1",
-        "rpm": 1474
+        "rpm": 1589
       }
     ],
     "mem_total_mb": 15860.5,
-    "mem_available_mb": 9517.3,
+    "mem_available_mb": 9520.8,
     "mem_available_pct": 60.0,
     "disk": {
       "mount": "/media/root/0EA84985A8496BF1",
@@ -93,5 +93,13 @@
     "hdd_used_alarm_pct": 94.0,
     "seismic_warn_mag": 6.0
   },
-  "alarms": []
+  "alarms": [
+    {
+      "level": "WARN",
+      "metric": "cpu_temp",
+      "value": 81.0,
+      "threshold": 80.0,
+      "message": "CPU-Temperatur 81°C (Warnung ab 80°C)"
+    }
+  ]
 }
