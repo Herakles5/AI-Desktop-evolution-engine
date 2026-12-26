@@ -1,15 +1,15 @@
 {
-  "timestamp": "2026-12-26 13:32:06",
-  "status": "OK",
+  "timestamp": "2026-12-26 13:33:48",
+  "status": "WARN",
   "metrics": {
     "cpu_count": 8,
     "load": [
-      7.15,
-      6.18,
-      5.78
+      7.82,
+      6.82,
+      6.06
     ],
-    "load_per_cpu": 0.89,
-    "cpu_temp_c": 76.0,
+    "load_per_cpu": 0.98,
+    "cpu_temp_c": 82.0,
     "temps": [
       {
         "source": "acpitz",
@@ -29,7 +29,7 @@
       {
         "source": "coretemp",
         "label": "Package id 0",
-        "celsius": 76.0
+        "celsius": 82.0
       },
       {
         "source": "coretemp",
@@ -39,29 +39,29 @@
       {
         "source": "coretemp",
         "label": "Core 1",
-        "celsius": 72.0
+        "celsius": 76.0
       },
       {
         "source": "coretemp",
         "label": "Core 2",
-        "celsius": 76.0
+        "celsius": 77.0
       },
       {
         "source": "coretemp",
         "label": "Core 3",
-        "celsius": 76.0
+        "celsius": 82.0
       }
     ],
     "fans": [
       {
         "source": "nouveau",
         "label": "fan1",
-        "rpm": 1597
+        "rpm": 1513
       }
     ],
     "mem_total_mb": 15860.5,
-    "mem_available_mb": 9200.3,
-    "mem_available_pct": 58.0,
+    "mem_available_mb": 9081.7,
+    "mem_available_pct": 57.3,
     "disk": {
       "mount": "/media/root/0EA84985A8496BF1",
       "used_pct": 84.7,
@@ -71,8 +71,8 @@
     "seismic": {
       "available": true,
       "source": "USGS M2.5+ 24h",
-      "fetched_epoch": 1798291652.4311345,
-      "updated": "2026-12-26 13:27:32",
+      "fetched_epoch": 1798291968.6090918,
+      "updated": "2026-12-26 13:32:48",
       "count": 46,
       "max_magnitude": 5.5,
       "latest": {
@@ -93,5 +93,13 @@
     "hdd_used_alarm_pct": 94.0,
     "seismic_warn_mag": 6.0
   },
-  "alarms": []
+  "alarms": [
+    {
+      "level": "WARN",
+      "metric": "cpu_temp",
+      "value": 82.0,
+      "threshold": 80.0,
+      "message": "CPU-Temperatur 82°C (Warnung ab 80°C)"
+    }
+  ]
 }
